@@ -52,7 +52,7 @@ class ActionsTest {
     @DisplayName("double click and right click")
     void doubleAndRightClick() {
         actions.doubleClick(driver.findElement(By.id("double"))).perform();
-        // Firefox fires the dblclick event a moment after perform() returns: wait for the text.
+        // The page updates in an event handler; wait for the text rather than reading it at once.
         assertThat(resultBecomes("Double click")).isTrue();
 
         actions.contextClick(driver.findElement(By.id("context"))).perform();

@@ -17,8 +17,9 @@
   <div id="menu" class="box">Products (hover me)
     <ul class="submenu"><li id="laptops">Laptops</li><li>Phones</li></ul>
   </div>
-  <button id="double" type="button">Double-click me</button>
-  <button id="context" type="button">Right-click me</button>
+  <!-- Plain boxes, not buttons: Firefox does not send dblclick events to <button> elements. -->
+  <div id="double" class="box">Double-click me</div>
+  <div id="context" class="box">Right-click me</div>
   <p id="mouse-result">No mouse action yet</p>
 
   <label for="keys">Type here</label>
