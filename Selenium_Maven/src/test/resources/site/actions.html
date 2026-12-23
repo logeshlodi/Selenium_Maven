@@ -5,7 +5,11 @@
   <title>Mouse and keyboard</title>
   <link rel="stylesheet" href="style.css">
   <style>
-    #menu .submenu { display: none; }
+    /* The submenu floats over the page instead of pushing it down. If opening a menu moves the
+       elements below it, a mouse that passes over the menu (Firefox moves the pointer in steps)
+       clicks where a button used to be. */
+    #menu { position: relative; }
+    #menu .submenu { display: none; position: absolute; left: 0; top: 100%; margin: 0; background: #fff; border: 1px solid #999; }
     #menu:hover .submenu { display: block; }
     #board { position: relative; height: 12rem; border: 1px dashed #999; margin-top: 1rem; }
     #card { position: absolute; left: 1rem; top: 1rem; width: 6rem; padding: .5rem; background: #dbeafe; cursor: grab; user-select: none; }
@@ -17,9 +21,8 @@
   <div id="menu" class="box">Products (hover me)
     <ul class="submenu"><li id="laptops">Laptops</li><li>Phones</li></ul>
   </div>
-  <!-- Plain boxes, not buttons: Firefox does not send dblclick events to <button> elements. -->
-  <div id="double" class="box">Double-click me</div>
-  <div id="context" class="box">Right-click me</div>
+  <button id="double" type="button">Double-click me</button>
+  <button id="context" type="button">Right-click me</button>
   <p id="mouse-result">No mouse action yet</p>
 
   <label for="keys">Type here</label>
