@@ -52,6 +52,8 @@ class ActionsTest {
     @DisplayName("double click and right click")
     void doubleAndRightClick() {
         actions.doubleClick(driver.findElement(By.id("double"))).perform();
+        try { Thread.sleep(500); } catch (InterruptedException e) { throw new RuntimeException(e); }
+        System.out.println("DEBUGLOG rect=" + driver.findElement(By.id("double")).getRect().getX() + "," + driver.findElement(By.id("double")).getRect().getY() + " log=" + ((org.openqa.selenium.JavascriptExecutor) driver).executeScript("return window.mouseLog.join(' | ')"));
         // The page updates in an event handler; wait for the text rather than reading it at once.
         assertThat(resultBecomes("Double click")).isTrue();
 
