@@ -36,9 +36,10 @@
   <p id="drop-result">The card is in To do</p>
   <script>
     window.mouseLog = [];
+    window.addEventListener('error', e => window.mouseLog.push('ERROR ' + e.message));
     ['pointerdown','pointerup','mousedown','mouseup','click','dblclick','contextmenu'].forEach(t => document.addEventListener(t, e => window.mouseLog.push(t + '@' + (e.target.id || e.target.tagName) + ' d=' + e.detail + ' b=' + e.button + ' x=' + e.clientX + ' y=' + e.clientY), true));
     const mouse = document.getElementById('mouse-result');
-    document.getElementById('double').addEventListener('dblclick', () => { mouse.textContent = 'Double click'; });
+    document.getElementById('double').addEventListener('dblclick', () => { window.mouseLog.push('HANDLER ran, mouse=' + mouse); mouse.textContent = 'Double click'; window.mouseLog.push('TEXT now ' + mouse.textContent); });
     document.getElementById('context').addEventListener('contextmenu', (e) => { e.preventDefault(); mouse.textContent = 'Right click'; });
 
     document.getElementById('keys').addEventListener('keydown', (e) => {
