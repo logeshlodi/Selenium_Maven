@@ -23,7 +23,7 @@
 ## IDE configuration
 
 **IntelliJ IDEA**
-1. File > Open > select `Selenium_Maven/pom.xml` > Open as Project.
+1. File > Open > select `pom.xml` > Open as Project.
 2. File > Project Structure > SDK: 25.
 3. Run a test with the green arrow. To watch the browser, edit the run configuration and add `-Dheadless=false` to VM options.
 
@@ -44,13 +44,12 @@ GitHub Actions runs `.github/workflows/ci.yml` on every push and pull request. E
 Surefire reports and any screenshots as artifacts: open the run, scroll to Artifacts, download, unzip.
 
 On Jenkins or Azure DevOps the same commands work: `./mvnw -B -ntp verify`, then publish
-`Selenium_Maven/target/surefire-reports/*.xml` as JUnit results. Agents need a JDK 25 and a browser
+`target/surefire-reports/*.xml` as JUnit results. Agents need a JDK 25 and a browser
 (or a Grid via `SELENIUM_REMOTE_URL`).
 
 ## Docker execution
 
 ```bash
-cd Selenium_Maven
 docker compose up -d                       # hub on :4444, one Chrome and one Firefox node
 SELENIUM_REMOTE_URL=http://localhost:4444 ./mvnw test -Dgroups=remote
 SELENIUM_REMOTE_URL=http://localhost:4444 ./mvnw test -Dgroups=remote -Dbrowser=firefox
