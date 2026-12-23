@@ -1,0 +1,92 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    # Every example as a test, on headless Chrome (preinstalled on GitHub's runners).
+    name: verify (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    env:
+      # Stops Selenium Manager from sending anonymous usage statistics from CI.
+      SE_AVOID_STATS: "true"
+    defaults:
+      run:
+        shell: bash
+        working-directory: Selenium_Maven
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+      - name: Build and run every test
+        run: ./mvnw -B -ntp verify
+      - name: Run the first script (topic 1) as a program
+        run: ./mvnw -B -ntp -q exec:java -Dheadless=true
+      - name: HTML test report
+        if: always()
+        run: ./mvnw -B -ntp -q surefire-report:report-only
+      - name: Upload reports and screenshots
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: reports-${{ matrix.os }}
+          path: |
+            Selenium_Maven/target/surefire-reports
+            Selenium_Maven/target/reports
+            Selenium_Maven/target/screenshots
+          if-no-files-found: ignore
+
+  cross-browser:
+    # The same tests on Firefox (Linux) and Edge (Windows), chosen with -Dbrowser.
+    name: browser tests (${{ matrix.browser }}, ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            browser: firefox
+          - os: windows-latest
+            browser: edge
+    env:
+      SE_AVOID_STATS: "true"
+    defaults:
+      run:
+        shell: bash
+        working-directory: Selenium_Maven
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+      - name: Run the ui tests
+        run: ./mvnw -B -ntp test -Dgroups=ui -Dbrowser=${{ matrix.browser }}
+      - name: Upload reports and screenshots
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: reports-${{ matrix.browser }}
+          path: |
+            Selenium_Maven/target/surefire-reports
+            Selenium_Maven/target/screenshots
+          if-no-files-found: ignore
