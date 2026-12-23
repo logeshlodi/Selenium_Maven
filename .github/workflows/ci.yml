@@ -203,7 +203,9 @@ jobs:
     # handleSSLExamples drives Safari, which exists only on macOS. Not a gate: Safari's
     # certificate warning page is not a documented interface, so the step may fail when Apple
     # changes it; the job shows the result in its log.
-    name: classic Safari program (macOS, not blocking)
+    # Weekly and by hand only: macOS runners can wait a long time for a free machine.
+    name: classic Safari program (macOS, weekly, not blocking)
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: macos-latest
     env:
       SE_AVOID_STATS: "true"

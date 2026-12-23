@@ -84,7 +84,7 @@ On Windows use `mvnw.cmd`. To run all of them the way CI does:
 | `verify (ubuntu-latest)`, `verify (windows-latest)` | `ClassicProgramsRunTest` runs all 83 programs' `main()` headless on the local pages, inside `./mvnw verify`; it also fails if one of the 83 goes missing. One program also runs through `exec:java`. The job summary lists what was skipped. | yes |
 | `classic desktop programs (Robot, clipboard, xvfb)` | the 8 `@NeedsDesktop` programs, on a virtual screen (Xvfb + Fluxbox) with a visible browser and `-Dclassic.desktop=required`, so a missing desktop fails instead of skipping | yes |
 | `classic programs on live sites` | all 83 with `-Dclassic.live=true` on Xvfb, every Monday and by hand (Actions, CI, Run workflow) | no: the sites are not ours |
-| `classic Safari program (macOS)` | `handleSSLExamples` on Safari | no: Safari's warning page is not a documented interface |
+| `classic Safari program (macOS)` | `handleSSLExamples` on Safari, every Monday and by hand | no: Safari's warning page is not a documented interface, and macOS runners can queue for a long time |
 
 Programs that use `java.awt.Robot` or the system clipboard need a screen and a visible, focused
 browser. In the headless `verify` jobs they print `Skipped: ... needs a desktop` (whole programs
