@@ -138,7 +138,7 @@ No passwords or keys live in the code; a cloud Grid's key belongs in a CI secret
 
 ## IDE setup
 
-- **IntelliJ IDEA**: File > Open > `Selenium_Maven/pom.xml` > Open as Project. Set the project SDK to 25.
+- **IntelliJ IDEA**: File > Open > `pom.xml` > Open as Project. Set the project SDK to 25.
   Run any test with the green arrow; add `-Dheadless=false` in the run configuration to watch the browser.
 - **Eclipse**: File > Import > Maven > Existing Maven Projects > `Selenium_Maven`. Needs a JDK 25 under
   Preferences > Java > Installed JREs. Right-click a class > Run As > JUnit Test.

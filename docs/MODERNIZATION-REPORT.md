@@ -123,6 +123,6 @@ Recommended libraries for later: Allure (reports), REST Assured (API setup), axe
 ## Migration notes
 
 1. Install JDK 25 and use `./mvnw` (or `mvnw.cmd`).
-2. Re-import the project in your IDE from `Selenium_Maven/pom.xml`; the Eclipse files are gone.
+2. Re-import the project in your IDE from `pom.xml`; the Eclipse files are gone.
 3. The old `Selenium_Maven.seleniumBasics` is now `com.lodi.selenium.t01_first_script.FirstScript`.
 4. No driver downloads or `webdriver.chrome.driver` settings are needed any more; remove old drivers from your `PATH` if Chrome reports a version mismatch.
