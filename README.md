@@ -1,0 +1,202 @@
+# Selenium with Maven: from the first script to an enterprise setup
+
+[![CI](https://github.com/logeshlodi/Selenium_Maven/actions/workflows/ci.yml/badge.svg)](https://github.com/logeshlodi/Selenium_Maven/actions/workflows/ci.yml)
+![Java 25](https://img.shields.io/badge/Java-25-007396)
+![Selenium 4.55](https://img.shields.io/badge/Selenium-4.55-43B02A)
+![JUnit 6.1](https://img.shields.io/badge/JUnit-6.1-25A162)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+A learning repository for **Selenium WebDriver** in Java, built and run with **Maven**.
+It walks through **20 numbered topics**, from a first `main()` script to locators, waits, frames,
+Shadow DOM, page objects, WebDriver BiDi, parallel runs and a Selenium Grid in Docker.
+Every example is a JUnit test that runs against practice pages shipped in the repository,
+so `./mvnw verify` proves the whole guide still works on Chrome, Firefox and Edge.
+
+## Learning objectives
+
+- Start a browser the modern way: Selenium Manager, options classes, headless or visible, any browser.
+- Find elements with the right locator, and read their state correctly (attributes versus properties).
+- Write stable tests: explicit waits instead of sleeps, one browser per test, screenshots on failure.
+- Handle the hard parts: actions, frames, windows, alerts, JavaScript, Shadow DOM, tables, forms, files, cookies.
+- Structure a framework: data-driven tests, Page Objects and Page Components, configuration, parallel runs.
+- Run on a Selenium Grid or in CI, and answer the Selenium questions asked in QA and SDET interviews.
+
+## Technology stack
+
+| Part | Version | Why |
+| --- | --- | --- |
+| Java | 25 (LTS) | enforced by the build |
+| Maven | 3.10.3 via `./mvnw` | the wrapper downloads it; no Maven install needed |
+| Selenium | 4.55.0 | WebDriver, BiDi, relative locators; Selenium Manager finds the drivers |
+| JUnit | 6.1.3 (Jupiter) | runs the examples as tests; parameterized and parallel tests |
+| AssertJ | 3.27.7 | fluent and soft assertions |
+| SLF4J | 2.0.20 | logging from tests and the extension |
+| Surefire, Surefire report | 3.7.0 | test runs and the HTML report |
+
+## Architecture
+
+```
+Selenium_Maven/
+├── pom.xml                      dependencies, plugins, profiles (smoke, no-browser)
+├── mvnw, mvnw.cmd, .mvn/        Maven wrapper
+├── docker-compose.yml           local Selenium Grid: hub, Chrome and Firefox nodes (topic 20)
+└── src/test
+    ├── java/com/lodi/selenium
+    │   ├── support/             Browser factory, Settings, BrowserExtension, @BrowserTest, PracticeSite
+    │   ├── t01_first_script/    the original script as a main() program and as a test
+    │   ├── t02_locators … t16_data_driven
+    │   ├── t17_page_objects/    pages/ (page objects), components/ (NavBar)
+    │   ├── t18_bidi … t19_parallel
+    │   └── t20_remote_grid/     RemoteWebDriver on a Grid
+    └── resources
+        ├── junit-platform.properties    parallel, timeout and temp dir settings
+        ├── simplelogger.properties      log format
+        ├── data/logins.csv              test data for topic 16
+        └── site/                        practice pages, served on 127.0.0.1 during the run
+```
+
+The `support` package is the small framework every test uses. `@BrowserTest` on a class adds the
+`BrowserExtension`, which hands each test its own `WebDriver` and the `PracticeSite` as parameters,
+saves a screenshot when a test fails and always quits the browser. `Browser` is a factory that reads
+`-Dbrowser` and `-Dheadless`. There is no base test class to extend.
+
+The practice pages are served by the JDK's own HTTP server on a free local port. Public demo sites
+go offline, change their HTML or block bots; pages that ship with the tests behave the same
+everywhere. Only topic 1's program (by default) and topic 20 open a public page: Selenium's own test form.
+
+## Learning roadmap
+
+| # | Topic | Start with |
+| --- | --- | --- |
+| 1 | First script: open, read title, URL and source, quit | `t01_first_script/FirstScript` |
+| 2 | Locators, including relative locators | `t02_locators/LocatorsTest` |
+| 3 | Element state and assertions, soft assertions | `t03_elements` |
+| 4 | Waits: explicit, fluent, implicit | `t04_waits` |
+| 5 | Mouse and keyboard actions | `t05_actions` |
+| 6 | Frames | `t06_frames` |
+| 7 | Windows and tabs | `t07_windows` |
+| 8 | Alerts | `t08_alerts` |
+| 9 | JavaScript executor and scrolling | `t09_javascript` |
+| 10 | Shadow DOM | `t10_shadow_dom` |
+| 11 | Tables | `t11_tables` |
+| 12 | Forms and drop-downs | `t12_forms` |
+| 13 | File upload and download | `t13_files` |
+| 14 | Screenshots | `t14_screenshots` |
+| 15 | Cookies | `t15_cookies` |
+| 16 | Data-driven tests | `t16_data_driven` |
+| 17 | Page Object Model and components | `t17_page_objects/PageObjectsTest` |
+| 18 | WebDriver BiDi: console and JavaScript errors | `t18_bidi` |
+| 19 | Parallel execution | `t19_parallel` |
+| 20 | Selenium Grid and Docker | `t20_remote_grid` |
+
+Details, the Selenium 3 to 4 table and what to learn next: [docs/LEARNING-ROADMAP.md](docs/LEARNING-ROADMAP.md).
+
+## Prerequisites
+
+- **JDK 25** (for example Eclipse Temurin). `java -version` should print 25. No Maven install needed.
+- **Chrome**, **Firefox** or **Edge**. No driver downloads: Selenium Manager does it on the first run.
+- **Docker**, only for a local Grid (topic 20).
+
+## Running
+
+All commands run in the `Selenium_Maven` folder. On Windows use `mvnw.cmd` instead of `./mvnw`.
+
+| What | Command |
+| --- | --- |
+| The first script as a program, browser visible | `./mvnw -q test-compile exec:java -Dheadless=false` |
+| The first script on another page | `./mvnw -q test-compile exec:java -Dexec.args="https://www.selenium.dev/selenium/web/web-form.html 'Web form'"` |
+| Everything | `./mvnw verify` |
+| Compile and run only the tests that need no browser | `./mvnw verify -Pno-browser` |
+| One topic | `./mvnw test -Dtest='com.lodi.selenium.t04_waits.**'` |
+| One class or method | `./mvnw test -Dtest=WaitsTest` or `-Dtest=WaitsTest#fluentWait` |
+| Smoke tests only | `./mvnw test -Psmoke` |
+| Firefox, visible | `./mvnw test -Dbrowser=firefox -Dheadless=false` |
+| Edge | `./mvnw test -Dbrowser=edge` |
+| Everything in parallel | `./mvnw test -Djunit.jupiter.execution.parallel.mode.default=concurrent` |
+| Re-run a failed test up to twice | `./mvnw test -Dsurefire.rerunFailingTestsCount=2` |
+| On a Selenium Grid | `docker compose up -d` then `SELENIUM_REMOTE_URL=http://localhost:4444 ./mvnw test -Dgroups=remote` |
+
+## Reports
+
+| Report | Command | Open |
+| --- | --- | --- |
+| Surefire XML and text (CI tools read these) | `./mvnw test` | `target/surefire-reports/` |
+| HTML test report | `./mvnw verify surefire-report:report-only` | `target/reports/surefire.html` |
+| Screenshots of failed tests, and topic 14's screenshots | automatic | `target/screenshots/` |
+
+## Configuration
+
+| Setting | System property | Environment variable | Default |
+| --- | --- | --- | --- |
+| Browser (chrome, firefox, edge) | `-Dbrowser=` | `BROWSER` | `chrome` |
+| Headless | `-Dheadless=` | `HEADLESS` | `true` (the topic 1 program: `false`) |
+| Selenium Grid address | `-Dselenium.remote.url=` | `SELENIUM_REMOTE_URL` | none: Grid tests are skipped |
+| JUnit Platform settings | `-Djunit.jupiter...` | | `src/test/resources/junit-platform.properties` |
+
+A system property beats an environment variable, so a one-off command can override a CI setting.
+No passwords or keys live in the code; a cloud Grid's key belongs in a CI secret.
+
+## IDE setup
+
+- **IntelliJ IDEA**: File > Open > `Selenium_Maven/pom.xml` > Open as Project. Set the project SDK to 25.
+  Run any test with the green arrow; add `-Dheadless=false` in the run configuration to watch the browser.
+- **Eclipse**: File > Import > Maven > Existing Maven Projects > `Selenium_Maven`. Needs a JDK 25 under
+  Preferences > Java > Installed JREs. Right-click a class > Run As > JUnit Test.
+- **VS Code**: install the "Extension Pack for Java" (recommended in `.vscode/extensions.json`), open the
+  `Selenium_Maven` folder, and use the Testing view.
+
+More, including common errors: [docs/SETUP-AND-TROUBLESHOOTING.md](docs/SETUP-AND-TROUBLESHOOTING.md).
+
+## CI/CD
+
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on every push and pull request:
+
+- `verify` on Ubuntu and Windows: every test on headless Chrome, then the topic 1 program, reports uploaded.
+- `browser tests`: the ui tests again on Firefox (Ubuntu) and Edge (Windows).
+- `remote tests`: a `selenium/standalone-chrome` container acts as the Grid, and the job fails if the Grid test was skipped.
+
+Dependabot proposes Maven and GitHub Actions updates weekly, grouped (Selenium, JUnit, test libraries, plugins).
+
+## Best practices this repository follows
+
+- Selenium Manager instead of driver paths or WebDriverManager; options classes instead of `DesiredCapabilities`.
+- Explicit waits, never `Thread.sleep`; no mixing of implicit and explicit waits.
+- One browser per test, always quit, screenshot on failure; tests share nothing, so they can run in parallel.
+- Locators live in page objects; ids and `data-testid` attributes over long XPath; no absolute XPath.
+- `getDomAttribute` and `getDomProperty` instead of the deprecated `getAttribute`.
+- Configuration from system properties and environment variables, never hard-coded URLs or keys.
+- Skip with a reason (an assumption) rather than fail when an environment such as a Grid is missing.
+
+## Interview preparation
+
+[docs/INTERVIEW-PREP.md](docs/INTERVIEW-PREP.md) has beginner, intermediate and advanced questions,
+enterprise scenarios, common mistakes and trade-offs for every topic, each linked to the code that answers it.
+[docs/ENTERPRISE-NOTES.md](docs/ENTERPRISE-NOTES.md) explains why enterprises use each approach and when not to.
+
+## Modernization
+
+This repository started in 2021 as a Maven quickstart with one Selenium `main()` script.
+[docs/MODERNIZATION-REPORT.md](docs/MODERNIZATION-REPORT.md) is the validation report: scores,
+file-by-file changes, dependencies, compatibility, risks and future work. [CHANGELOG.md](CHANGELOG.md) lists the changes.
+
+## Related repositories
+
+- `Selenium_WithoutMaven`: the same starting point without a build tool, with jars in a folder. Compare
+  how much setup Maven removes.
+- `JUnit_Maven`: JUnit itself in depth (lifecycle, extensions, suites, migration from JUnit 4).
+- `TestNG_Maven`: the same kind of browser tests with TestNG, data providers and TestNG reports.
+
+## Future enhancements
+
+- Allure reports with screenshots attached to the failed step.
+- Network interception and mocking with WebDriver BiDi (`Network` module) once the API is stable in every browser.
+- A cloud Grid example (BrowserStack, Sauce Labs or LambdaTest) driven only by CI secrets.
+- Visual comparison of screenshots, and accessibility checks with axe-core.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+
+## License
+
+Released under the [MIT License](LICENSE).
