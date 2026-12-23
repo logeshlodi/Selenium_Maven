@@ -18,7 +18,8 @@ import com.lodi.selenium.classic.Classic;
  * has since been replaced (here, Google's results page replaced the home page). Topic 3, and
  * topic 4: find the element again, or wait with {@code ExpectedConditions.refreshed}.
  *
- * <p>Added: a wait until the old page is really gone ({@code stalenessOf}), so the exception
+ * <p>Added: a wait until the old page is really gone ({@code stalenessOf}) and the new one has
+ * loaded, so the exception
  * does not depend on how fast the results load, and a check that it is thrown and that the fix
  * (finding the box again) works. Runs on a local copy of Google by default;
  * {@code -Dclassic.live=true} opens Google.
@@ -32,7 +33,12 @@ public class StaleElementReferenceExample {
             driver.get(Classic.page("classic/google/index.html", "https://www.google.co.in"));
             WebElement searchBox = driver.findElement(By.name("q"));
             searchBox.sendKeys("Agni" + Keys.ENTER);
-            new WebDriverWait(driver, Duration.ofSeconds(10)).until(ExpectedConditions.stalenessOf(searchBox));
+            // Wait until the old page is gone and the results page has loaded; a command sent while
+            // the browser is still swapping pages can fail with another error than "stale".
+            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+            wait.until(ExpectedConditions.stalenessOf(searchBox));
+            wait.until(ExpectedConditions.titleContains("Agni"));
+            wait.until(d -> "complete".equals(((org.openqa.selenium.JavascriptExecutor) d).executeScript("return document.readyState")));
             try {
                 searchBox.clear();
             } catch (StaleElementReferenceException e) {

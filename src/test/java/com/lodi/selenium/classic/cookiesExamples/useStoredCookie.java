@@ -52,7 +52,10 @@ public class useStoredCookie {
             }
             driver.get(ReadCookieDetails.page());
             System.out.println("Title with the stored session: " + driver.getTitle());
-            Classic.checkEquals(lines.size(), driver.manage().getCookies().size(), "the new browser has every stored cookie");
+            // A live site may set more cookies of its own on the reload, so check by name
+            List<String> stored = lines.stream().map(line -> line.split(";", -1)[0]).toList();
+            Classic.check(stored.stream().allMatch(name -> driver.manage().getCookieNamed(name) != null),
+                    "the new browser has every stored cookie " + stored);
             if (!Classic.live()) {
                 Classic.check(driver.findElement(By.id("status")).getText().startsWith("You are logged in"),
                         "the stored cookies logged the new browser in without the password");
