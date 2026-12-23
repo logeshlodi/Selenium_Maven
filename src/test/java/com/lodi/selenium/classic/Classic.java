@@ -20,6 +20,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 
 import javax.net.ssl.KeyManagerFactory;
@@ -336,6 +337,9 @@ public final class Classic {
 
             HttpsServer server = HttpsServer.create(new InetSocketAddress(InetAddress.getLoopbackAddress(), 0), 0);
             server.setHttpsConfigurator(new HttpsConfigurator(ssl));
+            // One thread per connection: without an executor the server answers on a single thread,
+            // and a browser's spare connection that never sends a request would block every other one.
+            server.setExecutor(Executors.newVirtualThreadPerTaskExecutor());
             byte[] body = ("<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>" + SELF_SIGNED_TITLE
                     + "</title></head><body><h1>" + SELF_SIGNED_TITLE + "</h1><p>Served over HTTPS with a"
                     + " certificate that no browser trusts.</p></body></html>").getBytes(StandardCharsets.UTF_8);
