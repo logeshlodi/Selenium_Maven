@@ -52,10 +52,11 @@ That is a complete, small enterprise framework. Compare it with a "BaseTest" cla
 ## More ways: your earlier examples
 
 The `classic` package holds 83 earlier `main()` programs (from the laptop copy), updated for Selenium 4 and
-Java 25. They do the same topics another way, on live practice sites, and many are interview questions
-("different ways to refresh", "enter text without sendKeys"). After a topic's test, run its classic
-programs and compare. They are compiled by every build but not run by CI. Every program, with what
-changed: [CLASSIC-EXAMPLES.md](CLASSIC-EXAMPLES.md).
+Java 25. They do the same topics another way, and many are interview questions ("different ways to
+refresh", "enter text without sendKeys"). After a topic's test, run its classic programs and compare.
+They open local copies of the practice sites they were written for (the live sites with
+`-Dclassic.live=true`), check their result, and CI runs every one of them. Every program, with what
+changed and how CI runs it: [CLASSIC-EXAMPLES.md](CLASSIC-EXAMPLES.md).
 
 | # | Topic | Classic programs (package `com.lodi.selenium.classic`) |
 | --- | --- | --- |

@@ -1,5 +1,25 @@
 # Changelog
 
+## Laptop examples verified in CI (December 2026)
+
+- All 83 classic programs now run in CI, not only compile. Each opens a local copy of the page it was
+  written for (`src/test/resources/site/classic/<site>/`, same ids and structure) by default and keeps
+  its live site behind `-Dclassic.live=true` (or `-Durl=...`); each checks what it teaches with
+  `Classic.check` and fails loudly when that does not happen.
+- `ClassicProgramsRunTest` (tag `classic`) runs every program's `main()` in the `verify` jobs on Ubuntu
+  and Windows and fails if one of the 83 is missing. The 8 Robot and clipboard programs (`@NeedsDesktop`)
+  run for real in a new `classic desktop programs` job on a virtual screen (Xvfb).
+- New non-blocking jobs: the programs on their live sites (weekly and by hand) and the Safari program on
+  macOS. `-Pno-browser` now also leaves out the `classic` tag.
+- `PracticeSite` sends a "404 Not Found" page for missing pages, has a `/basic_auth` page (`admin`/`admin`)
+  and serves `/classic/downloads/` as attachments. `Classic` adds a local self-signed HTTPS page (the
+  stand-in for badssl.com), made at run time with the JDK's `keytool`.
+- Fixed on the way: `editFieldsExamples` and `runInExistingBrowserExamples` asked a label whether it was
+  enabled (now the field after it); `handleCalendar_usingSendKeys` typed the date in one country's order
+  (now the browser's order); `windowHandling_LearnAutomation` relied on Naukri's old pop-ups (now a local
+  page that opens two); `useStoredCookie` runs `ReadCookieDetails` first when no cookies are saved.
+- `HiddenField.html` moved from `src/test/resources/classic/` to `src/test/resources/site/classic/`.
+
 ## Laptop examples brought in (December 2026)
 
 - 83 `main()` programs from the laptop copy (the `laptop-files` branch, old folder

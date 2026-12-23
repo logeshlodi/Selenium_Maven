@@ -38,6 +38,11 @@ jobs:
           distribution: temurin
           java-version: '25'
           cache: maven
+      - name: Let Edge use its sandbox on Ubuntu
+        # Ubuntu 24.04 blocks unprivileged user namespaces for programs without an AppArmor profile;
+        # Chrome's package brings one, Edge's does not, so Edge exits at start. This allows them again.
+        if: runner.os == 'Linux'
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Build and run every test (the 83 classic programs too, on the local practice pages)
         run: ./mvnw -B -ntp verify
       - name: Run the first script (topic 1) as a program
@@ -173,6 +178,10 @@ jobs:
           cache: maven
       - name: Install a virtual screen and a window manager
         run: sudo apt-get update -q && sudo apt-get install -y -q xvfb fluxbox
+      - name: Let Edge use its sandbox on Ubuntu
+        # Ubuntu 24.04 blocks unprivileged user namespaces for programs without an AppArmor profile;
+        # Chrome's package brings one, Edge's does not, so Edge exits at start. This allows them again.
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Run every classic program against its live site
         continue-on-error: true
         run: |
