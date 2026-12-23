@@ -27,13 +27,16 @@ import com.lodi.selenium.classic.Classic;
  * CSS pixels. As on the laptop, {@code FileUtils} from commons-io copies the file (commons-io is a
  * separate dependency; {@code java.nio.file.Files.copy} does the same without one). The picture goes
  * to {@code target/classic/screenshots} instead of a {@code D:\} folder.
+ *
+ * <p>Checks that the saved picture has the logo's size. Runs on a local copy of demoqa's home page
+ * by default ({@code site/classic/demoqa}); {@code -Dclassic.live=true} opens demoqa.com.
  */
 public class cropParticularElement {
 
     public static void main(String[] args) throws IOException {
-        WebDriver driver = new ChromeDriver();
+        WebDriver driver = new ChromeDriver(Classic.chromeOptions());
         try {
-            driver.get("https://demoqa.com");
+            driver.get(Classic.page("classic/demoqa/index.html", "https://demoqa.com"));
             driver.manage().window().maximize();
 
             // The element to cut out
@@ -51,11 +54,14 @@ public class cropParticularElement {
             // Cut the logo out of the full picture and write it back to the file
             BufferedImage logoImage = fullScreen.getSubimage(location.getX(), location.getY(), width, height);
             ImageIO.write(logoImage, "png", screenshot);
-
             File destination = Classic.outputDir("screenshots")
                     .resolve("CropParticularElement_" + Classic.timestamp() + ".png").toFile();
             FileUtils.copyFile(screenshot, destination);
             System.out.println("Saved " + destination.getAbsolutePath());
+
+            BufferedImage saved = Classic.checkPicture(destination);
+            Classic.check(saved.getWidth() == width && saved.getHeight() == height,
+                    "the picture has the logo's size " + width + "x" + height);
         } finally {
             driver.quit();
         }

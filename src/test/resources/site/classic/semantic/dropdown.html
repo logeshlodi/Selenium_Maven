@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Dropdown | Semantic UI</title>
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <!-- Local stand-in for semantic-ui.com/modules/dropdown.html (classic handleDropDown_letCode):
+       a drop-down made of divs, not a <select>. -->
+  <h1>Dropdown (local practice copy)</h1>
+  <div class="ui selection dropdown box" style="width: 12rem" tabindex="0">
+    <div class="text">Gender</div>
+    <div class="menu" hidden><div class="item">Male</div><div class="item">Female</div></div>
+  </div>
+  <script>
+    const dropdown = document.querySelector(".ui.selection");
+    const menu = dropdown.querySelector(".menu");
+    dropdown.addEventListener("click", event => {
+      if (event.target.classList.contains("item")) {
+        dropdown.querySelector(".text").textContent = event.target.textContent;
+        menu.hidden = true;
+      } else {
+        menu.hidden = !menu.hidden;
+      }
+    });
+  </script>
+</body>
+</html>

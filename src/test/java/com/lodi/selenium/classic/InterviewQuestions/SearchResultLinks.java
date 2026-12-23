@@ -11,23 +11,26 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import com.lodi.selenium.classic.Classic;
+
 /**
  * Interview question: search Google and print the main result links. Topics 2 (findElements,
  * XPath axes) and 4 (waits).
  *
- * <p>{@code Thread.sleep(5000)} became an explicit wait for the results. Google may show a
- * consent page or a bot check, and its markup changes; the XPath is the one from the laptop.
+ * <p>{@code Thread.sleep(5000)} became an explicit wait for the results. The XPath is the one from
+ * the laptop. Runs against a local copy of Google's search and results pages by default and
+ * checks that result links were found; {@code -Dclassic.live=true} searches Google itself, which
+ * may show a consent page or a bot check, and whose markup changes.
  */
 public class SearchResultLinks {
 
     public static void main(String[] args) {
-        WebDriver driver = new ChromeDriver();
+        WebDriver driver = new ChromeDriver(Classic.chromeOptions());
         try {
-            driver.get("https://www.google.co.in");
+            driver.get(Classic.page("classic/google/index.html", "https://www.google.co.in"));
             driver.manage().window().maximize();
             WebElement searchBox = driver.findElement(By.name("q"));
             searchBox.sendKeys("12 Angry men" + Keys.ENTER);
-
             new WebDriverWait(driver, Duration.ofSeconds(10))
                     .until(ExpectedConditions.presenceOfElementLocated(By.id("search")));
 
@@ -40,6 +43,7 @@ public class SearchResultLinks {
             for (WebElement link : mainLinks) {
                 System.out.println(link.getText());
             }
+            Classic.check(!mainLinks.isEmpty(), "the results page lists result links (" + mainLinks.size() + ")");
         } finally {
             driver.quit();
         }

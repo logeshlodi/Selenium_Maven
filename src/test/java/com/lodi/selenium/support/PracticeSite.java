@@ -5,6 +5,7 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
+import java.nio.charset.StandardCharsets;
 import java.util.Map;
 import java.util.concurrent.Executors;
 
@@ -19,8 +20,12 @@ import com.sun.net.httpserver.HttpServer;
  * sites come and go. A site that ships with the tests behaves the same on every laptop and CI
  * run. It uses the JDK's built-in HTTP server, so there is no extra dependency.
  *
- * <p>Files under {@code /downloads/} are sent as attachments, so the browser downloads them.
- * Open {@code site.url("")} in a browser to see the list of practice pages.
+ * <p>Files under {@code /downloads/} (and {@code /classic/downloads/}) are sent as attachments,
+ * so the browser downloads them. A missing page gets a small "404 Not Found" page, as a real
+ * server sends. {@code /basic_auth} asks for HTTP Basic Authentication (user {@code admin},
+ * password {@code admin}, the public demo values of the-internet.herokuapp.com), for the classic
+ * {@code httpWindowAuthenicationExamples}. Open {@code site.url("")} in a browser to see the
+ * list of practice pages.
  */
 public final class PracticeSite implements AutoCloseable {
 
@@ -31,7 +36,12 @@ public final class PracticeSite implements AutoCloseable {
             "txt", "text/plain; charset=utf-8",
             "csv", "text/csv; charset=utf-8",
             "png", "image/png",
-            "svg", "image/svg+xml");
+            "svg", "image/svg+xml",
+            "pdf", "application/pdf",
+            "xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+
+    /** "admin:admin" in Base64, the demo login of the basic authentication page. */
+    private static final String BASIC_AUTH = "Basic YWRtaW46YWRtaW4=";
 
     private final HttpServer server;
 
@@ -44,6 +54,7 @@ public final class PracticeSite implements AutoCloseable {
         try {
             HttpServer server = HttpServer.create(new InetSocketAddress(InetAddress.getLoopbackAddress(), 0), 0);
             server.createContext("/", PracticeSite::serve);
+            server.createContext("/basic_auth", PracticeSite::basicAuth);
             server.setExecutor(Executors.newVirtualThreadPerTaskExecutor());
             server.start();
             return new PracticeSite(server);
@@ -70,13 +81,15 @@ public final class PracticeSite implements AutoCloseable {
         try (exchange; InputStream page = path.contains("..") ? null
                 : PracticeSite.class.getResourceAsStream("/site" + path)) {
             if (page == null) {
-                exchange.sendResponseHeaders(404, -1);
+                send(exchange, 404, "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\">"
+                        + "<title>404 Not Found</title></head><body><h1>Not Found</h1>"
+                        + "<p>The requested page was not found on this server.</p></body></html>");
                 return;
             }
             byte[] body = page.readAllBytes();
             String extension = path.substring(path.lastIndexOf('.') + 1);
             exchange.getResponseHeaders().set("Content-Type", TYPES.getOrDefault(extension, "application/octet-stream"));
-            if (path.startsWith("/downloads/")) {
+            if (path.startsWith("/downloads/") || path.startsWith("/classic/downloads/")) {
                 String fileName = path.substring(path.lastIndexOf('/') + 1);
                 exchange.getResponseHeaders().set("Content-Disposition", "attachment; filename=\"" + fileName + "\"");
             }
@@ -84,6 +97,29 @@ public final class PracticeSite implements AutoCloseable {
             try (OutputStream out = exchange.getResponseBody()) {
                 out.write(body);
             }
+        }
+    }
+
+    private static void basicAuth(HttpExchange exchange) throws IOException {
+        try (exchange) {
+            if (BASIC_AUTH.equals(exchange.getRequestHeaders().getFirst("Authorization"))) {
+                send(exchange, 200, "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\">"
+                        + "<title>Basic Auth</title></head><body><h3>Basic Auth</h3>"
+                        + "<p>Congratulations! You must have the proper credentials.</p></body></html>");
+            } else {
+                exchange.getResponseHeaders().set("WWW-Authenticate", "Basic realm=\"Practice site\"");
+                send(exchange, 401, "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\">"
+                        + "<title>401 Unauthorized</title></head><body><p>Not authorized</p></body></html>");
+            }
+        }
+    }
+
+    private static void send(HttpExchange exchange, int status, String html) throws IOException {
+        byte[] body = html.getBytes(StandardCharsets.UTF_8);
+        exchange.getResponseHeaders().set("Content-Type", "text/html; charset=utf-8");
+        exchange.sendResponseHeaders(status, body.length);
+        try (OutputStream out = exchange.getResponseBody()) {
+            out.write(body);
         }
     }
 }

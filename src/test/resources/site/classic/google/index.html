@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Google</title>
+  <style>
+    body { font-family: sans-serif; margin: 2rem; }
+    #suggestions { list-style: none; margin: 0; padding: 0; border: 1px solid #ccc; width: 30rem; }
+    #suggestions li { padding: .3rem; cursor: pointer; }
+    #suggestions li:hover { background: #eee; }
+    a.lang { text-decoration: none; color: #1a0dab; }
+    a.lang:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <!-- Local stand-in for www.google.co.in, used by the classic programs (com.lodi.selenium.classic).
+       It has what they need: a search box named "q", suggestions in a listbox, a "btnK" button,
+       a form that submits to a results page, and the language links. -->
+  <h1>Google (local practice copy)</h1>
+  <form id="search-form" action="results.html" method="get">
+    <input name="q" aria-label="Search" autocomplete="off" size="50">
+    <ul id="suggestions" role="listbox" hidden></ul>
+    <input type="submit" name="btnK" value="Google Search">
+  </form>
+  <p id="languages">Google offered in:
+    <a class="lang" href="index.html?hl=hi">हिन्दी</a>
+    <a class="lang" href="index.html?hl=ta">தமிழ்</a>
+  </p>
+  <script>
+    const box = document.querySelector('input[name="q"]');
+    const list = document.getElementById('suggestions');
+    const endings = ['', ' cast', ' season 8', ' books', ' house of the dragon'];
+    let pending;
+    box.focus();
+    box.addEventListener('input', () => {
+      const typed = box.value.trim().toLowerCase();
+      clearTimeout(pending);
+      list.innerHTML = '';
+      list.hidden = typed === '';
+      if (typed === '') { return; }
+      // Suggestions come a moment after the last key, as from a real server.
+      pending = setTimeout(() => {
+        for (const ending of endings) {
+          const item = document.createElement('li');
+          item.setAttribute('role', 'option');
+          item.textContent = typed + ending;
+          item.addEventListener('click', () => {
+            box.value = item.textContent;
+            document.getElementById('search-form').submit();
+          });
+          list.appendChild(item);
+        }
+      }, 300);
+    });
+  </script>
+</body>
+</html>

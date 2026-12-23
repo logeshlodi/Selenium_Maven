@@ -4,6 +4,8 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 
+import com.lodi.selenium.classic.Classic;
+
 /**
  * Interview question: highlight (flash) an element with JavaScript, as frameworks do before a
  * screenshot. Topic 9 (JavaScript executor).
@@ -12,22 +14,25 @@ import org.openqa.selenium.chrome.ChromeDriver;
  * {@code JavascriptExecutor} is needed here; {@code t09_javascript/JavaScriptExecutorTest} shows
  * the cast that works with every browser. The short pauses are the flashing effect itself, not a
  * wait for the page, so they stay.
+ *
+ * <p>Runs against a local copy of Google's search page by default and checks the style the last
+ * flash left on the button; {@code -Dclassic.live=true} opens Google itself.
  */
 public class HighLight {
 
     public static void main(String[] args) throws InterruptedException {
-        ChromeDriver driver = new ChromeDriver();
+        ChromeDriver driver = new ChromeDriver(Classic.chromeOptions());
         try {
             driver.manage().window().maximize();
-            driver.get("https://www.google.com/");
+            driver.get(Classic.page("classic/google/index.html", "https://www.google.com/"));
             WebElement button = driver.findElement(By.name("btnK"));
-
             for (int i = 0; i <= 10; i++) {
                 driver.executeScript("arguments[0].setAttribute('style', 'background: yellow; border: 2px solid red;');", button);
                 Thread.sleep(250); // part of the visual effect, not a wait
                 driver.executeScript("arguments[0].setAttribute('style','background: red');", button);
                 Thread.sleep(250);
             }
+            Classic.checkEquals("background: red", button.getDomAttribute("style"), "the button's style after flashing");
         } finally {
             driver.quit();
         }

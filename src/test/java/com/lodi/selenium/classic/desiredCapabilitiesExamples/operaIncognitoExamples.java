@@ -21,23 +21,24 @@ import com.lodi.selenium.classic.Classic;
  *
  * <p>Pass the path to Opera's program, for example
  * {@code -Dopera.binary="C:\Users\<you>\AppData\Local\Programs\Opera\opera.exe"}; without it the
- * program says so and stops.
+ * program prints "Skipped: needs Opera's program file" and stops (CI has no Opera). With it, it
+ * opens a local page (or chercher.tech with {@code -Dclassic.live=true}) and checks that it opened.
  */
 public class operaIncognitoExamples {
 
     public static void main(String[] args) {
-        Optional<Path> opera = Classic.fileFromProperty("opera.binary", "Opera's program file");
+        Optional<Path> opera = Classic.fileFromProperty("opera.binary", "Opera's program file (Opera installed)");
         if (opera.isEmpty()) {
             return;
         }
-        ChromeOptions options = new ChromeOptions();
+        ChromeOptions options = Classic.chromeOptions();
         options.setBinary(opera.get().toFile());
         options.addArguments("--private");
-
         WebDriver driver = new ChromeDriver(options);
         try {
-            driver.get("https://chercher.tech");
+            driver.get(Classic.page("classic/index.html", "https://chercher.tech"));
             System.out.println(driver.getTitle());
+            Classic.check(!driver.getTitle().isBlank(), "the page opened in Opera: " + driver.getTitle());
         } finally {
             driver.quit();
         }

@@ -4,6 +4,8 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.firefox.FirefoxOptions;
 
+import com.lodi.selenium.classic.Classic;
+
 /**
  * Start Firefox in private browsing. Topic 1 (browser options).
  *
@@ -17,17 +19,21 @@ import org.openqa.selenium.firefox.FirefoxOptions;
  * </pre>
  * The laptop's commented profile pointed to a folder in the user's AppData; a profile copied from
  * a real user also brings their bookmarks, extensions and saved logins, so a new profile is safer.
+ *
+ * <p>Checks that the switch is in the options the driver got and that the page opened. Opens a
+ * local page by default; {@code -Dclassic.live=true} opens chercher.tech.
  */
 public class firefoxIncognitoExamples {
 
     public static void main(String[] args) {
-        FirefoxOptions firefoxoptions = new FirefoxOptions();
+        FirefoxOptions firefoxoptions = Classic.firefoxOptions();
         firefoxoptions.addArguments("-private");
-
         WebDriver driver = new FirefoxDriver(firefoxoptions);
         try {
-            driver.get("https://chercher.tech");
+            driver.get(Classic.page("classic/index.html", "https://chercher.tech"));
             System.out.println(driver.getTitle());
+            Classic.check(chromeIncognitoExamples.arguments(firefoxoptions).contains("-private"), "Firefox was started with -private");
+            Classic.check(!driver.getTitle().isBlank(), "the page opened: " + driver.getTitle());
         } finally {
             driver.quit();
         }

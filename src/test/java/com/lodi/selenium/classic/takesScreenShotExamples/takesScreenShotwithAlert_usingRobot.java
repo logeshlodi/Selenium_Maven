@@ -17,6 +17,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 
 import com.lodi.selenium.classic.Classic;
+import com.lodi.selenium.classic.NeedsDesktop;
 
 /**
  * Screenshot while an alert is open. Selenium cannot take one then (the alert blocks every
@@ -24,16 +25,21 @@ import com.lodi.selenium.classic.Classic;
  * with topic 8 (alerts).
  *
  * <p>Robot captures everything on the screen, including other windows and the taskbar, so do not
- * share these pictures without looking at them first. It needs a visible desktop; not headless,
- * not CI. Saved under {@code target/classic/screenshots}.
+ * share these pictures without looking at them first. It needs a desktop and a visible browser:
+ * without one the program prints "Skipped" and stops; CI runs it on a virtual screen. Saved under
+ * {@code target/classic/screenshots}, and checked to be as big as the screen. Runs on a local copy
+ * of demoqa's alerts page by default; {@code -Dclassic.live=true} opens demoqa.com.
  */
+@NeedsDesktop("java.awt.Robot captures the screen")
 public class takesScreenShotwithAlert_usingRobot {
 
     public static void main(String[] args) throws IOException, AWTException {
-        WebDriver driver = new ChromeDriver();
+        if (!Classic.desktopForWholeProgram("Robot's screen capture")) {
+            return;
+        }
+        WebDriver driver = new ChromeDriver(Classic.chromeOptions());
         try {
-            driver.get("https://demoqa.com/alerts");
-
+            driver.get(Classic.page("classic/demoqa/alerts.html", "https://demoqa.com/alerts"));
             driver.findElement(By.xpath("//*[@id ='alertButton']")).click();
             Alert simpleAlert = driver.switchTo().alert();
 
@@ -45,7 +51,12 @@ public class takesScreenShotwithAlert_usingRobot {
             ImageIO.write(source, "png", destination);
             System.out.println("Saved " + destination.getAbsolutePath());
 
+            String alertText = simpleAlert.getText();
             simpleAlert.accept();
+            Classic.checkEquals("You clicked a button", alertText, "the alert was still open during the capture");
+            BufferedImage saved = Classic.checkPicture(destination);
+            Classic.check(saved.getWidth() == screenSize.width && saved.getHeight() == screenSize.height,
+                    "the picture is as big as the screen (" + screenSize.width + "x" + screenSize.height + ")");
         } finally {
             driver.quit();
         }

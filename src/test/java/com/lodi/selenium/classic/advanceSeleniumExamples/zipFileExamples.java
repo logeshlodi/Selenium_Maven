@@ -18,7 +18,8 @@ import com.lodi.selenium.classic.Classic;
  * <p>Changed: the laptop version unzipped a {@code Books.zip} of e-books, which is not in the
  * repository. Now the program writes a small folder under {@code target/classic/zip}, zips it
  * ({@code Zip.zip} returns the zip as Base64 text), saves the zip, and unzips it again into
- * another folder. Pass {@code -Dzip.file=<path to a .zip>} to unzip one of your own instead.
+ * another folder, and checks that both files came back unchanged. Pass
+ * {@code -Dzip.file=<path to a .zip>} to unzip one of your own instead.
  */
 public class zipFileExamples {
 
@@ -33,6 +34,9 @@ public class zipFileExamples {
                 Zip.unzip(in, target.toFile());
             }
             System.out.println("Unzipped " + ownZip + " into " + target.toAbsolutePath());
+            try (var files = Files.list(target)) {
+                Classic.check(files.findAny().isPresent(), "the zip had something in it");
+            }
             return;
         }
 
@@ -54,5 +58,7 @@ public class zipFileExamples {
         try (var files = Files.list(unzipped)) {
             files.forEach(file -> System.out.println("Unzipped: " + file.getFileName()));
         }
+        Classic.checkEquals("First file", Files.readString(unzipped.resolve("first.txt")).strip(), "first.txt came back unchanged");
+        Classic.checkEquals("Second file", Files.readString(unzipped.resolve("second.txt")).strip(), "second.txt came back unchanged");
     }
 }

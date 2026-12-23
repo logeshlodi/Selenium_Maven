@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>DEMOQA - Tool Tips</title>
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <!-- Local stand-in for demoqa.com/tool-tips (classic tooltipExample_usingActionClass):
+       hovering adds a tooltip element to the page. -->
+  <h1>Tool Tips (local practice copy)</h1>
+  <input id="toolTipTextField" placeholder="Hover me to see">
+  <script>
+    const field = document.getElementById("toolTipTextField");
+    field.addEventListener("mouseover", () => {
+      if (!document.getElementById("textFieldToolTip")) {
+        const tip = document.createElement("div");
+        tip.id = "textFieldToolTip";
+        tip.className = "box";
+        tip.textContent = ["You hovered over", "the text field"].join(" ");
+        setTimeout(() => document.body.appendChild(tip), 300);
+      }
+    });
+    field.addEventListener("mouseout", () => document.getElementById("textFieldToolTip")?.remove());
+  </script>
+</body>
+</html>

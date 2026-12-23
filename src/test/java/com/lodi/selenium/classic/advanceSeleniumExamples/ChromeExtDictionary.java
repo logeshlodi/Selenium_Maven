@@ -20,7 +20,8 @@ import com.lodi.selenium.classic.Classic;
  *
  * <p>The {@code .crx} file is a third-party extension and is not in the repository. Pass its
  * path with {@code -Dextension.dictionary=Extension/ChromeExtDictionary.crx}; without it the
- * program says so and stops. {@code Thread.sleep(5000)} became an explicit wait.
+ * program prints "Skipped: needs ..." and stops (CI has no such file). {@code Thread.sleep(5000)}
+ * became an explicit wait, and each lookup is checked.
  */
 public class ChromeExtDictionary {
 
@@ -31,7 +32,7 @@ public class ChromeExtDictionary {
         if (crx.isEmpty()) {
             return;
         }
-        ChromeOptions opt = new ChromeOptions();
+        ChromeOptions opt = Classic.chromeOptions();
         opt.addExtensions(crx.get().toFile());
         ChromeDriver driver = new ChromeDriver(opt);
         try {
@@ -56,5 +57,6 @@ public class ChromeExtDictionary {
                 .until(ExpectedConditions.visibilityOfElementLocated(By.className("headword")))
                 .getText();
         System.out.println(text);
+        Classic.check(!text.isBlank(), "the extension looked up the word: " + text);
     }
 }

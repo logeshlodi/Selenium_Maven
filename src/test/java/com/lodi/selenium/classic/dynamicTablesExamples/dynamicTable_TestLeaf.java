@@ -9,23 +9,26 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 
+import com.lodi.selenium.classic.Classic;
+
 /**
  * Read a web table: headers, rows and cells; tick the checkbox in the row with a given text; and
  * tick the row with the lowest progress value. Topic 11 (tables).
  *
  * <p>Changed: no {@code E:\} driver path. {@code t11_tables/TablesTest} finds the column by its
  * header name and wraps the table in a small {@code HtmlTable} class, so a new column does not
- * break the index numbers used here. LeafGround has redesigned its site since; the page address
- * is the one from the laptop.
+ * break the index numbers used here. Checks that both rows were ticked.
+ *
+ * <p>Runs on a local copy of LeafGround's table page by default ({@code site/classic/leafground});
+ * {@code -Dclassic.live=true} opens the laptop's address on LeafGround, which has redesigned its site since.
  */
 public class dynamicTable_TestLeaf {
 
     public static void main(String[] args) {
-        WebDriver driver = new ChromeDriver();
+        WebDriver driver = new ChromeDriver(Classic.chromeOptions());
         try {
             driver.manage().window().maximize();
-            driver.get("http://www.leafground.com/pages/table.html");
-
+            driver.get(Classic.page("classic/leafground/table.html", "http://www.leafground.com/pages/table.html"));
             WebElement findTable = driver.findElement(By.id("table_id"));
 
             // Header details
@@ -49,17 +52,21 @@ public class dynamicTable_TestLeaf {
             for (WebElement columnElement : allcolumns) {
                 System.out.println("Column Value is : " + columnElement.getText());
             }
+            Classic.check(!tableHeader.isEmpty() && rowSize > 1 && !allcolumns.isEmpty(), "the table has headers, rows and cells");
 
             // Tick the "Vital Task" checkbox of the row with this text (could come from an Excel sheet)
             String scolumnValue = "Learn to interact with Elements";
+            WebElement ticked = null;
             for (int i = 2; i <= rowSize; i++) {
                 String sValue = driver.findElement(By.xpath("//table/tbody/tr[" + i + "]/td[1]")).getText();
                 System.out.println(sValue);
                 if (sValue.equalsIgnoreCase(scolumnValue)) {
-                    driver.findElement(By.xpath("//tbody/tr[" + i + "]/td[3]/input[1]")).click();
+                    ticked = driver.findElement(By.xpath("//tbody/tr[" + i + "]/td[3]/input[1]"));
+                    ticked.click();
                     break;
                 }
             }
+            Classic.check(ticked != null && ticked.isSelected(), "the row '" + scolumnValue + "' is ticked");
 
             // Tick the "Vital Task" checkbox of the row with the lowest progress
             List<Integer> storeProgressInList = new ArrayList<>();
@@ -69,14 +76,14 @@ public class dynamicTable_TestLeaf {
                 storeProgressInList.add(Integer.parseInt(progress.strip()));
             }
             System.out.println(storeProgressInList);
-
             String findMin = Collections.min(storeProgressInList) + "%";
             System.out.println("Lowest progress: " + findMin);
-
             // \" puts a double quote inside the XPath string
             String finalXpath = "//*[normalize-space()=\"" + findMin + "\"]/following::td[1]/input";
             System.out.println(finalXpath);
-            driver.findElement(By.xpath(finalXpath)).click();
+            WebElement lowest = driver.findElement(By.xpath(finalXpath));
+            lowest.click();
+            Classic.check(lowest.isSelected(), "the row with the lowest progress (" + findMin + ") is ticked");
         } finally {
             driver.quit();
         }

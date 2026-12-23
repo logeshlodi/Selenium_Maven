@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>First frame</title>
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <form>
+    <p><label>First Name <input name="fname"></label></p>
+    <p><label>Last Name <input name="lname"></label></p>
+    <p id="fullname"></p>
+  </form>
+  <iframe src="frame-note.html" width="500" height="50"></iframe>
+  <iframe src="frame-email.html" width="500" height="80"></iframe>
+  <script>
+    const show = () => {
+      const f = document.querySelector("[name=fname]").value, l = document.querySelector("[name=lname]").value;
+      document.getElementById("fullname").textContent = "You have entered " + f + " " + l;
+    };
+    document.querySelectorAll("input").forEach(i => i.addEventListener("input", show));
+  </script>
+</body>
+</html>

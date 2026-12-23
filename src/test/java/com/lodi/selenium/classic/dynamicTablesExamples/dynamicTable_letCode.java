@@ -7,20 +7,24 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 
+import com.lodi.selenium.classic.Classic;
+
 /**
  * Read a table's headers, count its rows, and tick the checkbox in the row whose last name is
  * "Chatterjee". Topic 11 (tables), on LetCode's table page. Compare
  * {@link dynamicTable_TestLeaf} and {@code t11_tables/TablesTest}.
+ *
+ * <p>The laptop's "Pass"/"fail" print is now a check, and the tick is checked too. Runs on a local
+ * copy of the page by default ({@code site/classic/letcode}); {@code -Dclassic.live=true} opens letcode.in.
  */
 public class dynamicTable_letCode {
 
     public static void main(String[] args) {
-        ChromeDriver driver = new ChromeDriver();
+        ChromeDriver driver = new ChromeDriver(Classic.chromeOptions());
         try {
             driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
-            driver.get("https://letcode.in/table");
+            driver.get(Classic.page("classic/letcode/table.html", "https://letcode.in/table"));
             WebElement table = driver.findElement(By.id("simpletable"));
-
             for (WebElement header : table.findElements(By.tagName("th"))) {
                 System.out.println(header.getText());
             }
@@ -29,16 +33,20 @@ public class dynamicTable_letCode {
             int size = allrows.size();
             System.out.println("Rows size: " + size);
             System.out.println(size == 3 ? "Pass" : "fail");
+            Classic.checkEquals(3, size, "the table has three rows");
 
+            WebElement present = null;
             for (WebElement row : allrows) {
                 List<WebElement> cells = row.findElements(By.tagName("td"));
                 String lastName = cells.get(1).getText();
                 System.out.println(lastName);
                 if (lastName.equals("Chatterjee")) {
-                    cells.get(3).findElement(By.tagName("input")).click();
+                    present = cells.get(3).findElement(By.tagName("input"));
+                    present.click();
                     break;
                 }
             }
+            Classic.check(present != null && present.isSelected(), "Chatterjee's checkbox is ticked");
         } finally {
             driver.quit();
         }

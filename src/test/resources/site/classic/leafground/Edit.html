@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>TestLeaf - Interact with Edit Fields</title>
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <h1>Work with Edit Fields (local practice copy)</h1>
+  <p><label for="email">Enter your email address</label> <input id="email" type="text"></p>
+  <p><label>Append a text and press keyboard tab</label> <input type="text" value="Append "></p>
+  <p><label>Get default text entered</label> <input type="text" name="username" value="TestLeaf"></p>
+  <p><label>Clear the text</label> <input type="text" name="username" value="Clear me!!"></p>
+  <p><label>Confirm that edit field is disabled</label> <input type="text" name="username" disabled></p>
+  <script>
+    // Counts real mouse presses on the e-mail field, for the classic RobotMouseEvent program.
+    const email = document.getElementById("email");
+    email.dataset.mouseDowns = "0";
+    email.addEventListener("mousedown", () => { email.dataset.mouseDowns = String(Number(email.dataset.mouseDowns) + 1); });
+  </script>
+</body>
+</html>

@@ -7,6 +7,8 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 
+import com.lodi.selenium.classic.Classic;
+
 /**
  * Different ways to size the browser window. Topic 1 (starting a browser, options).
  *
@@ -19,18 +21,19 @@ import org.openqa.selenium.chrome.ChromeOptions;
  *   <li>{@code fullscreen()}: like pressing F11.</li>
  * </ol>
  * The tests set the size with {@code --window-size} in {@code support/Browser}, which also
- * works headless, where "maximized" has no screen to fill.
+ * works headless, where "maximized" has no screen to fill. The program checks the exact size of
+ * way 3, which is the same everywhere. Opens a local page by default; {@code -Dclassic.live=true}
+ * opens LeafGround.
  */
 public class differentWays_Maximize {
 
     public static void main(String[] args) {
-        ChromeOptions options = new ChromeOptions();
+        ChromeOptions options = Classic.chromeOptions();
         options.addArguments("--start-maximized");
-
         WebDriver driver = new ChromeDriver(options);
         try {
             driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
-            driver.get("https://www.leafground.com");
+            driver.get(Classic.page("classic/leafground/home.html", "https://www.leafground.com"));
             System.out.println("Started maximized: " + driver.manage().window().getSize());
 
             driver.manage().window().maximize();
@@ -38,6 +41,7 @@ public class differentWays_Maximize {
 
             driver.manage().window().setSize(new Dimension(800, 500));
             System.out.println("setSize(800, 500): " + driver.manage().window().getSize());
+            Classic.checkEquals(new Dimension(800, 500), driver.manage().window().getSize(), "setSize gave the exact size");
 
             driver.manage().window().fullscreen();
             System.out.println("fullscreen(): " + driver.manage().window().getSize());

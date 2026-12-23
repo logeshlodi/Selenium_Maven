@@ -14,14 +14,20 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import com.lodi.selenium.classic.Classic;
+
 /**
  * Pick a date in a two-month jQuery UI date picker by clicking: read the month titles, click
  * "Next" until the wanted month shows, then click the day. Topic 12 (forms, date fields).
  *
  * <p>Changed: the date was a fixed "31 October 2019", which a booking site no longer offers; it is
  * now two months from today. The recursion became a loop with a limit of 12 months, so a wrong
- * locator cannot loop forever, and the sleeps became explicit waits. SpiceJet has redesigned its
- * site since, so the element ids are the ones from the laptop and may no longer match.
+ * locator cannot loop forever, and the sleeps became explicit waits. The laptop's
+ * "Status -- Passed/Failed" print is now a check that the search ran for the picked date.
+ *
+ * <p>SpiceJet has redesigned its site since, so the program runs on a local copy of the old form
+ * by default ({@code site/classic/spicejet}, with the element ids from the laptop);
+ * {@code -Dclassic.live=true} opens spicejet.com, where those ids may no longer match.
  * {@code t12_forms/FormsTest} fills an {@code <input type=date>} on the local practice site.
  */
 public class handleCalendar_clickDatePicker {
@@ -30,16 +36,17 @@ public class handleCalendar_clickDatePicker {
     static WebDriverWait wait;
 
     public static void main(String[] args) {
-        driver = new ChromeDriver();
+        driver = new ChromeDriver(Classic.chromeOptions());
         try {
             wait = new WebDriverWait(driver, Duration.ofSeconds(30));
             driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(30));
-            driver.get("https://www.spicejet.com/");
+            driver.get(Classic.page("classic/spicejet/index.html", "https://www.spicejet.com/"));
             driver.manage().window().maximize();
 
             // Enter Departure From
             driver.findElement(By.id("ctl00_mainContent_ddl_originStation1_CTXT")).clear();
             driver.findElement(By.id("ctl00_mainContent_ddl_originStation1_CTXT")).sendKeys("DEL");
+
             // Enter Arrival To
             driver.findElement(By.id("ctl00_mainContent_ddl_destinationStation1_CTXT")).clear();
             driver.findElement(By.id("ctl00_mainContent_ddl_destinationStation1_CTXT")).sendKeys("GOI");
@@ -50,7 +57,6 @@ public class handleCalendar_clickDatePicker {
             String[] departDateArr = departDate.split(" ");
             String monthYear = departDateArr[1] + " " + departDateArr[2];
             String day = departDateArr[0];
-
             selectDate(monthYear, day);
 
             // Click on the Find Flights button
@@ -61,6 +67,11 @@ public class handleCalendar_clickDatePicker {
             System.out.println(shown
                     ? "Status -- Passed | Available Flights are displayed successfully"
                     : "Status -- Failed | Available Flights are not displayed");
+            Classic.check(shown, "the available flights are shown");
+            if (!Classic.live()) {
+                Classic.checkEquals("Flights on " + departDate, driver.findElement(By.id("flight-summary")).getText(),
+                        "the search ran for the picked date");
+            }
         } finally {
             driver.quit();
         }

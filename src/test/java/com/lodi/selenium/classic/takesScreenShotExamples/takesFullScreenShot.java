@@ -17,23 +17,23 @@ import com.lodi.selenium.classic.Classic;
  * page, not the whole page; {@link takesEntireScreen_usingAShot} and
  * {@code t14_screenshots/ScreenshotsTest} take the whole page. Saved under
  * {@code target/classic/screenshots}.
+ *
+ * <p>Changed: a failed copy now stops the program instead of only printing the message, and the
+ * saved file is checked. Runs on a local copy of demoqa's alerts page by default;
+ * {@code -Dclassic.live=true} opens demoqa.com.
  */
 public class takesFullScreenShot {
 
-    public static void main(String[] args) {
-        WebDriver driver = new ChromeDriver();
+    public static void main(String[] args) throws IOException {
+        WebDriver driver = new ChromeDriver(Classic.chromeOptions());
         try {
-            driver.get("https://demoqa.com/alerts");
-
+            driver.get(Classic.page("classic/demoqa/alerts.html", "https://demoqa.com/alerts"));
             File screenshot = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);
             File destination = Classic.outputDir("screenshots")
                     .resolve("TakesFullScreenshot_" + Classic.timestamp() + ".png").toFile();
-            try {
-                FileHandler.copy(screenshot, destination);
-                System.out.println("Saved " + destination.getAbsolutePath());
-            } catch (IOException e) {
-                System.out.println(e.getMessage());
-            }
+            FileHandler.copy(screenshot, destination);
+            System.out.println("Saved " + destination.getAbsolutePath());
+            Classic.checkPicture(destination);
         } finally {
             driver.quit();
         }

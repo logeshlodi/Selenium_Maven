@@ -24,7 +24,8 @@ import com.lodi.selenium.classic.Classic;
  * {@code -Dextension.weather=Extension/AutomateWeatherApp.crx}. Without it the program says so
  * and stops. The extension id in the address belongs to that extension. Chrome loads extensions
  * only with a visible window (or {@code --headless=new}). The {@code Thread.sleep} calls became
- * explicit waits.
+ * explicit waits. Without the file the program prints "Skipped: needs ..." (CI has no such file),
+ * and with it it checks that the extension shows the searched location.
  */
 public class AutomateWeatherApp {
 
@@ -33,7 +34,7 @@ public class AutomateWeatherApp {
         if (crx.isEmpty()) {
             return;
         }
-        ChromeOptions op = new ChromeOptions();
+        ChromeOptions op = Classic.chromeOptions();
         op.addExtensions(crx.get().toFile());
 
         ChromeDriver driver = new ChromeDriver(op);
@@ -54,6 +55,7 @@ public class AutomateWeatherApp {
             // Wait for the location text to change instead of sleeping.
             wait.until(ExpectedConditions.not(ExpectedConditions.textToBePresentInElement(location, defaultLocation)));
             System.out.println(location.getText());
+            Classic.check(!location.getText().equals(defaultLocation), "the extension shows the searched location: " + location.getText());
         } finally {
             driver.quit();
         }

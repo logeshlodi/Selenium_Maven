@@ -259,7 +259,7 @@
         <profile>
             <id>no-browser</id>
             <properties>
-                <excludedGroups>ui,remote</excludedGroups>
+                <excludedGroups>ui,remote,classic</excludedGroups>
             </properties>
         </profile>
     </profiles>

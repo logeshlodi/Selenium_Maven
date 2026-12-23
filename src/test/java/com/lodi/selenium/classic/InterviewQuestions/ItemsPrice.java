@@ -7,21 +7,24 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 
+import com.lodi.selenium.classic.Classic;
+
 /**
  * Interview question: add up the prices in a web table and compare the sum with the table's
  * total row. Topic 11 (tables).
  *
- * <p>Runs on LetCode's table page. {@code t11_tables/TablesTest} does the same with a column
- * found by its header name and an assertion instead of printing "Pass".
+ * <p>Runs on a local copy of LetCode's table page by default ({@code site/classic/letcode}),
+ * {@code -Dclassic.live=true} on letcode.in/table. "Pass"/"Fail" is now a check that stops the
+ * program when the sum is wrong. {@code t11_tables/TablesTest} does the same with a column found
+ * by its header name.
  */
 public class ItemsPrice {
 
     public static void main(String[] args) {
-        ChromeDriver driver = new ChromeDriver();
+        ChromeDriver driver = new ChromeDriver(Classic.chromeOptions());
         try {
             driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(30));
-            driver.get("https://letcode.in/table");
-
+            driver.get(Classic.page("classic/letcode/table.html", "https://letcode.in/table"));
             WebElement table = driver.findElement(By.id("shopping"));
             List<WebElement> rows = table.findElements(By.cssSelector("tbody tr"));
             int sum = 0;
@@ -33,7 +36,9 @@ public class ItemsPrice {
             }
             System.out.println("Total " + sum);
             WebElement sumPrice = driver.findElement(By.xpath("//table[@id='shopping']/tfoot/td[2]"));
-            System.out.println(Integer.parseInt(sumPrice.getText().strip()) == sum ? "Pass" : "Fail");
+            int total = Integer.parseInt(sumPrice.getText().strip());
+            System.out.println(total == sum ? "Pass" : "Fail");
+            Classic.checkEquals(total, sum, "the sum of the prices equals the total row");
         } finally {
             driver.quit();
         }

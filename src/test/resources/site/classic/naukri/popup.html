@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Pop-up</title>
+</head>
+<body>
+  <h1 id="company"></h1>
+  <script>
+    const company = new URLSearchParams(location.search).get("company") || "Pop-up";
+    document.title = company;
+    document.getElementById("company").textContent = company;
+  </script>
+</body>
+</html>

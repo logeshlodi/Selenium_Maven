@@ -1,5 +1,6 @@
 package com.lodi.selenium.classic.takesScreenShotExamples;
 
+import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 
@@ -7,6 +8,7 @@ import javax.imageio.ImageIO;
 
 import org.openqa.selenium.Alert;
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 
@@ -25,14 +27,17 @@ import ru.yandex.qatools.ashot.shooting.ShootingStrategies;
  * DevTools instead ({@code t14_screenshots/ScreenshotsTest}). It is kept here as a second way, and
  * the pom adds it for this program only. {@code takeScreenshot(driver, element)} takes one
  * element. The picture goes to {@code target/classic/screenshots} instead of a {@code D:\} folder.
+ *
+ * <p>Checks that the picture is taller than the window, which shows that AShot pasted the whole
+ * page. Runs on a local copy of demoqa's alerts page by default ({@code site/classic/demoqa});
+ * {@code -Dclassic.live=true} opens demoqa.com.
  */
 public class takesEntireScreen_usingAShot {
 
     public static void main(String[] args) throws IOException {
-        WebDriver driver = new ChromeDriver();
+        WebDriver driver = new ChromeDriver(Classic.chromeOptions());
         try {
-            driver.get("https://demoqa.com/alerts");
-
+            driver.get(Classic.page("classic/demoqa/alerts.html", "https://demoqa.com/alerts"));
             driver.findElement(By.xpath("//*[@id ='alertButton']")).click();
             Alert simpleAlert = driver.switchTo().alert();
             simpleAlert.accept();
@@ -44,6 +49,11 @@ public class takesEntireScreen_usingAShot {
                     .resolve("TakesFullScreenshot_" + Classic.timestamp() + ".png").toFile();
             ImageIO.write(s.getImage(), "PNG", destination);
             System.out.println("Saved " + destination.getAbsolutePath());
+
+            BufferedImage saved = Classic.checkPicture(destination);
+            long windowHeight = ((Number) ((JavascriptExecutor) driver).executeScript("return window.innerHeight")).longValue();
+            Classic.check(saved.getHeight() > windowHeight,
+                    "the picture (" + saved.getHeight() + " px high) is taller than the window (" + windowHeight + " px)");
         } finally {
             driver.quit();
         }
