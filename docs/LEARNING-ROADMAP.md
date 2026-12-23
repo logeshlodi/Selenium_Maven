@@ -49,6 +49,33 @@ Run one topic: `./mvnw test -Dtest='com.lodi.selenium.t05_actions.**' -Dheadless
 Then read `support/`: the browser factory, the settings order, and the extension that ties it together.
 That is a complete, small enterprise framework. Compare it with a "BaseTest" class you may have used.
 
+## More ways: your earlier examples
+
+The `classic` package holds 83 earlier `main()` programs (from the laptop copy), updated for Selenium 4 and
+Java 25. They do the same topics another way, on live practice sites, and many are interview questions
+("different ways to refresh", "enter text without sendKeys"). After a topic's test, run its classic
+programs and compare. They are compiled by every build but not run by CI. Every program, with what
+changed: [CLASSIC-EXAMPLES.md](CLASSIC-EXAMPLES.md).
+
+| # | Topic | Classic programs (package `com.lodi.selenium.classic`) |
+| --- | --- | --- |
+| 1 | First script, browser options | `differentWays_Maximize`, `differentWays_Refresh`, `desiredCapabilitiesExamples` (incognito in Chrome, Edge, Firefox, Opera; attach to a running Chrome), `handleUntrustedSSL_*`, extension examples |
+| 2 | Locators | `GetGoogleSuggestions`, `SearchResultLinks`, `activeElementExamples`, `NoSuchElementExample`, `hyperLinkExamples` |
+| 3 | Element state | `buttonExamples`, `editFieldsExamples`, `checkBoxExample`, `TextUnderlinedOrNot`, `tooltipExample_usingTitleAttribute`, exception examples |
+| 4 | Waits | `waitConceptExamples` (4 explicit waits, 3 fluent waits, implicit wait), `StaleElementReferenceExample` |
+| 5 | Actions | `dragAndDropExamples` (7 programs), `robotClassExamples.RobotMouseEvent`, `differentWays_GoogleSearch`, `tooltipExample_usingActionClass` |
+| 6 | Frames | `handlingIFrames_LetCode`, `handlingIFrames_TestLeaf`, `NoSuchFrameExceptionExample` |
+| 7 | Windows | `windowHandling_letCode`, `windowHandling_LearnAutomation`, `UST_AutomationQuestion` |
+| 8 | Alerts | `alertExamples`, `ExplicitWait_alertIsPresent`, `RightClick`, `UnhandledAlertExample` |
+| 9 | JavaScript | `scrollDownExamples`, `scrollDownExamples_usingRobot`, `HighLight`, `PrintTitle`, `inputWithoutSendKeysExample`, `handleSSLExamples` (Safari), `clipBoardCopyPasteExamples` |
+| 11 | Tables | `dynamicTable_TestLeaf`, `dynamicTable_letCode`, `ItemsPrice` |
+| 12 | Forms | `handleDropDown_TestLeaf`, `handleDropDown_letCode`, `calendarExamples` (4 date pickers), `radioButtonExampes`, `autoCompletionExamples` |
+| 13 | Files | `fileDownloadExamples`, `fileUploadExamples` (Robot and the OS dialog), `zipFileExamples` |
+| 14 | Screenshots | `takesScreenShotExamples` (window, element, cropped element, AShot full page, Robot with an alert), `SeleniumScreenShot` |
+| 15 | Cookies | `ReadCookieDetails` then `useStoredCookie` (save a session to a file and reuse it) |
+| 17 | Page objects | `activeElementExamples` (PageFactory) |
+| 19, 20 | Parallel, Grid | `NoSuchSessionExceptionExample`, `UnreachableBrowserExample` |
+
 ## Selenium 3 to Selenium 4
 
 | Selenium 3 habit | Selenium 4 way | Topic |
@@ -60,7 +87,7 @@ That is a complete, small enterprise framework. Compare it with a "BaseTest" cla
 | `implicitlyWait(10, TimeUnit.SECONDS)` | `implicitlyWait(Duration.ofSeconds(10))` | 4 |
 | JavaScript or Robot to open a tab | `driver.switchTo().newWindow(WindowType.TAB)` | 7 |
 | JavaScript to reach a shadow root | `element.getShadowRoot()` | 10 |
-| AShot for element screenshots | `element.getScreenshotAs(...)` | 14 |
+| AShot for element screenshots | `element.getScreenshotAs(...)` (AShot kept in `classic.takesScreenShotExamples` for comparison) | 14 |
 | Chrome DevTools (CDP) for logs | WebDriver BiDi (`LogInspector`) | 18 |
 | `--headless` | `--headless=new` (Chrome and Edge) | support |
 | Selenium Grid 3 hub and node jars | Grid 4 in Docker (`selenium/hub`, `selenium/node-*`) | 20 |

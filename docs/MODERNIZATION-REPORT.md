@@ -66,8 +66,8 @@ menu is now the last element on the page, and the page's comment explains the le
 | --- | --- | --- | --- |
 | selenium-java | 4.19.1 | 4.55.0 | Latest stable |
 | webdrivermanager | 6.1.0 | removed | Unused; Selenium Manager does the job |
-| ashot | 1.5.4 | removed | Unused and unmaintained; Selenium takes element screenshots, Firefox and CDP take full pages |
-| commons-io | 2.16.1 | removed | Unused; `java.nio.file.Files` covers file copies |
+| ashot | 1.5.4 | removed, later back in test scope | Unused and unmaintained; Selenium takes element screenshots, Firefox and CDP take full pages. Back for one classic program (see CLASSIC-EXAMPLES.md) |
+| commons-io | 2.16.1 | removed, later back in test scope (2.22.0) | Unused; `java.nio.file.Files` covers file copies. Back for one classic program (see CLASSIC-EXAMPLES.md) |
 | junit-jupiter (via junit-bom) | none | 6.1.3 | Runs the examples |
 | assertj-core | none | 3.27.7 | Fluent and soft assertions |
 | slf4j-api, slf4j-simple | none | 2.0.20 | Logging |

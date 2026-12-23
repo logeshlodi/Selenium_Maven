@@ -1,5 +1,19 @@
 # Changelog
 
+## Laptop examples brought in (December 2026)
+
+- 83 `main()` programs from the laptop copy (the `laptop-files` branch, old folder
+  `Selenium_Maven/src/main/java`) are now in `com.lodi.selenium.classic.<package>`, package and class
+  names kept, updated for Selenium 4.55 and Java 25. They are a second way next to the numbered topics,
+  compiled by every build and not run by CI. Mapping: `docs/CLASSIC-EXAMPLES.md`; per-topic table in the roadmap.
+- `FirstScript` keeps the laptop change to `seleniumBasics` (a separator line before the title check).
+- AShot 1.5.4 and commons-io 2.22.0 are back in test scope for two screenshot programs; Gson and
+  commons-io are pinned to current versions because AShot asks for old, vulnerable ones.
+- `-Dexec.mainClass=...` now really changes the program `exec:java` runs (the main class is a property,
+  not plugin configuration, which the command line could not override).
+- `.gitignore` covers the laptop-only files: browser extensions, saved cookies, run screenshots, e-books,
+  Copilot memory.
+
 ## Project folder flattened (December 2026)
 
 - The project files moved from the `Selenium_Maven/` subfolder to the repository root, so a clone opens

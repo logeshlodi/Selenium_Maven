@@ -12,6 +12,9 @@ Thank you for helping improve this learning repository. Every example is a test 
 - **No public demo sites in the default build.** Add a page to `src/test/resources/site` and link it from
   `index.html`. Only the Grid example uses a public page (Selenium's own test form).
 - **No secrets.** Read keys and URLs from system properties or environment variables (`support/Settings`).
+- **Classic programs** (`com.lodi.selenium.classic`) are the exception: plain `main()` programs on live
+  practice sites, kept as a second way to do a topic. They have no `@Test` methods, so CI only compiles them.
+  Add one there only to show another way, map it in `docs/CLASSIC-EXAMPLES.md`, and write files under `target/`.
 
 ## Before you open a pull request
 
