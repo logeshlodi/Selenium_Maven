@@ -5,9 +5,7 @@
   <title>Mouse and keyboard</title>
   <link rel="stylesheet" href="style.css">
   <style>
-    /* The submenu floats over the page instead of pushing it down. If opening a menu moves the
-       elements below it, a mouse that passes over the menu (Firefox moves the pointer in steps)
-       clicks where a button used to be. */
+    /* The submenu floats over the page instead of pushing other elements down. */
     #menu { position: relative; }
     #menu .submenu { display: none; position: absolute; left: 0; top: 100%; margin: 0; background: #fff; border: 1px solid #999; }
     #menu:hover .submenu { display: block; }
@@ -18,9 +16,6 @@
 </head>
 <body>
   <h1>Mouse and keyboard</h1>
-  <div id="menu" class="box">Products (hover me)
-    <ul class="submenu"><li id="laptops">Laptops</li><li>Phones</li></ul>
-  </div>
   <button id="double" type="button">Double-click me</button>
   <button id="context" type="button">Right-click me</button>
   <p id="mouse-result">No mouse action yet</p>
@@ -34,6 +29,14 @@
     <div id="done">Done column</div>
   </div>
   <p id="drop-result">The card is in To do</p>
+
+  <!-- The hover menu is last on purpose. Firefox moves the pointer in steps from where it was
+       to the target, so a menu on the way opens on its own, and its submenu can cover the
+       button the test wanted to click. Real pages do this too: when a mouse action hits the
+       wrong element, look at what the pointer passed over. -->
+  <div id="menu" class="box">Products (hover me)
+    <ul class="submenu"><li id="laptops">Laptops</li><li>Phones</li></ul>
+  </div>
   <script>
     const mouse = document.getElementById('mouse-result');
     document.getElementById('double').addEventListener('dblclick', () => { mouse.textContent = 'Double click'; });
