@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Locators</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .grid { display: grid; grid-template-columns: repeat(3, 8rem); gap: 1rem; margin-top: 1rem; }
+    .grid div { border: 1px solid #999; padding: .5rem; text-align: center; }
+  </style>
+</head>
+<body>
+  <h1 class="page-title">Locators</h1>
+  <form id="signup">
+    <label for="first-name">First name</label>
+    <input id="first-name" name="firstName" class="text-field required" placeholder="Your first name">
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" class="text-field" data-testid="email-input">
+    <button type="button" class="btn primary">Sign up</button>
+    <button type="button" class="btn">Cancel</button>
+  </form>
+  <nav>
+    <a href="welcome.html">Welcome page</a> |
+    <a href="index.html">Back to all practice pages</a>
+  </nav>
+  <ul id="fruits">
+    <li>Apple</li>
+    <li class="favourite">Mango</li>
+    <li>Orange</li>
+  </ul>
+  <div class="grid" id="compass">
+    <div id="north-west">North west</div><div id="north">North</div><div id="north-east">North east</div>
+    <div id="west">West</div><div id="centre">Centre</div><div id="east">East</div>
+    <div id="south-west">South west</div><div id="south">South</div><div id="south-east">South east</div>
+  </div>
+</body>
+</html>

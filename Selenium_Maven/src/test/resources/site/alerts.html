@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Alerts</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>JavaScript alerts</h1>
+  <button id="alert" type="button">Show an alert</button>
+  <button id="confirm" type="button">Show a confirm</button>
+  <button id="prompt" type="button">Show a prompt</button>
+  <p id="result">Nothing yet</p>
+  <script>
+    const result = document.getElementById('result');
+    document.getElementById('alert').addEventListener('click', () => { alert('Saved!'); result.textContent = 'Alert closed'; });
+    document.getElementById('confirm').addEventListener('click', () => {
+      result.textContent = confirm('Delete the file?') ? 'You pressed OK' : 'You pressed Cancel';
+    });
+    document.getElementById('prompt').addEventListener('click', () => {
+      const name = prompt('Your name?');
+      result.textContent = name === null ? 'You cancelled' : 'Hello ' + name;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Waits</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Waits</h1>
+  <p>Each button changes the page after a delay, like a slow API call.</p>
+  <button id="start" type="button">Load the greeting</button>
+  <p id="loading" hidden>Loading...</p>
+  <h2 id="finish" hidden>Hello World!</h2>
+
+  <button id="enable" type="button">Enable the field</button>
+  <input id="later" disabled placeholder="Enabled after 1 second">
+
+  <button id="add" type="button">Add a row</button>
+  <ul id="rows"></ul>
+
+  <button id="count" type="button">Count to five</button>
+  <p id="counter">0</p>
+  <script>
+    const later = (ms, fn) => setTimeout(fn, ms);
+    document.getElementById('start').addEventListener('click', () => {
+      document.getElementById('loading').hidden = false;
+      later(1000, () => {
+        document.getElementById('loading').hidden = true;
+        document.getElementById('finish').hidden = false;
+      });
+    });
+    document.getElementById('enable').addEventListener('click', () => {
+      later(1000, () => { document.getElementById('later').disabled = false; });
+    });
+    document.getElementById('add').addEventListener('click', () => {
+      later(800, () => {
+        const li = document.createElement('li');
+        li.textContent = 'Row ' + (document.querySelectorAll('#rows li').length + 1);
+        document.getElementById('rows').appendChild(li);
+      });
+    });
+    document.getElementById('count').addEventListener('click', () => {
+      let n = 0;
+      const timer = setInterval(() => {
+        n += 1;
+        document.getElementById('counter').textContent = n;
+        if (n === 5) { clearInterval(timer); }
+      }, 300);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Upload and download</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Upload and download</h1>
+  <label for="upload">Choose a file</label>
+  <input id="upload" type="file">
+  <p id="upload-result">No file chosen</p>
+  <h2>Downloads</h2>
+  <ul>
+    <li><a id="report-link" href="downloads/report.csv">report.csv</a></li>
+    <li><a id="notes-link" href="downloads/notes.txt">notes.txt</a></li>
+  </ul>
+  <script>
+    document.getElementById('upload').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      document.getElementById('upload-result').textContent = file ? 'Uploaded ' + file.name + ' (' + file.size + ' bytes)' : 'No file chosen';
+    });
+  </script>
+</body>
+</html>
