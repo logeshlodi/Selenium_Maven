@@ -52,10 +52,16 @@ class ActionsTest {
     @DisplayName("double click and right click")
     void doubleAndRightClick() {
         actions.doubleClick(driver.findElement(By.id("double"))).perform();
-        assertThat(driver.findElement(By.id("mouse-result")).getText()).isEqualTo("Double click");
+        // Firefox fires the dblclick event a moment after perform() returns: wait for the text.
+        assertThat(resultBecomes("Double click")).isTrue();
 
         actions.contextClick(driver.findElement(By.id("context"))).perform();
-        assertThat(driver.findElement(By.id("mouse-result")).getText()).isEqualTo("Right click");
+        assertThat(resultBecomes("Right click")).isTrue();
+    }
+
+    private boolean resultBecomes(String text) {
+        return new WebDriverWait(driver, Duration.ofSeconds(3))
+                .until(ExpectedConditions.textToBe(By.id("mouse-result"), text));
     }
 
     @Test

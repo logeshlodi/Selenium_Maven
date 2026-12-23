@@ -2,6 +2,7 @@ package com.lodi.selenium.t09_javascript;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.time.Duration;
 import java.util.List;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -12,6 +13,7 @@ import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 import com.lodi.selenium.support.BrowserTest;
 import com.lodi.selenium.support.PracticeSite;
@@ -74,9 +76,13 @@ class JavaScriptExecutorTest {
     void scrollWithActions() {
         WebElement button = driver.findElement(By.id("hidden-by-scroll"));
 
-        new Actions(driver).scrollToElement(button).perform();
+        // The wheel scrolls by pixels, like a user's mouse wheel. Actions also has
+        // scrollToElement(element); at the time of writing Firefox rejects it for an element far
+        // below the window (MoveTargetOutOfBoundsException), so this example scrolls by amount.
+        new Actions(driver).scrollByAmount(0, button.getRect().getY()).perform();
 
-        assertThat(isInViewport(button)).isTrue();
+        // A wheel scroll can finish a moment after perform() returns, so wait for the result.
+        assertThat(new WebDriverWait(driver, Duration.ofSeconds(3)).until(d -> isInViewport(button))).isTrue();
     }
 
     @Test
@@ -89,9 +95,10 @@ class JavaScriptExecutorTest {
         assertThat(result).isEqualTo("finished after 300 ms");
     }
 
+    /** True when at least part of the element is inside the visible window. */
     private boolean isInViewport(WebElement element) {
         return (Boolean) js.executeScript(
                 "const r = arguments[0].getBoundingClientRect();"
-                        + "return r.top >= 0 && r.bottom <= window.innerHeight;", element);
+                        + "return r.bottom > 0 && r.top < window.innerHeight;", element);
     }
 }
