@@ -10,13 +10,16 @@ import java.lang.reflect.Modifier;
 import java.net.URISyntaxException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import org.junit.jupiter.api.Assumptions;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Named;
 import org.junit.jupiter.api.Tag;
@@ -31,7 +34,9 @@ import org.junit.jupiter.params.provider.MethodSource;
  * <p>Each program opens its local practice page by default (see {@link Classic#page}) and stops
  * with an {@link AssertionError} when its check fails, which fails its test here. A program that
  * needs something that is not on the machine (a Chrome extension file, Opera, Safari) prints
- * {@code Skipped: needs ...} and shows as skipped, with that reason, in the test report.
+ * {@code Skipped: needs ...} and shows as skipped, with that reason, in the test report; every skip
+ * (a whole program, or one Robot part of a program) is also listed in
+ * {@code target/classic/skipped.md}, which CI adds to the job summary.
  *
  * <p>Settings (system properties):
  * <ul>
@@ -65,6 +70,11 @@ class ClassicProgramsRunTest {
         return all.map(program -> Named.of(program.getName().substring(Classic.class.getPackageName().length() + 1), program));
     }
 
+    @BeforeAll
+    static void startANewSkipReport() throws IOException {
+        Files.deleteIfExists(Classic.outputDir(".").resolve("skipped.md"));
+    }
+
     @Test
     @DisplayName("all 83 programs from the laptop are found")
     void everyProgramIsFound() {
@@ -82,11 +92,27 @@ class ClassicProgramsRunTest {
         } catch (InvocationTargetException e) {
             throw e.getCause();
         }
+        String name = program.getName().substring(Classic.class.getPackageName().length() + 1);
         List<String> parts = Classic.skippedParts();
+        Optional<String> skipped = Classic.skipped();
+        if (skipped.isPresent()) {
+            report("- `" + name + "` (whole program): " + skipped.get());
+            Assumptions.abort(program.getSimpleName() + " skipped: " + skipped.get());
+        }
         if (!parts.isEmpty()) {
             System.out.println("Ran without these parts: " + parts);
+            parts.forEach(part -> report("- `" + name + "` (one part, the rest ran): " + part));
         }
-        Classic.skipped().ifPresent(reason -> Assumptions.abort(program.getSimpleName() + " skipped: " + reason));
+    }
+
+    /** Appends a line to target/classic/skipped.md, which CI shows in the job summary. */
+    private static synchronized void report(String line) {
+        try {
+            Files.writeString(Classic.outputDir(".").resolve("skipped.md"), line + System.lineSeparator(),
+                    StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
     }
 
     /** Classes under com/lodi/selenium/classic that have {@code public static void main(String[])}. */

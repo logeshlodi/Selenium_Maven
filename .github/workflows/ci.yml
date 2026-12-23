@@ -52,22 +52,14 @@ jobs:
       - name: List the classic programs that printed "Skipped"
         if: always()
         run: |
-          "$(command -v python3 || command -v python)" - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
-          import glob
-          import xml.etree.ElementTree as ET
-          print("### Classic programs skipped in this job\n")
-          print("Robot and clipboard programs run in the 'classic desktop programs' job instead;")
-          print("the others need a file or a browser that CI does not have (docs/CLASSIC-EXAMPLES.md).\n")
-          found = False
-          for report in sorted(glob.glob("target/surefire-reports/TEST-*Classic*.xml")):
-              for case in ET.parse(report).iter("testcase"):
-                  skipped = case.find("skipped")
-                  if skipped is not None:
-                      found = True
-                      print(f"- {case.get('name')}: {skipped.get('message')}")
-          if not found:
-              print("- none")
-          PY
+          {
+            echo "### Classic programs: what was skipped in this job"
+            echo
+            echo "Robot and clipboard programs run in the 'classic desktop programs' job instead;"
+            echo "the others need a file or a browser that CI does not have (see docs/CLASSIC-EXAMPLES.md)."
+            echo
+            cat target/classic/skipped.md 2>/dev/null || echo "- nothing"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
       - name: HTML test report
         if: always()
         run: ./mvnw -B -ntp -q surefire-report:report-only
@@ -183,6 +175,7 @@ jobs:
         # Chrome's package brings one, Edge's does not, so Edge exits at start. This allows them again.
         run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Run every classic program against its live site
+        id: live
         continue-on-error: true
         run: |
           xvfb-run -a -s "-screen 0 1920x1080x24" bash -c '
@@ -194,7 +187,7 @@ jobs:
         if: always()
         run: |
           {
-            echo "### Classic programs on live sites"
+            echo "### Classic programs on live sites - ${{ steps.live.outcome }} (this job does not block)"
             grep -h '<testsuite ' target/surefire-reports/TEST-*Classic*.xml | grep -o 'tests="[0-9]*"\|failures="[0-9]*"\|errors="[0-9]*"\|skipped="[0-9]*"' | tr '\n' ' '
             echo
           } | tee -a "$GITHUB_STEP_SUMMARY"
@@ -224,8 +217,12 @@ jobs:
       - name: Allow Safari to be automated
         run: sudo safaridriver --enable
       - name: Run handleSSLExamples on Safari
+        id: safari
         continue-on-error: true
         run: ./mvnw -B -ntp test -Dtest=ClassicProgramsRunTest -Dsurefire.failIfNoSpecifiedTests=false -Dclassic.only=handleSSLExamples
+      - name: Result (this job does not block the PR)
+        if: always()
+        run: echo "handleSSLExamples on Safari - ${{ steps.safari.outcome }}" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Upload reports
         if: always()
         uses: actions/upload-artifact@v7
