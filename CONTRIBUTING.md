@@ -1,0 +1,25 @@
+# Contributing
+
+Thank you for helping improve this learning repository. Every example is a test that runs and teaches one idea.
+
+## Ground rules
+
+- **Put a test in the package for its topic** (`t01_first_script` … `t20_remote_grid`), and explain the
+  idea in its Javadoc: what it shows and why.
+- **One idea per test class.** Keep examples small; do not add a framework to show a single method.
+- **Tests must pass on Chrome, Firefox and Edge.** CI runs all three.
+- **No `Thread.sleep` to wait for a page.** Use an explicit wait.
+- **No public demo sites in the default build.** Add a page to `src/test/resources/site` and link it from
+  `index.html`. Only the Grid example uses a public page (Selenium's own test form).
+- **No secrets.** Read keys and URLs from system properties or environment variables (`support/Settings`).
+
+## Before you open a pull request
+
+1. `./mvnw verify` passes (use `-Pno-browser` if you have no browser; CI runs the browser tests).
+2. No new compiler warnings (`-Xlint:all` is on).
+3. New topics are listed in README and `docs/LEARNING-ROADMAP.md`, with interview questions in `docs/INTERVIEW-PREP.md`.
+4. `CHANGELOG.md` mentions anything a learner would notice.
+
+## Commit messages
+
+Say what changed and why, in the present tense: "Wait for the message instead of sleeping".
