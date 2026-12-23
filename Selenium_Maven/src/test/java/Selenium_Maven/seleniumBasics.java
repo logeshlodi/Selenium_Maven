@@ -16,7 +16,7 @@ public class seleniumBasics {
 		//System.setProperty("webdriver.gecko.driver","E:\\Selenium Automation\\Selenium Driver Packages\\Firefox\\geckodriver.exe");
 		//WebDriver driver = new FirefoxDriver();
 		//comment the above 2 lines and uncomment below 2 lines to use Chrome
-		System.setProperty("webdriver.chrome.driver","E:\\Selenium Automation\\Dependency Jar Files\\Selenium Driver Packages\\Chrome\\chromedriver.exe");
+		//System.setProperty("webdriver.chrome.driver","D:\\Selenium Automation\\Dependency Jar Files\\Selenium Driver Packages\\Chrome\\chromedriver.exe");
 		//WebDriverManager.chromedriver().setup();
 		
 		
@@ -41,6 +41,8 @@ public class seleniumBasics {
 		//Halt the program execution for 2 seconds
 		//Thread.sleep(2000);
 
+		System.out.println("------------------------------------------------------------------------------------------");
+		
 
 		// get the actual value of the title
 		actualTitle = driver.getTitle();
