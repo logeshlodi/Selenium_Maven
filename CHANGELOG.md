@@ -20,3 +20,4 @@
 - README, learning roadmap with a Selenium 3 to 4 table, interview preparation, enterprise notes,
   setup and troubleshooting guide, modernization and validation report, contributing guide, security policy,
   issue and pull request templates, CODEOWNERS.
+- MIT licence (`LICENSE`).

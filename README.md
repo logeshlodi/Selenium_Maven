@@ -4,6 +4,7 @@
 ![Java 25](https://img.shields.io/badge/Java-25-007396)
 ![Selenium 4.55](https://img.shields.io/badge/Selenium-4.55-43B02A)
 ![JUnit 6.1](https://img.shields.io/badge/JUnit-6.1-25A162)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 A learning repository for **Selenium WebDriver** in Java, built and run with **Maven**.
 It walks through **20 numbered topics**, from a first `main()` script to locators, waits, frames,
@@ -195,3 +196,7 @@ file-by-file changes, dependencies, compatibility, risks and future work. [CHANG
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+
+## License
+
+Released under the [MIT License](LICENSE).

@@ -58,6 +58,7 @@ menu is now the last element on the page, and the page's comment explains the le
 | new `.github/dependabot.yml` | Updates | Dependabot ran with defaults (one past PR) | Grouped weekly Maven and Actions updates | Fewer, clearer update PRs | none |
 | new `.gitattributes`, `.editorconfig` | Consistency | | LF endings (CRLF for `.cmd`), indentation | Same files on Windows and Linux | none |
 | new README, `docs/*`, community files | Documentation | No README | Added | Learning and interview guide | none |
+| new `LICENSE` | Licence | No licence, so others could not legally reuse the examples | MIT | Same licence as your other learning repositories | none |
 
 ## Dependency report
 
