@@ -82,7 +82,8 @@ class JavaScriptExecutorTest {
         new Actions(driver).scrollByAmount(0, button.getRect().getY()).perform();
 
         // A wheel scroll can finish a moment after perform() returns, so wait for the result.
-        assertThat(new WebDriverWait(driver, Duration.ofSeconds(3)).until(d -> isInViewport(button))).isTrue();
+        Boolean inView = new WebDriverWait(driver, Duration.ofSeconds(3)).until(d -> isInViewport(button));
+        assertThat(inView).isTrue();
     }
 
     @Test
