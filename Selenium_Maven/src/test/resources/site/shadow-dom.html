@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Shadow DOM</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Shadow DOM</h1>
+  <p>Web components keep their HTML in a shadow root. Normal locators do not see inside it.</p>
+  <user-card id="card" name="Logesh"></user-card>
+  <script>
+    class UserCard extends HTMLElement {
+      connectedCallback() {
+        const root = this.attachShadow({ mode: 'open' });
+        root.innerHTML = `
+          <style>.card { border: 1px solid #999; padding: 1rem; }</style>
+          <div class="card">
+            <p class="name">${this.getAttribute('name')}</p>
+            <input class="nickname" placeholder="Nickname">
+            <button class="save" type="button">Save</button>
+            <p class="saved"></p>
+            <status-badge></status-badge>
+          </div>`;
+        root.querySelector('.save').addEventListener('click', () => {
+          root.querySelector('.saved').textContent = 'Saved ' + root.querySelector('.nickname').value;
+        });
+      }
+    }
+    class StatusBadge extends HTMLElement {
+      connectedCallback() {
+        this.attachShadow({ mode: 'open' }).innerHTML = '<span class="badge">Active</span>';
+      }
+    }
+    customElements.define('status-badge', StatusBadge);
+    customElements.define('user-card', UserCard);
+  </script>
+</body>
+</html>

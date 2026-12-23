@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Browser console</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Browser console</h1>
+  <button id="log" type="button">Write to the console</button>
+  <button id="fail" type="button">Throw a JavaScript error</button>
+  <script>
+    document.getElementById('log').addEventListener('click', () => { console.log('Order 42 saved'); });
+    document.getElementById('fail').addEventListener('click', () => { throw new Error('Price is undefined'); });
+  </script>
+</body>
+</html>

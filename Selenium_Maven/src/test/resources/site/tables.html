@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tables</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Tables</h1>
+  <table id="employees">
+    <thead>
+      <tr><th>Name</th><th>Team</th><th>City</th><th>Salary</th><th>Action</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Asha</td><td>QA</td><td>Chennai</td><td>72000</td><td><button type="button" class="edit">Edit</button></td></tr>
+      <tr><td>Ravi</td><td>Dev</td><td>Bengaluru</td><td>81000</td><td><button type="button" class="edit">Edit</button></td></tr>
+      <tr><td>Meena</td><td>QA</td><td>Pune</td><td>65000</td><td><button type="button" class="edit">Edit</button></td></tr>
+      <tr><td>John</td><td>Ops</td><td>Chennai</td><td>59000</td><td><button type="button" class="edit">Edit</button></td></tr>
+    </tbody>
+  </table>
+  <button id="sort-salary" type="button">Sort by salary</button>
+  <p id="edit-result">No row edited</p>
+  <script>
+    const body = document.querySelector('#employees tbody');
+    body.addEventListener('click', (e) => {
+      if (e.target.classList.contains('edit')) {
+        document.getElementById('edit-result').textContent = 'Editing ' + e.target.closest('tr').cells[0].textContent;
+      }
+    });
+    document.getElementById('sort-salary').addEventListener('click', () => {
+      const rows = [...body.rows].sort((a, b) => Number(a.cells[3].textContent) - Number(b.cells[3].textContent));
+      rows.forEach((row) => body.appendChild(row));
+    });
+  </script>
+</body>
+</html>

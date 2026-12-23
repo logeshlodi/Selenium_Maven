@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Element state</title>
+  <link rel="stylesheet" href="style.css">
+  <style> #status { color: rgb(20, 83, 45); font-weight: 700; } </style>
+</head>
+<body>
+  <h1>Element state</h1>
+  <p id="status" title="Shown when the order is ready">Order ready</p>
+  <p id="secret" hidden>You cannot see this text</p>
+  <label for="name">Name</label>
+  <input id="name" value="Logesh" maxlength="20">
+  <label for="locked">Locked field</label>
+  <input id="locked" value="read me" disabled>
+  <label><input id="terms" type="checkbox" checked> I accept the terms</label>
+  <label><input id="newsletter" type="checkbox"> Send me the newsletter</label>
+  <p><a id="docs" href="https://www.selenium.dev/documentation/">Selenium documentation</a></p>
+  <ul id="items"><li>One</li><li>Two</li><li>Three</li></ul>
+</body>
+</html>
