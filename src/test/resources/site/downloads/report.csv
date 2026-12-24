@@ -1,0 +1,4 @@
+id,test,status
+1,login,passed
+2,checkout,failed
+3,search,passed

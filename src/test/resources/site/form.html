@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Forms</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Registration form</h1>
+  <form id="registration">
+    <label for="full-name">Full name</label>
+    <input id="full-name" name="fullName" required>
+    <label for="about">About you</label>
+    <textarea id="about" name="about" rows="3"></textarea>
+    <label for="country">Country</label>
+    <select id="country" name="country">
+      <option value="">Choose a country</option>
+      <option value="IN">India</option>
+      <option value="SG">Singapore</option>
+      <option value="UK">United Kingdom</option>
+    </select>
+    <label for="skills">Skills (hold Ctrl to pick several)</label>
+    <select id="skills" name="skills" multiple size="4">
+      <option>Java</option><option>Selenium</option><option>Playwright</option><option>SQL</option>
+    </select>
+    <fieldset>
+      <legend>Experience</legend>
+      <label><input type="radio" name="experience" value="junior"> 0 to 3 years</label>
+      <label><input type="radio" name="experience" value="mid"> 3 to 8 years</label>
+      <label><input type="radio" name="experience" value="senior"> 8 years or more</label>
+    </fieldset>
+    <label><input id="remote" type="checkbox" name="remote"> Open to remote work</label>
+    <label for="start-date">Start date</label>
+    <input id="start-date" name="startDate" type="date">
+    <button id="register" type="submit">Register</button>
+  </form>
+  <pre id="summary" hidden></pre>
+  <script>
+    document.getElementById('registration').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const form = e.target;
+      if (!form.reportValidity()) { return; }
+      const data = new FormData(form);
+      const lines = [
+        'Name: ' + data.get('fullName'),
+        'Country: ' + data.get('country'),
+        'Skills: ' + data.getAll('skills').join(', '),
+        'Experience: ' + (data.get('experience') || 'none'),
+        'Remote: ' + (data.get('remote') ? 'yes' : 'no'),
+        'Start: ' + (data.get('startDate') || 'not set')
+      ];
+      const summary = document.getElementById('summary');
+      summary.textContent = lines.join('\n');
+      summary.hidden = false;
+    });
+  </script>
+</body>
+</html>

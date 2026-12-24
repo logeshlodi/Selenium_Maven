@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Windows and tabs</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Windows and tabs</h1>
+  <p><a id="new-tab" href="welcome.html" target="_blank" rel="noopener">Open the welcome page in a new tab</a></p>
+  <button id="popup" type="button">Open a popup window</button>
+  <script>
+    document.getElementById('popup').addEventListener('click', () => {
+      window.open('frame-inner.html', 'popup', 'width=500,height=300');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+version: 2
+updates:
+  - package-ecosystem: maven
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      selenium:
+        patterns: ["org.seleniumhq.selenium:*"]
+      junit:
+        patterns: ["org.junit*"]
+      test-libraries:
+        patterns: ["org.assertj:*", "org.slf4j:*"]
+      maven-plugins:
+        patterns: ["org.apache.maven.plugins:*", "org.codehaus.mojo:*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

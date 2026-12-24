@@ -1,0 +1,140 @@
+# Interview preparation
+
+Questions asked in QA, automation and SDET interviews, grouped by topic. Each section has beginner (B),
+intermediate (I) and advanced (A) questions with short answers, an enterprise scenario, common mistakes
+and trade-offs. The code that shows each answer is named in brackets. Official docs: https://www.selenium.dev/documentation/
+
+## 1. WebDriver basics and setup (topic 1, support)
+
+- **B: What is Selenium WebDriver?** A W3C-standard API to drive a real browser. Each browser has a driver
+  (chromedriver, geckodriver, msedgedriver) that receives WebDriver commands over HTTP.
+- **B: What is Selenium Manager?** A tool inside Selenium (since 4.6) that finds the installed browser and
+  downloads the matching driver. It replaces `System.setProperty("webdriver.chrome.driver", ...)` and WebDriverManager. [`Browser`]
+- **B: `close()` versus `quit()`?** `close()` closes the current window; `quit()` closes all windows and ends the session and driver process. [`WindowsTest`]
+- **I: Why declare `WebDriver driver` and not `ChromeDriver driver`?** Coding to the interface keeps tests browser independent. [`FirstScript`]
+- **I: What are options classes?** `ChromeOptions` and friends: typed capabilities (headless, window size, prefs). They replaced `DesiredCapabilities`. [`Browser`]
+- **A: What happens on `new ChromeDriver()`?** Selenium Manager resolves the driver, Selenium starts it as a
+  local service, sends a "new session" request with the capabilities, and gets a session id used by every later command.
+- **A: What is WebDriver BiDi and how does it differ from CDP?** A W3C two-way protocol over WebSocket: the
+  browser sends events (logs, network). CDP is Chrome-only and changes per Chrome version. [`BiDiConsoleTest`]
+
+**Scenario:** tests pass on your laptop and fail on the CI agent with "session not created". Check that the agent
+has a browser, that no old driver is on the `PATH`, and that the proxy lets Selenium Manager download; or use a Grid.
+
+**Common mistakes:** hard-coded driver paths; no `quit()` (leaking browsers on CI); `System.exit` in tests.
+
+## 2. Locators (topic 2)
+
+- **B: Name the eight locator strategies.** id, name, className, tagName, linkText, partialLinkText, cssSelector, xpath. [`LocatorsTest`]
+- **B: `findElement` versus `findElements`?** The first returns one element or throws `NoSuchElementException`;
+  the second returns a list, empty when nothing matches, which is how you assert absence.
+- **I: CSS or XPath?** CSS is shorter and usually faster; XPath can match text and walk up the tree
+  (`ancestor::`, `following-sibling::`). Prefer id, `data-testid`, then CSS.
+- **I: Absolute versus relative XPath?** Absolute (`/html/body/div[2]/...`) breaks when anything above changes; use relative (`//button[text()='Save']`).
+- **I: Write an XPath for "the input after the label Email".** `//label[text()='Email']/following-sibling::input[1]`.
+- **A: What are relative locators?** Selenium 4 `with(By.tagName("input")).below(By.id("first-name"))`; they
+  use element positions on screen, so they depend on layout and window size. [`RelativeLocatorsTest`]
+- **A: How do you handle dynamic ids like `btn-48213`?** Match the stable part (`[id^='btn-']`), use another attribute, or ask developers for `data-testid`.
+
+**Common mistakes:** `By.className("btn primary")` (one class only); copying XPath from DevTools; locators spread over tests.
+
+## 3. Element state and assertions (topic 3)
+
+- **B: `isDisplayed`, `isEnabled`, `isSelected`?** Visibility, whether it can be used, whether a check box, radio or option is chosen. [`ElementStateTest`]
+- **I: `getDomAttribute` versus `getDomProperty`?** The attribute is the HTML as written; the property is the
+  live value (what the user typed). `getAttribute` mixed the two and is deprecated.
+- **I: Why does `getText()` return "" for an element I can see in the source?** It returns only visible text; the element is hidden.
+- **I: Hard versus soft assertions?** A hard assertion stops at the first failure; soft assertions collect all failures and report them together.
+- **A: Why are colours sometimes `rgba(...)` and sometimes `rgb(...)`?** Browsers serialise CSS differently; compare the numbers.
+
+## 4. Waits and synchronisation (topic 4)
+
+- **B: Why not `Thread.sleep`?** It always waits the full time and still fails when the page is slower than the guess.
+- **B: Implicit versus explicit wait?** Implicit: every `findElement` retries until the element exists, for the
+  whole session. Explicit: wait for a specific condition (visible, clickable, text). [`WaitsTest`]
+- **I: Can you mix them?** Selenium advises not to: timeouts can add up unpredictably.
+- **I: What is a FluentWait?** An explicit wait where you set timeout, polling interval and exceptions to ignore. `WebDriverWait` is a FluentWait for a driver.
+- **I: Write a custom wait condition.** Any lambda `d -> ...` that returns a value when done and null or false while waiting.
+- **A: How do you wait for an Angular/React page to settle?** Wait for the element or text the test needs, not for "the framework is idle"; for spinners, wait for invisibility.
+- **A: Why does `StaleElementReferenceException` happen and how do you fix it?** The DOM node was replaced
+  after you found it. Find it again, keep `By` locators instead of elements, or ignore the exception in the wait. [`DataDrivenLoginTest`]
+
+**Scenario:** 5% of runs fail with `NoSuchElementException` after a click. Replace the sleep after the click with
+an explicit wait for the element the next step needs.
+
+## 5. Actions, frames, windows, alerts (topics 5 to 8)
+
+- **B: How do you hover?** `new Actions(driver).moveToElement(menu).perform()`. Forgetting `perform()` does nothing. [`ActionsTest`]
+- **B: How do you switch into an iframe?** `driver.switchTo().frame(nameOrIdOrElementOrIndex)`, back with `defaultContent()` or `parentFrame()`. [`FramesTest`]
+- **B: How do you handle an alert?** Wait for `alertIsPresent()`, then `accept()`, `dismiss()`, `getText()`, `sendKeys()` for prompts. [`AlertsTest`]
+- **I: How do you switch to a new tab?** Remember `getWindowHandle()`, wait for two windows, loop over `getWindowHandles()`, switch to the other. [`WindowsTest`]
+- **I: How do you open a new tab in Selenium 4?** `driver.switchTo().newWindow(WindowType.TAB)`.
+- **I: Keyboard shortcuts?** `keyDown(Keys.CONTROL).sendKeys("a").keyUp(Keys.CONTROL)` or `Keys.chord(...)`; on macOS use `Keys.COMMAND`.
+- **A: Drag and drop doesn't work. Why?** HTML5 drag and drop listens to drag events that WebDriver's mouse
+  actions don't produce in every browser. Use `clickAndHold/moveToElement/release` with pauses, or JavaScript that dispatches drag events.
+- **A: Nested frames: how do you get from the inner frame to the top?** `defaultContent()`; one level up is `parentFrame()`.
+
+## 6. JavaScript, Shadow DOM, tables, forms (topics 9 to 12)
+
+- **B: When do you use `JavascriptExecutor`?** To read page state, scroll, or set up data; not to click in a user-behaviour test. [`JavaScriptExecutorTest`]
+- **I: Why is a JavaScript click risky?** It works on hidden or covered elements, so a test passes where a user would fail.
+- **I: How do you reach elements in a shadow root?** `host.getShadowRoot().findElement(By.cssSelector(...))`;
+  XPath doesn't work inside; nested components need one `getShadowRoot()` per level. [`ShadowDomTest`]
+- **B: How do you choose from a drop-down?** `new Select(element).selectByVisibleText/Value/Index`; only for `<select>`, not custom drop-downs. [`FormsTest`]
+- **I: How do you read a table row by its content?** Find the row whose cell matches, then the cell by column index from the header. [`HtmlTable`]
+- **A: Date pickers?** Prefer setting the field's ISO value (or typing into the input) over clicking through a calendar widget; test the widget once, separately.
+
+## 7. Files, screenshots, cookies (topics 13 to 15)
+
+- **B: How do you upload a file?** `sendKeys(absolutePath)` on the `<input type="file">`; never click the OS dialog. [`FileUploadDownloadTest`]
+- **I: Upload on a Grid?** `((RemoteWebDriver) driver).setFileDetector(new LocalFileDetector())` copies the file to the node. [`RemoteGridTest`]
+- **I: How do you verify a download?** Fetch the link with an HTTP client and check status, headers and content; or set the browser's download folder and wait for the file.
+- **B: How do you take a screenshot?** `((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE)`; element: `element.getScreenshotAs(...)`. [`ScreenshotsTest`]
+- **I: Full-page screenshot?** Firefox has `getFullPageScreenshotAs`; Chrome and Edge through the DevTools command `Page.captureScreenshot` with `captureBeyondViewport`.
+- **I: How do you take a screenshot only on failure?** A JUnit extension (`AfterTestExecutionCallback`) or a TestNG listener. [`BrowserExtension`]
+- **A: How do you skip the login page in 200 tests?** Log in once through the API, add the session cookie with `driver.manage().addCookie(...)` after opening the domain. [`CookiesTest`]
+
+## 8. Framework design (topics 16, 17, 19, support)
+
+- **B: What is the Page Object Model?** One class per page that owns its locators and offers methods in user language. [`LoginPage`]
+- **I: Why return the next page object?** It models navigation (`loginAs` returns `SecureAreaPage`) and enables fluent chains.
+- **I: Should page objects contain assertions?** Generally no: they expose state; tests decide what to check.
+- **I: What is a page component?** A reusable part (header, menu, table) used by many pages, searching only inside its root element. [`NavBar`]
+- **I: PageFactory: why is it discouraged now?** Hidden lazy lookups, no waiting, awkward with components; `By` constants are clearer.
+- **I: How do you do data-driven testing?** JUnit `@ParameterizedTest` with `@CsvFileSource` or `@MethodSource`; TestNG `@DataProvider`; Excel with Apache POI in older frameworks. [`DataDrivenLoginTest`]
+- **A: How do you make tests safe to run in parallel?** One driver per test (extension or `ThreadLocal`), no static
+  state, independent test data, no test order. [`ParallelBrowsersTest`]
+- **A: Design a framework for 2,000 UI tests.** Layers: config (env/`-D`), driver factory, page objects and
+  components, test data builders, tests tagged by suite; Grid or cloud for parallel runs; reports with screenshots;
+  CI stages (smoke on commit, regression nightly); API calls for setup.
+- **A: Factory, Singleton, Strategy: where?** Factory: browser creation. Singleton: avoid for WebDriver (breaks parallel runs); acceptable for read-only config. Strategy: interchangeable login or data sources.
+
+## 9. Grid, CI and cloud (topic 20)
+
+- **B: What is Selenium Grid?** A hub that routes sessions to nodes running browsers. [`docker-compose.yml`]
+- **I: How does a test connect?** `new RemoteWebDriver(gridUrl, options)`. [`RemoteGridTest`]
+- **I: How do you run on BrowserStack or Sauce Labs?** Their hub URL plus vendor options (`"bstack:options"`), keys from CI secrets.
+- **I: Headless in CI: any catch?** Set a window size; some layouts differ from a real screen.
+- **A: Why is the Grid test skipped locally instead of failing?** An assumption: a missing environment is not a product bug, and the build stays green on laptops.
+- **A: How do you run Selenium tests in Jenkins/GitHub Actions/Azure?** `./mvnw -B verify`, publish `target/surefire-reports`, upload screenshots, cache `~/.m2`; Grid as a service container.
+
+## Frequently asked comparisons
+
+| Question | Short answer |
+| --- | --- |
+| Selenium vs Playwright | Selenium: W3C standard, every language and browser, huge ecosystem, Grid. Playwright: auto-waiting, tracing, network mocking built in, bundled browsers. |
+| JUnit vs TestNG | Both fine. JUnit: extensions, modern parameterized tests. TestNG: `@DataProvider`, groups, XML suites, listeners familiar to many teams. |
+| Implicit vs explicit wait | Explicit, always; implicit only in old code, never mixed. |
+| CSS vs XPath | CSS by default; XPath for text and walking up. |
+| Hard vs soft assertions | Hard for preconditions; soft for many independent checks on one page. |
+
+## Best-practice checklist to quote
+
+- Selenium Manager, options classes, `--headless=new`.
+- Explicit waits; no sleeps; no mixed waits.
+- Stable locators (id, `data-testid`); no absolute XPath.
+- Page objects without assertions; components for shared parts.
+- One browser per test; always quit; screenshot on failure.
+- Configuration and secrets from the environment.
+- Tests independent and parallel-safe; tags for smoke and regression.
+- UI tests for journeys; set up data through APIs.

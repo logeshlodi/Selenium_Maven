@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Mouse and keyboard</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* The submenu floats over the page instead of pushing other elements down. */
+    #menu { position: relative; }
+    #menu .submenu { display: none; position: absolute; left: 0; top: 100%; margin: 0; background: #fff; border: 1px solid #999; }
+    #menu:hover .submenu { display: block; }
+    #board { position: relative; height: 12rem; border: 1px dashed #999; margin-top: 1rem; }
+    #card { position: absolute; left: 1rem; top: 1rem; width: 6rem; padding: .5rem; background: #dbeafe; cursor: grab; user-select: none; }
+    #done { position: absolute; right: 1rem; top: 1rem; width: 9rem; height: 9rem; background: #dcfce7; }
+  </style>
+</head>
+<body>
+  <h1>Mouse and keyboard</h1>
+  <button id="double" type="button">Double-click me</button>
+  <button id="context" type="button">Right-click me</button>
+  <p id="mouse-result">No mouse action yet</p>
+
+  <label for="keys">Type here</label>
+  <input id="keys" autocomplete="off">
+  <p id="key-result">No key combination yet</p>
+
+  <div id="board">
+    <div id="card">Task card</div>
+    <div id="done">Done column</div>
+  </div>
+  <p id="drop-result">The card is in To do</p>
+
+  <!-- The hover menu is last on purpose. Firefox moves the pointer in steps from where it was
+       to the target, so a menu on the way opens on its own, and its submenu can cover the
+       button the test wanted to click. Real pages do this too: when a mouse action hits the
+       wrong element, look at what the pointer passed over. -->
+  <div id="menu" class="box">Products (hover me)
+    <ul class="submenu"><li id="laptops">Laptops</li><li>Phones</li></ul>
+  </div>
+  <script>
+    const mouse = document.getElementById('mouse-result');
+    document.getElementById('double').addEventListener('dblclick', () => { mouse.textContent = 'Double click'; });
+    document.getElementById('context').addEventListener('contextmenu', (e) => { e.preventDefault(); mouse.textContent = 'Right click'; });
+
+    document.getElementById('keys').addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'a') {
+        document.getElementById('key-result').textContent = 'Select all';
+      } else if (e.shiftKey && e.key === 'Enter') {
+        document.getElementById('key-result').textContent = 'Shift+Enter';
+      }
+    });
+
+    // Mouse events instead of HTML5 drag and drop: Selenium's Actions sends real mouse events,
+    // which HTML5 drag and drop does not react to in every browser.
+    const card = document.getElementById('card');
+    const done = document.getElementById('done');
+    const board = document.getElementById('board');
+    let dragging = false;
+    card.addEventListener('mousedown', () => { dragging = true; });
+    document.addEventListener('mousemove', (e) => {
+      if (!dragging) { return; }
+      const box = board.getBoundingClientRect();
+      card.style.left = (e.clientX - box.left - card.offsetWidth / 2) + 'px';
+      card.style.top = (e.clientY - box.top - card.offsetHeight / 2) + 'px';
+    });
+    document.addEventListener('mouseup', (e) => {
+      if (!dragging) { return; }
+      dragging = false;
+      const target = done.getBoundingClientRect();
+      const inside = e.clientX >= target.left && e.clientX <= target.right && e.clientY >= target.top && e.clientY <= target.bottom;
+      document.getElementById('drop-result').textContent = inside ? 'The card is in Done' : 'The card is in To do';
+    });
+  </script>
+</body>
+</html>
