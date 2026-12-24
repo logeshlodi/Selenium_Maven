@@ -1,0 +1,68 @@
+package com.lodi.selenium.classic.advanceSeleniumExamples;
+
+import java.awt.Toolkit;
+import java.awt.datatransfer.Clipboard;
+import java.awt.datatransfer.DataFlavor;
+import java.awt.datatransfer.UnsupportedFlavorException;
+import java.io.IOException;
+import java.time.Duration;
+import java.util.ArrayList;
+import java.util.List;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import com.lodi.selenium.classic.Classic;
+import com.lodi.selenium.classic.NeedsDesktop;
+
+/**
+ * Read what a page's "copy" button put on the system clipboard, then use it. Topic 9 (JavaScript,
+ * here to open the copied URL in a new window).
+ *
+ * <p>The clipboard belongs to the operating system, so this needs a desktop and a visible browser:
+ * without one the program prints "Skipped" and stops; CI runs it on a virtual screen. The copied
+ * text is passed to {@code window.open} as an argument instead of being pasted into the script, so
+ * quotes in it cannot break the JavaScript. The program checks that the clipboard holds what the
+ * button copied and that the new window opened that address.
+ * {@code t07_windows/WindowsTest} opens a new window with {@code switchTo().newWindow}.
+ *
+ * <p>Runs on a local copy of a copy button by default ({@code site/classic/clipboardjs});
+ * {@code -Dclassic.live=true} opens clipboardjs.com.
+ */
+@NeedsDesktop("reads the system clipboard")
+public class clipBoardCopyPasteExamples {
+
+    public static void main(String[] args) throws UnsupportedFlavorException, IOException {
+        if (!Classic.desktopForWholeProgram("the system clipboard")) {
+            return;
+        }
+        ChromeDriver driver = new ChromeDriver(Classic.chromeOptions());
+        try {
+            driver.get(Classic.page("classic/clipboardjs/index.html", "https://clipboardjs.com/"));
+            WebElement button = driver.findElement(By.cssSelector("#example-target button"));
+            button.click();
+
+            Clipboard clipboard = Toolkit.getDefaultToolkit().getSystemClipboard();
+            Object data = clipboard.getData(DataFlavor.stringFlavor);
+            System.out.println(data);
+            if (!Classic.live()) {
+                Classic.checkEquals(driver.findElement(By.id("foo")).getDomProperty("value"), data,
+                        "the clipboard holds what the button copied");
+            }
+
+            driver.executeScript("window.open(arguments[0])", data);
+            new WebDriverWait(driver, Duration.ofSeconds(10)).until(ExpectedConditions.numberOfWindowsToBe(2));
+            List<String> windows = new ArrayList<>(driver.getWindowHandles());
+            windows.remove(driver.getWindowHandle());
+            driver.switchTo().window(windows.get(0));
+            System.out.println("New window: " + driver.getCurrentUrl());
+            Classic.check(driver.getCurrentUrl().equals(String.valueOf(data).strip()) || Classic.live(),
+                    "the new window opened the copied address");
+        } finally {
+            driver.quit();
+        }
+    }
+}

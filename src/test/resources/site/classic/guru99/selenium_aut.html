@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Selenium Cookie Login</title>
+</head>
+<body>
+  <!-- Local stand-in for demo.guru99.com/test/cookie/selenium_aut.php (classic cookiesExamples):
+       logging in sets a session cookie; with the cookie the page greets the user without a login. -->
+  <h1>Cookie login (local practice copy)</h1>
+  <form id="login">
+    <p><label>Username <input name="username" autocomplete="off"></label></p>
+    <p><label>Password <input name="password" type="password" autocomplete="off"></label></p>
+    <button type="submit" name="submit">Login</button>
+  </form>
+  <p id="status"></p>
+  <script>
+    function session() {
+      const found = document.cookie.split("; ").find(c => c.startsWith("demo_session="));
+      return found ? decodeURIComponent(found.substring("demo_session=".length)) : null;
+    }
+    function show() {
+      const user = session();
+      document.getElementById("status").textContent = user ? "You are logged in as " + user : "Please log in";
+      document.title = user ? "Selenium Cookie Login - logged in" : "Selenium Cookie Login";
+      document.getElementById("login").hidden = !!user;
+    }
+    document.getElementById("login").addEventListener("submit", e => {
+      e.preventDefault();
+      const user = e.target.username.value.trim();
+      if (user && e.target.password.value) {
+        // A session cookie and a cookie that expires, as a real login sets.
+        document.cookie = "demo_session=" + encodeURIComponent(user) + "; path=/";
+        document.cookie = "demo_theme=light; path=/; max-age=86400";
+      }
+      show();
+    });
+    show();
+  </script>
+</body>
+</html>

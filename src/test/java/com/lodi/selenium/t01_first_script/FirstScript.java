@@ -21,6 +21,9 @@ import com.lodi.selenium.support.Browser;
  *       {@code System.exit(0)} is gone: it is not needed, and it hides failures from the caller.</li>
  *   <li>The whole page source is no longer printed; its length and first characters show the idea.</li>
  * </ul>
+ * The laptop copy of {@code seleniumBasics} (December 2026) added a separator line before the title
+ * check; it is kept here. Its other change, commenting out the driver path, is what Selenium Manager
+ * already does for you.
  *
  * <p>Run it (the browser opens, so you can watch):
  * <pre>
@@ -64,6 +67,9 @@ public class FirstScript {
         String pageSource = driver.getPageSource();
         System.out.println("The page source has " + pageSource.length() + " characters and starts with: "
                 + pageSource.substring(0, Math.min(80, pageSource.length())).replaceAll("\\s+", " "));
+
+        // A separator line between what was read and the check (from the laptop version of seleniumBasics).
+        System.out.println("-".repeat(90));
 
         // equals, not contentEquals: both are Strings, and equals is what readers expect.
         return expectedTitle.equals(title);

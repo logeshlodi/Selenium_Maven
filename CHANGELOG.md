@@ -1,5 +1,39 @@
 # Changelog
 
+## Laptop examples verified in CI (December 2026)
+
+- All 83 classic programs now run in CI, not only compile. Each opens a local copy of the page it was
+  written for (`src/test/resources/site/classic/<site>/`, same ids and structure) by default and keeps
+  its live site behind `-Dclassic.live=true` (or `-Durl=...`); each checks what it teaches with
+  `Classic.check` and fails loudly when that does not happen.
+- `ClassicProgramsRunTest` (tag `classic`) runs every program's `main()` in the `verify` jobs on Ubuntu
+  and Windows and fails if one of the 83 is missing. The 8 Robot and clipboard programs (`@NeedsDesktop`)
+  run for real in a new `classic desktop programs` job on a virtual screen (Xvfb).
+- New non-blocking jobs: the programs on their live sites (weekly and by hand) and the Safari program on
+  macOS. `-Pno-browser` now also leaves out the `classic` tag.
+- `PracticeSite` sends a "404 Not Found" page for missing pages, has a `/basic_auth` page (`admin`/`admin`)
+  and serves `/classic/downloads/` as attachments. `Classic` adds a local self-signed HTTPS page (the
+  stand-in for badssl.com), made at run time with the JDK's `keytool`.
+- Fixed on the way: `editFieldsExamples` and `runInExistingBrowserExamples` asked a label whether it was
+  enabled (now the field after it); `handleCalendar_usingSendKeys` typed the date in one country's order
+  (now the browser's order); `windowHandling_LearnAutomation` relied on Naukri's old pop-ups (now a local
+  page that opens two); `useStoredCookie` runs `ReadCookieDetails` first when no cookies are saved.
+- `HiddenField.html` moved from `src/test/resources/classic/` to `src/test/resources/site/classic/`.
+
+## Laptop examples brought in (December 2026)
+
+- 83 `main()` programs from the laptop copy (the `laptop-files` branch, old folder
+  `Selenium_Maven/src/main/java`) are now in `com.lodi.selenium.classic.<package>`, package and class
+  names kept, updated for Selenium 4.55 and Java 25. They are a second way next to the numbered topics,
+  compiled by every build and not run by CI. Mapping: `docs/CLASSIC-EXAMPLES.md`; per-topic table in the roadmap.
+- `FirstScript` keeps the laptop change to `seleniumBasics` (a separator line before the title check).
+- AShot 1.5.4 and commons-io 2.22.0 are back in test scope for two screenshot programs; Gson and
+  commons-io are pinned to current versions because AShot asks for old, vulnerable ones.
+- `-Dexec.mainClass=...` now really changes the program `exec:java` runs (the main class is a property,
+  not plugin configuration, which the command line could not override).
+- `.gitignore` covers the laptop-only files: browser extensions, saved cookies, run screenshots, e-books,
+  Copilot memory.
+
 ## Project folder flattened (December 2026)
 
 - The project files moved from the `Selenium_Maven/` subfolder to the repository root, so a clone opens

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>SpiceJet - Flight Booking</title>
+  <link rel="stylesheet" href="../../style.css">
+  <style>
+    #ui-datepicker-div { display: none; border: 1px solid #999; padding: .5rem; }
+    .ui-datepicker-group { display: inline-block; vertical-align: top; margin-right: 1rem; }
+    .ui-datepicker-title { font-weight: bold; text-align: center; }
+    .ui-datepicker-group td a { display: inline-block; width: 1.8rem; text-align: center; }
+  </style>
+</head>
+<body>
+  <!-- Local stand-in for SpiceJet's old booking form (classic handleCalendar_clickDatePicker): the
+       element ids are the ones from the laptop, and the date picker is a two-month jQuery-UI-style
+       picker (#ui-datepicker-div, .ui-datepicker-group, .ui-datepicker-title, a[title=Next]). -->
+  <h1>Book a flight (local practice copy)</h1>
+  <form id="booking" onsubmit="return false">
+    <p><label>From <input id="ctl00_mainContent_ddl_originStation1_CTXT" value="Departure City"></label></p>
+    <p><label>To <input id="ctl00_mainContent_ddl_destinationStation1_CTXT" value="Arrival City"></label></p>
+    <p><label>Depart date <input id="ctl00_mainContent_view_date1" readonly></label></p>
+    <div id="ui-datepicker-div"></div>
+    <p><input type="submit" name="ctl00$mainContent$btn_FindFlights" value="Search"></p>
+  </form>
+  <table id="availabilityTable0" hidden><caption id="flight-summary"></caption><tr><th>Flight</th><th>Departs</th></tr><tr><td>SG 101</td><td>06:10</td></tr></table>
+  <script>
+    const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    const picker = document.getElementById("ui-datepicker-div");
+    const dateField = document.getElementById("ctl00_mainContent_view_date1");
+    const to = document.getElementById("ctl00_mainContent_ddl_destinationStation1_CTXT");
+    let shown = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+
+    function monthHtml(first) {
+      const year = first.getFullYear(), month = first.getMonth();
+      const days = new Date(year, month + 1, 0).getDate();
+      let html = '<div class="ui-datepicker-group"><div class="ui-datepicker-title">' + months[month] + ' ' + year + '</div><table><tbody><tr>';
+      for (let i = 0; i < first.getDay(); i++) { html += '<td></td>'; }
+      for (let day = 1; day <= days; day++) {
+        html += '<td><a href="#" data-date="' + day + ' ' + months[month] + ' ' + year + '">' + day + '</a></td>';
+        if ((first.getDay() + day) % 7 === 0) { html += '</tr><tr>'; }
+      }
+      return html + '</tr></tbody></table></div>';
+    }
+    function draw() {
+      // Drawn again from scratch on every "Next", like jQuery UI, so old elements go stale.
+      const next = new Date(shown.getFullYear(), shown.getMonth() + 1, 1);
+      picker.innerHTML = '<a href="#" title="Next">Next</a>' + monthHtml(shown) + monthHtml(next);
+      picker.style.display = 'block';
+      picker.querySelector('a[title=Next]').addEventListener('click', e => { e.preventDefault(); shown = next; draw(); });
+      picker.querySelectorAll('a[data-date]').forEach(a => a.addEventListener('click', e => {
+        e.preventDefault();
+        dateField.value = a.dataset.date;
+        picker.style.display = 'none';
+      }));
+    }
+    // As on the old site, the picker opens once the destination is entered.
+    to.addEventListener('input', () => { if (to.value.trim().length >= 3) { draw(); } });
+    document.querySelector('[name="ctl00$mainContent$btn_FindFlights"]').addEventListener('click', () => {
+      const table = document.getElementById('availabilityTable0');
+      document.getElementById('flight-summary').textContent = 'Flights on ' + dateField.value;
+      table.hidden = dateField.value === '';
+    });
+  </script>
+</body>
+</html>

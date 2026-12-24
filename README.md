@@ -11,6 +11,9 @@ It walks through **20 numbered topics**, from a first `main()` script to locator
 Shadow DOM, page objects, WebDriver BiDi, parallel runs and a Selenium Grid in Docker.
 Every example is a JUnit test that runs against practice pages shipped in the repository,
 so `./mvnw verify` proves the whole guide still works on Chrome, Firefox and Edge.
+Next to the tests, 83 earlier `main()` programs show **more ways** to do the same topics. They run in
+CI too, on local copies of the practice sites they were written for, and on the live sites with
+`-Dclassic.live=true` ([docs/CLASSIC-EXAMPLES.md](docs/CLASSIC-EXAMPLES.md)).
 
 ## Learning objectives
 
@@ -32,6 +35,7 @@ so `./mvnw verify` proves the whole guide still works on Chrome, Firefox and Edg
 | AssertJ | 3.27.7 | fluent and soft assertions |
 | SLF4J | 2.0.20 | logging from tests and the extension |
 | Surefire, Surefire report | 3.7.0 | test runs and the HTML report |
+| AShot, commons-io | 1.5.4, 2.22.0 | only for two classic screenshot programs (`classic.takesScreenShotExamples`) |
 
 ## Architecture
 
@@ -47,12 +51,14 @@ Selenium_Maven/
     │   ├── t02_locators … t16_data_driven
     │   ├── t17_page_objects/    pages/ (page objects), components/ (NavBar)
     │   ├── t18_bidi … t19_parallel
-    │   └── t20_remote_grid/     RemoteWebDriver on a Grid
+    │   ├── t20_remote_grid/     RemoteWebDriver on a Grid
+    │   └── classic/             earlier main() programs: more ways per topic (run by ClassicProgramsRunTest)
     └── resources
         ├── junit-platform.properties    parallel, timeout and temp dir settings
         ├── simplelogger.properties      log format
         ├── data/logins.csv              test data for topic 16
         └── site/                        practice pages, served on 127.0.0.1 during the run
+            └── classic/                 local copies of the pages the classic programs were written for
 ```
 
 The `support` package is the small framework every test uses. `@BrowserTest` on a class adds the
@@ -63,6 +69,8 @@ saves a screenshot when a test fails and always quits the browser. `Browser` is 
 The practice pages are served by the JDK's own HTTP server on a free local port. Public demo sites
 go offline, change their HTML or block bots; pages that ship with the tests behave the same
 everywhere. Only topic 1's program (by default) and topic 20 open a public page: Selenium's own test form.
+The classic programs open local copies of their public practice sites by default (`site/classic/`), so CI
+runs all of them; `-Dclassic.live=true` opens the public sites instead, which a weekly, non-blocking job does.
 
 ## Learning roadmap
 
@@ -90,6 +98,8 @@ everywhere. Only topic 1's program (by default) and topic 20 open a public page:
 | 20 | Selenium Grid and Docker | `t20_remote_grid` |
 
 Details, the Selenium 3 to 4 table and what to learn next: [docs/LEARNING-ROADMAP.md](docs/LEARNING-ROADMAP.md).
+More ways for each topic, from the earlier `main()` programs (different ways to refresh, maximize,
+search, scroll, pick a date, take a screenshot, wait...): [docs/CLASSIC-EXAMPLES.md](docs/CLASSIC-EXAMPLES.md).
 
 ## Prerequisites
 
@@ -105,6 +115,7 @@ All commands run in the `Selenium_Maven` folder. On Windows use `mvnw.cmd` inste
 | --- | --- |
 | The first script as a program, browser visible | `./mvnw -q test-compile exec:java -Dheadless=false` |
 | The first script on another page | `./mvnw -q test-compile exec:java -Dexec.args="https://www.selenium.dev/selenium/web/web-form.html 'Web form'"` |
+| A classic program | `./mvnw -q test-compile exec:java -Dexec.mainClass=com.lodi.selenium.classic.waitConceptExamples.ImplicitWait` |
 | Everything | `./mvnw verify` |
 | Compile and run only the tests that need no browser | `./mvnw verify -Pno-browser` |
 | One topic | `./mvnw test -Dtest='com.lodi.selenium.t04_waits.**'` |

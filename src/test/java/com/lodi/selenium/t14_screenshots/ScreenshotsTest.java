@@ -30,7 +30,8 @@ import com.lodi.selenium.support.PracticeSite;
  * Topic 14: screenshots. Selenium takes screenshots of the visible window and of one element.
  * Full-page screenshots come from Firefox directly and from Chrome and Edge through the
  * DevTools protocol. AShot, a library from the Selenium 2 days, did this before; it is no
- * longer maintained, so this repository no longer uses it.
+ * longer maintained, so these tests do not use it. The classic program
+ * {@code classic.takesScreenShotExamples.takesEntireScreen_usingAShot} keeps it for comparison.
  *
  * <p>Screenshots go to target/screenshots. The {@code BrowserExtension} also saves one
  * automatically when a test fails.

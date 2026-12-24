@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>TestLeaf - Upload Files</title>
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <h1>Upload files (local practice copy)</h1>
+  <p><label for="file">Upload a file</label> <input id="file" type="file" name="filename"></p>
+  <p id="chosen"></p>
+  <script>
+    const input = document.getElementById("file");
+    input.addEventListener("change", () => {
+      document.getElementById("chosen").textContent = input.files.length ? input.files[0].name : "";
+    });
+  </script>
+</body>
+</html>

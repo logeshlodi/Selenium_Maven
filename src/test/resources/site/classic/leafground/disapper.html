@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>TestLeaf - Wait to disappear</title>
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <h1>Wait to disappear (local practice copy)</h1>
+  <button id="btn" type="button">I am going to disappear. Keep looking at me!!</button>
+  <p id="show" style="display: none"><strong>I know you can do it! Button is disappeared!</strong></p>
+  <script>
+    setTimeout(() => {
+      document.getElementById("btn").style.display = "none";
+      document.getElementById("show").style.display = "block";
+    }, 2500);
+  </script>
+</body>
+</html>

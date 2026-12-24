@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Context menu | LetCode</title>
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <!-- Local stand-in for play.letcode.in/contextmenu (classic RightClick): a right click opens a menu. -->
+  <h1>Context menu (local practice copy)</h1>
+  <div class="mat-list-item-content box" style="width: 20rem">Right click me</div>
+  <div id="menu" class="box" hidden><button type="button" onclick="alert('You clicked the menu')">Click me</button></div>
+  <script>
+    document.querySelector(".mat-list-item-content").addEventListener("contextmenu", event => {
+      event.preventDefault();
+      document.getElementById("menu").hidden = false;
+    });
+  </script>
+</body>
+</html>

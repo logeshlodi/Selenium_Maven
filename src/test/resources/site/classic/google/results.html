@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Google Search</title>
+  <style> body { font-family: sans-serif; margin: 2rem; } .g { margin: 1rem 0; } cite { color: #006621; } </style>
+</head>
+<body>
+  <!-- Local stand-in for Google's results page: the title is "<query> - Google Search", and each
+       result is an <h3> followed by a <div><cite>address</cite></div>, as on the laptop's XPath. -->
+  <form action="results.html" method="get">
+    <input name="q" aria-label="Search" autocomplete="off" size="50">
+    <input type="submit" name="btnK" value="Google Search">
+  </form>
+  <div id="search"></div>
+  <script>
+    const query = new URLSearchParams(location.search).get('q') || '';
+    document.title = query + ' - Google Search';
+    document.querySelector('input[name="q"]').value = query;
+    const slug = encodeURIComponent(query.toLowerCase().replace(/\s+/g, '-'));
+    const results = [
+      ['Wikipedia', 'https://en.wikipedia.org/wiki/' + slug],
+      ['IMDb', 'https://www.imdb.com/find/?q=' + slug],
+      ['News', 'https://news.example.com/' + slug]
+    ];
+    for (const [site, address] of results) {
+      const block = document.createElement('div');
+      block.className = 'g';
+      block.innerHTML = '<a href="#"><h3></h3></a><div><cite></cite></div>';
+      block.querySelector('h3').textContent = query + ' - ' + site;
+      block.querySelector('cite').textContent = address;
+      document.getElementById('search').appendChild(block);
+    }
+  </script>
+</body>
+</html>

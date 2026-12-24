@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>clipboard.js</title>
+</head>
+<body>
+  <!-- Local stand-in for clipboardjs.com (classic clipBoardCopyPasteExamples): the button copies
+       the address in the field to the system clipboard. -->
+  <h1>clipboard.js (local practice copy)</h1>
+  <div id="example-target">
+    <input id="foo" size="60" readonly>
+    <button type="button">Copy</button>
+  </div>
+  <p id="copied"></p>
+  <script>
+    const field = document.getElementById("foo");
+    field.value = new URL("copied.html", location.href).href;
+    document.querySelector("#example-target button").addEventListener("click", () => {
+      field.select();
+      const done = document.execCommand("copy");
+      document.getElementById("copied").textContent = done ? "Copied!" : "Copy failed";
+    });
+  </script>
+</body>
+</html>

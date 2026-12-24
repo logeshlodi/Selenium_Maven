@@ -12,6 +12,12 @@ Thank you for helping improve this learning repository. Every example is a test 
 - **No public demo sites in the default build.** Add a page to `src/test/resources/site` and link it from
   `index.html`. Only the Grid example uses a public page (Selenium's own test form).
 - **No secrets.** Read keys and URLs from system properties or environment variables (`support/Settings`).
+- **Classic programs** (`com.lodi.selenium.classic`) are plain `main()` programs kept as a second way to do
+  a topic. Open the page with `Classic.page("classic/<site>/<page>.html", "<live URL>")` (add the local copy
+  under `src/test/resources/site/classic/`), start the browser with `Classic.chromeOptions()` (or Firefox/Edge),
+  check the result with `Classic.check`, and write files under `target/`. `ClassicProgramsRunTest` finds and
+  runs it in CI by itself; raise its count of programs, mark Robot or clipboard programs `@NeedsDesktop`, and
+  map the program in `docs/CLASSIC-EXAMPLES.md`.
 
 ## Before you open a pull request
 

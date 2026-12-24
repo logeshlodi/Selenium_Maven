@@ -11,7 +11,7 @@ updates:
       junit:
         patterns: ["org.junit*"]
       test-libraries:
-        patterns: ["org.assertj:*", "org.slf4j:*"]
+        patterns: ["org.assertj:*", "org.slf4j:*", "ru.yandex.qatools.ashot:*", "commons-io:*", "com.google.code.gson:*"]
       maven-plugins:
         patterns: ["org.apache.maven.plugins:*", "org.codehaus.mojo:*"]
   - package-ecosystem: github-actions

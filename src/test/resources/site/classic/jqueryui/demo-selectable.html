@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Selectable demo</title>
+  <style>
+    #selectable { list-style-type: none; margin: 0; padding: 0; width: 60%; }
+    #selectable li { margin: 3px; padding: .4em; font-size: 1.2em; height: 18px; border: 1px solid #999; cursor: pointer; user-select: none; }
+    #selectable .ui-selected { background: #f39814; color: white; }
+  </style>
+</head>
+<body>
+  <ol id="selectable">
+    <li>Item 1</li><li>Item 2</li><li>Item 3</li><li>Item 4</li><li>Item 5</li><li>Item 6</li><li>Item 7</li>
+  </ol>
+  <script>
+    // A click selects one item; Control (or Command on a Mac) + click adds or removes an item.
+    document.querySelectorAll("#selectable li").forEach(item => item.addEventListener("click", e => {
+      if (e.ctrlKey || e.metaKey) {
+        item.classList.toggle("ui-selected");
+      } else {
+        document.querySelectorAll("#selectable li").forEach(other => other.classList.remove("ui-selected"));
+        item.classList.add("ui-selected");
+      }
+    }));
+  </script>
+</body>
+</html>

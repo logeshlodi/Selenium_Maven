@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Table | LetCode</title>
+  <style> table { border-collapse: collapse; margin-bottom: 2rem; } td, th { border: 1px solid #999; padding: .3rem .6rem; } </style>
+</head>
+<body>
+  <!-- Local stand-in for letcode.in/table: the shopping list (classic ItemsPrice) and the
+       simple table of people (classic dynamicTable_letCode). -->
+  <h1>Table (local practice copy)</h1>
+  <table id="shopping">
+    <thead><tr><th>Items</th><th>Price</th></tr></thead>
+    <tbody>
+      <tr><td>Chocolate</td><td>150</td></tr>
+      <tr><td>Apple</td><td>180</td></tr>
+      <tr><td>Mango</td><td>220</td></tr>
+      <tr><td>Rice</td><td>75</td></tr>
+    </tbody>
+    <tfoot></tfoot>
+  </table>
+  <script>
+    // On LetCode the total cells sit directly in <tfoot> (no <tr>), which the laptop's XPath
+    // //table[@id='shopping']/tfoot/td[2] relies on. HTML markup cannot say that (the parser adds
+    // a <tr>), so the cells are added with the DOM.
+    const foot = document.querySelector('#shopping tfoot');
+    for (const text of ['Total', '625']) {
+      const cell = document.createElement('td');
+      cell.textContent = text;
+      foot.appendChild(cell);
+    }
+  </script>
+
+  <table id="simpletable">
+    <thead><tr><th>First name</th><th>Last name</th><th>Email</th><th>Present</th></tr></thead>
+    <tbody>
+      <tr><td>Koushik</td><td>Chatterjee</td><td>koushik@example.com</td><td><input type="checkbox" id="first"></td></tr>
+      <tr><td>Yashwanth</td><td>Raj</td><td>yashwanth@example.com</td><td><input type="checkbox" id="second"></td></tr>
+      <tr><td>Iron</td><td>Man</td><td>iron@example.com</td><td><input type="checkbox" id="third"></td></tr>
+    </tbody>
+  </table>
+</body>
+</html>
