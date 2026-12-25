@@ -10,9 +10,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.FluentWait;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import com.lodi.selenium.classic.Classic;
@@ -31,6 +33,10 @@ import com.lodi.selenium.classic.NeedsDesktop;
  *
  * <p>Runs on a local copy of a copy button by default ({@code site/classic/clipboardjs});
  * {@code -Dclassic.live=true} opens clipboardjs.com.
+ *
+ * <p>Dec 2026: the program read the clipboard straight after the click and sometimes got what an
+ * earlier program had put there (the copy reaches the system clipboard a moment later). It now
+ * waits, with a {@code FluentWait} on the clipboard, until the clipboard holds something new.
  */
 @NeedsDesktop("reads the system clipboard")
 public class clipBoardCopyPasteExamples {
@@ -43,9 +49,24 @@ public class clipBoardCopyPasteExamples {
         try {
             driver.get(Classic.page("classic/clipboardjs/index.html", "https://clipboardjs.com/"));
             WebElement button = driver.findElement(By.cssSelector("#example-target button"));
+            Clipboard clipboard = Toolkit.getDefaultToolkit().getSystemClipboard();
+            String before = clipboardText(clipboard);
             button.click();
 
-            Clipboard clipboard = Toolkit.getDefaultToolkit().getSystemClipboard();
+            // The copy reaches the system clipboard a moment after the click: wait until the
+            // clipboard holds something new, instead of reading it at once
+            String expected = Classic.live() ? null : driver.findElement(By.id("foo")).getDomProperty("value");
+            try {
+                new FluentWait<>(clipboard)
+                        .withTimeout(Duration.ofSeconds(10))
+                        .pollingEvery(Duration.ofMillis(200))
+                        .until(c -> {
+                            String now = clipboardText(c);
+                            return expected != null ? expected.equals(now) : now != null && !now.equals(before);
+                        });
+            } catch (TimeoutException e) {
+                System.out.println("The clipboard did not change within 10 seconds");
+            }
             Object data = clipboard.getData(DataFlavor.stringFlavor);
             System.out.println(data);
             if (!Classic.live()) {
@@ -63,6 +84,15 @@ public class clipBoardCopyPasteExamples {
                     "the new window opened the copied address");
         } finally {
             driver.quit();
+        }
+    }
+
+    /** What the clipboard holds as text, or {@code null} when it holds no text (or is busy). */
+    private static String clipboardText(Clipboard clipboard) {
+        try {
+            return (String) clipboard.getData(DataFlavor.stringFlavor);
+        } catch (UnsupportedFlavorException | IOException | IllegalStateException e) {
+            return null;
         }
     }
 }

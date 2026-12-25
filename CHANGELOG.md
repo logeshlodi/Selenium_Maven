@@ -23,6 +23,8 @@
   `theinternet`, `seleniumdev`, `wikipedia`), and the copies of pages no program opens any more are
   removed. `docs/CLASSIC-EXAMPLES.md` has a "Live sites, checked in December 2026" section and the
   new page for each program; each class's Javadoc says what changed.
+- `clipBoardCopyPasteExamples` waits until the clipboard holds the copied text, instead of reading it
+  at once (it sometimes read what an earlier program had left there).
 - `fileUploadExamples` chooses the file but no longer submits it, so the live run sends nothing to a
   public site.
 
