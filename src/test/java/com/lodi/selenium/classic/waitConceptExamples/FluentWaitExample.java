@@ -46,7 +46,9 @@ public class FluentWaitExample {
             System.out.println("Message : " + message);
             Classic.check(message.contains("You logged into a secure area!"), "the login worked: " + message);
             logout.click();
-            Classic.check(!driver.findElements(By.id("login")).isEmpty(), "Logout went back to the login page");
+            // The same fluent wait: the login page loads after the click
+            WebElement loginForm = wait.until(d -> d.findElement(By.id("login")));
+            Classic.check(loginForm.isDisplayed(), "Logout went back to the login page");
         } finally {
             driver.quit();
         }
