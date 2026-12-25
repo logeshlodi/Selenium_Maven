@@ -24,7 +24,8 @@ import com.lodi.selenium.classic.Classic;
  * opens letcode.in.
  *
  * <p>Dec 2026: LetCode moved the page from {@code /windows} to {@code /window} (the old address
- * opens a page without the button), so the live address is updated.
+ * opens a page without the button), so the live address is updated. Its full-page advert adds
+ * {@code #google_vignette} to the address, so the addresses are compared without the {@code #} part.
  */
 public class windowHandling_letCode {
 
@@ -34,7 +35,7 @@ public class windowHandling_letCode {
             driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(20));
             driver.manage().window().maximize();
             driver.get(Classic.page("classic/letcode/windows.html", "https://letcode.in/window"));
-            String firstUrl = driver.getCurrentUrl();
+            String firstUrl = withoutFragment(driver.getCurrentUrl());
             System.out.println("first Window: " + driver.getWindowHandle());
 
             driver.findElement(By.id("home")).click();
@@ -44,22 +45,31 @@ public class windowHandling_letCode {
 
             List<String> list = new ArrayList<>(windowHandles);
             driver.switchTo().window(list.get(1));
-            String secondUrl = driver.getCurrentUrl();
+            String secondUrl = withoutFragment(driver.getCurrentUrl());
             System.out.println(secondUrl);
             Classic.check(!secondUrl.equals(firstUrl), "the second window shows another page: " + secondUrl);
 
             driver.switchTo().window(list.get(0));
             System.out.println(driver.getCurrentUrl());
-            Classic.checkEquals(firstUrl, driver.getCurrentUrl(), "back in the first window");
+            Classic.checkEquals(firstUrl, withoutFragment(driver.getCurrentUrl()), "back in the first window");
             driver.close();
 
             list.clear();
             list.addAll(driver.getWindowHandles());
             driver.switchTo().window(list.get(0));
             System.out.println(driver.getCurrentUrl());
-            Classic.checkEquals(secondUrl, driver.getCurrentUrl(), "the window that is left is the second one");
+            Classic.checkEquals(secondUrl, withoutFragment(driver.getCurrentUrl()), "the window that is left is the second one");
         } finally {
             driver.quit();
         }
+    }
+
+    /**
+     * The address without its {@code #...} part: letcode.in's full-page advert adds
+     * {@code #google_vignette} to the address while it shows, which is still the same page.
+     */
+    static String withoutFragment(String url) {
+        int hash = url.indexOf('#');
+        return hash < 0 ? url : url.substring(0, hash);
     }
 }

@@ -14,7 +14,8 @@
   - moved to similar practice pages: the-internet.herokuapp.com (alerts, modal window, dynamic
     controls and loading, tables, upload, login, context menu, hovers), Selenium's own test pages on
     selenium.dev (check boxes, radio buttons, drop-downs, downloads), jQuery UI's demos
-    (auto-complete, tooltip, multi-month date picker) and Wikipedia's portal (the Google search
+    (auto-complete, tooltip, the date pickers, including `handleCalendar_usingList` and
+    `handleCalendar_usingXpath`, whose blog page stopped showing its date field) and Wikipedia's portal (the Google search
     programs, which hit a bot check in CI).
 - `NoSuchFrameExceptionExample` passed live only because its old page had no frames; it now opens
   LeafGround's frame page.

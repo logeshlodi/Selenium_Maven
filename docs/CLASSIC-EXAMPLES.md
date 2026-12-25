@@ -39,7 +39,8 @@ for `admin`/`admin` like the-internet.herokuapp.com.
 
 ## Live sites, checked in December 2026
 
-In December 2026 the weekly live run found 38 of the 83 programs failing on their live sites,
+In December 2026 the weekly live run found 38 of the 83 programs failing (40 by the end of the
+month) on their live sites,
 because the pages had changed or gone, not because of Selenium. Each one now works on a live page
 again, keeping what it teaches:
 
@@ -59,7 +60,7 @@ again, keeping what it teaches:
     a modal window, dynamic controls and loading, tables, upload, login, context menu, hovers;
   - Selenium's own test pages on [selenium.dev](https://www.selenium.dev/selenium/web/web-form.html):
     check boxes, radio buttons, drop-downs, downloads;
-  - [jQuery UI's demos](https://jqueryui.com/): auto-complete, tooltip, the multi-month date picker;
+  - [jQuery UI's demos](https://jqueryui.com/): auto-complete, tooltip, the date pickers;
   - [Wikipedia's portal](https://www.wikipedia.org/) for the Google programs that search: Google now
     shows a bot check to the browser in CI. The programs that only open Google's home page still
     pass there and keep it.
@@ -211,9 +212,9 @@ branch; the new one is `src/test/java/com/lodi/selenium/classic/<package>/<Progr
 | Program | Topic | Local page (default) / live site | What it shows | Changed for Selenium 4 / Java 25 | In CI |
 | --- | --- | --- | --- | --- | --- |
 | `handleCalendar_clickDatePicker` | 12 | `jqueryui/datepicker-multiple.html` / jQuery UI demo | Click through a three-month picker to a date | date is two months ahead instead of 2019; recursion became a loop of at most 12 months; sleeps became waits; Dec 2026: moved from SpiceJet (picker gone); date four months ahead | verify |
-| `handleCalendar_usingList` | 12 | `seleniumpractise/calendar.html` / seleniumpractise blog | Pick a day from a list of cells (Firefox) | quit in finally | verify |
+| `handleCalendar_usingList` | 12 | `jqueryui/datepicker-default.html` / jQuery UI demo | Pick a day from a list of cells (Firefox) | quit in finally; Dec 2026: moved from the blog to the jQuery UI demo it showed | verify |
 | `handleCalendar_usingSendKeys` | 12 | `guru99/test.html` / Guru99 | Type the date and time | quit in finally | verify |
-| `handleCalendar_usingXpath` | 12 | `seleniumpractise/calendar.html` / seleniumpractise blog | Pick a day with one XPath (Firefox) | quit in finally | verify |
+| `handleCalendar_usingXpath` | 12 | `jqueryui/datepicker-default.html` / jQuery UI demo | Pick a day with one XPath (Firefox) | quit in finally; Dec 2026: moved from the blog to the jQuery UI demo it showed | verify |
 
 ### Cookies: `cookiesExamples`
 

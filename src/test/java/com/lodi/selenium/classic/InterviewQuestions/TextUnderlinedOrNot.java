@@ -3,6 +3,8 @@ package com.lodi.selenium.classic.InterviewQuestions;
 import java.time.Duration;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -40,8 +42,23 @@ public class TextUnderlinedOrNot {
             new Actions(driver).moveToElement(driver.findElement(By.tagName("h1"))).perform();
             String before = tamil.getCssValue("text-decoration");
             System.out.println("Before hovering: " + before);
+            // In the middle of the window, so no banner at the top or bottom is between the mouse
+            // and the link; then wait a moment for the browser to apply the :hover style
+            ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", tamil);
             new Actions(driver).moveToElement(tamil).perform();
-            String after = tamil.getCssValue("text-decoration");
+            String after;
+            try {
+                after = new WebDriverWait(driver, Duration.ofSeconds(5))
+                        .until(d -> tamil.getCssValue("text-decoration").contains("underline")
+                                ? tamil.getCssValue("text-decoration") : null);
+            } catch (TimeoutException notYet) {
+                after = tamil.getCssValue("text-decoration");
+                Object under = ((JavascriptExecutor) driver).executeScript(
+                        "const r = arguments[0].getBoundingClientRect();"
+                                + "const e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);"
+                                + "return e ? e.outerHTML.slice(0, 200) : null;", tamil);
+                System.out.println("Under the mouse: " + under);
+            }
             System.out.println("After hovering: " + after);
             Classic.check(!before.contains("underline"), "the link is not underlined before hovering");
             Classic.check(after.contains("underline"), "the link is underlined while the mouse is over it");

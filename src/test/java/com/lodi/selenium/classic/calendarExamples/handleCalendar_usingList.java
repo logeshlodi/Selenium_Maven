@@ -1,5 +1,6 @@
 package com.lodi.selenium.classic.calendarExamples;
 
+import java.time.Duration;
 import java.util.List;
 
 import org.openqa.selenium.By;
@@ -16,16 +17,22 @@ import com.lodi.selenium.classic.Classic;
  * Compare {@link handleCalendar_usingXpath} (one XPath for the day) and
  * {@link handleCalendar_usingSendKeys} (type the date).
  *
- * <p>Checks that the field holds the 28th. Runs on a local copy of the blog's date picker by
- * default ({@code site/classic/seleniumpractise}); {@code -Dclassic.live=true} opens the blog.
+ * <p>Checks that the field holds the 28th.
+ *
+ * <p>Dec 2026: the seleniumpractise blog page stopped showing its date field to the browser in the
+ * live run. That page was jQuery UI's date picker demo, so the program now opens the demo itself,
+ * {@code jqueryui.com/resources/demos/datepicker/default.html} ({@code -Dclassic.live=true}), with
+ * the same {@code #datepicker} and {@code table.ui-datepicker-calendar}, or its local copy
+ * ({@code site/classic/jqueryui/datepicker-default.html}, the default).
  */
 public class handleCalendar_usingList {
 
     public static void main(String[] args) {
         WebDriver driver = new FirefoxDriver(Classic.firefoxOptions());
         try {
-            driver.get(Classic.page("classic/seleniumpractise/calendar.html",
-                    "http://seleniumpractise.blogspot.com/2016/08/how-to-handle-calendar-in-selenium.html"));
+            driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+            driver.get(Classic.page("classic/jqueryui/datepicker-default.html",
+                    "https://jqueryui.com/resources/demos/datepicker/default.html"));
 
             // Click the date picker so the calendar shows
             driver.findElement(By.id("datepicker")).click();
