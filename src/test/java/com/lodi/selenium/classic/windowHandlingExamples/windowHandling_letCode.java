@@ -22,6 +22,9 @@ import com.lodi.selenium.classic.Classic;
  * the windows opened, which is what this relies on. Each switch is checked by the window's
  * address. Runs on a local copy of LetCode's windows page by default; {@code -Dclassic.live=true}
  * opens letcode.in.
+ *
+ * <p>Dec 2026: LetCode moved the page from {@code /windows} to {@code /window} (the old address
+ * opens a page without the button), so the live address is updated.
  */
 public class windowHandling_letCode {
 
@@ -30,7 +33,7 @@ public class windowHandling_letCode {
         try {
             driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(20));
             driver.manage().window().maximize();
-            driver.get(Classic.page("classic/letcode/windows.html", "https://letcode.in/windows"));
+            driver.get(Classic.page("classic/letcode/windows.html", "https://letcode.in/window"));
             String firstUrl = driver.getCurrentUrl();
             System.out.println("first Window: " + driver.getWindowHandle());
 

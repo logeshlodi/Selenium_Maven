@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>jQuery UI Datepicker - Display multiple months</title>
+  <link rel="stylesheet" href="../../style.css">
+  <style> .ui-datepicker-group { display: inline-block; vertical-align: top; margin-right: 1rem; } </style>
+</head>
+<body>
+  <!-- Local stand-in for jqueryui.com/resources/demos/datepicker/multiple-calendars.html (classic
+       handleCalendar_clickDatePicker): a three-month picker with jQuery UI's markup
+       (#ui-datepicker-div, .ui-datepicker-group, .ui-datepicker-title, a[title=Next], td > a
+       for the days). It opens when the field gets focus, and is drawn again from scratch on
+       every "Next", so old elements go stale. Plain JavaScript, not jQuery UI. -->
+  <p>Date: <input type="text" id="datepicker" class="hasDatepicker"></p>
+  <div id="ui-datepicker-div" class="ui-datepicker ui-widget" style="display: none;"></div>
+  <script>
+    const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    const picker = document.getElementById("ui-datepicker-div");
+    const field = document.getElementById("datepicker");
+    let shown = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+    const pad = n => String(n).padStart(2, "0");
+
+    function monthHtml(first, last) {
+      const year = first.getFullYear(), month = first.getMonth();
+      const days = new Date(year, month + 1, 0).getDate();
+      let html = '<div class="ui-datepicker-group"><div class="ui-datepicker-header">'
+        + (last ? '<a class="ui-datepicker-next" data-handler="next" title="Next" href="#">Next</a>' : '')
+        + '<div class="ui-datepicker-title"><span class="ui-datepicker-month">' + months[month]
+        + '</span>&nbsp;<span class="ui-datepicker-year">' + year + '</span></div></div>'
+        + '<table class="ui-datepicker-calendar"><tbody><tr>';
+      for (let i = 0; i < first.getDay(); i++) { html += '<td>&nbsp;</td>'; }
+      for (let day = 1; day <= days; day++) {
+        html += '<td data-month="' + month + '" data-year="' + year + '"><a class="ui-state-default" href="#" data-date="' + day + '">' + day + '</a></td>';
+        if ((first.getDay() + day) % 7 === 0) { html += '</tr><tr>'; }
+      }
+      return html + '</tr></tbody></table></div>';
+    }
+    function draw() {
+      const second = new Date(shown.getFullYear(), shown.getMonth() + 1, 1);
+      const third = new Date(shown.getFullYear(), shown.getMonth() + 2, 1);
+      picker.innerHTML = monthHtml(shown, false) + monthHtml(second, false) + monthHtml(third, true);
+      picker.style.display = "block";
+      picker.querySelector("a[title=Next]").addEventListener("click", e => {
+        e.preventDefault();
+        shown = second;
+        draw();
+      });
+      picker.querySelectorAll("td > a").forEach(a => a.addEventListener("click", e => {
+        e.preventDefault();
+        const cell = a.parentElement;
+        field.value = pad(Number(cell.dataset.month) + 1) + "/" + pad(a.dataset.date) + "/" + cell.dataset.year;
+        picker.style.display = "none";
+      }));
+    }
+    field.addEventListener("focus", draw);
+  </script>
+</body>
+</html>

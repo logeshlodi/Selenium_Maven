@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Search results - Wikipedia</title>
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <!-- Local stand-in for en.wikipedia.org's Special:Search results (classic SearchResultLinks):
+       each result is a div.mw-search-result-heading with the article link in it. -->
+  <h1 id="firstHeading">Search results</h1>
+  <div id="mw-content-text">
+    <div class="searchresults">
+      <ul class="mw-search-results">
+        <li class="mw-search-result"><div class="mw-search-result-heading"><a href="article.html?title=12%20Angry%20Men%20(1957%20film)" title="12 Angry Men (1957 film)">12 Angry Men (1957 film)</a></div><div class="searchresult">A jury of twelve men deliberates.</div></li>
+        <li class="mw-search-result"><div class="mw-search-result-heading"><a href="article.html?title=12%20Angry%20Men%20(play)" title="12 Angry Men (play)">12 Angry Men (play)</a></div><div class="searchresult">A play by Reginald Rose.</div></li>
+        <li class="mw-search-result"><div class="mw-search-result-heading"><a href="article.html?title=Jury" title="Jury">Jury</a></div><div class="searchresult">A jury is a sworn body of people.</div></li>
+      </ul>
+    </div>
+  </div>
+  <script>
+    document.title = (new URLSearchParams(location.search).get("search") || "") + " - Search results - Wikipedia";
+  </script>
+</body>
+</html>

@@ -11,7 +11,8 @@ import com.lodi.selenium.classic.Classic;
  * (the page has three frames). Topic 6 (frames).
  *
  * <p>Checks that the exception is thrown. Runs on a local copy of LeafGround's frame page by
- * default; {@code -Dclassic.live=true} opens LeafGround.
+ * default; {@code -Dclassic.live=true} opens www.leafground.com/frame.xhtml (Dec 2026: the old
+ * {@code pages/frame.html} is gone, so the live run passed without any frames on the page).
  */
 public class NoSuchFrameExceptionExample {
 
@@ -19,7 +20,7 @@ public class NoSuchFrameExceptionExample {
         WebDriver driver = new ChromeDriver(Classic.chromeOptions());
         boolean thrown = false;
         try {
-            driver.get(Classic.page("classic/leafground/frame.html", "http://www.leafground.com/pages/frame.html"));
+            driver.get(Classic.page("classic/leafground/frame.html", "https://www.leafground.com/frame.xhtml"));
             driver.switchTo().frame(5);
         } catch (NoSuchFrameException e) {
             System.out.println("Thrown: " + e.getClass().getSimpleName());

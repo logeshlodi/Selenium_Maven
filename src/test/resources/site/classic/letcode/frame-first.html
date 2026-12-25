@@ -11,8 +11,9 @@
     <p><label>Last Name <input name="lname"></label></p>
     <p id="fullname"></p>
   </form>
-  <iframe src="frame-note.html" width="500" height="50"></iframe>
-  <iframe src="frame-email.html" width="500" height="80"></iframe>
+  <!-- stands in for the advert frames letcode.in loads around its own frame -->
+  <iframe src="frame-note.html" width="500" height="50" title="Advertisement"></iframe>
+  <iframe src="frame-email.html" width="500" height="80" title="Inner Frame"></iframe>
   <script>
     const show = () => {
       const f = document.querySelector("[name=fname]").value, l = document.querySelector("[name=lname]").value;

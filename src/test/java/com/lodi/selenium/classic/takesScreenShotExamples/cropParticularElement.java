@@ -3,7 +3,6 @@ package com.lodi.selenium.classic.takesScreenShotExamples;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
-
 import javax.imageio.ImageIO;
 
 import org.apache.commons.io.FileUtils;
@@ -30,6 +29,10 @@ import com.lodi.selenium.classic.Classic;
  *
  * <p>Checks that the saved picture has the logo's size. Runs on a local copy of demoqa's home page
  * by default ({@code site/classic/demoqa}); {@code -Dclassic.live=true} opens demoqa.com.
+ *
+ * <p>Dec 2026: demoqa.com renamed the element that holds the page from {@code app} to
+ * {@code root}, so the laptop XPath {@code //*[@id='app']/header/a/img} found nothing. The
+ * program now uses {@code //header/a/img}, which does not depend on that id.
  */
 public class cropParticularElement {
 
@@ -40,7 +43,7 @@ public class cropParticularElement {
             driver.manage().window().maximize();
 
             // The element to cut out
-            WebElement logo = driver.findElement(By.xpath("//*[@id='app']/header/a/img"));
+            WebElement logo = driver.findElement(By.xpath("//header/a/img"));
 
             // Screenshot of the visible part of the page, as a BufferedImage
             File screenshot = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);

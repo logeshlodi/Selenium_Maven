@@ -7,33 +7,38 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 import com.lodi.selenium.classic.Classic;
 
 /**
- * Right-click with {@code Actions.contextClick}, pick an item from the page's own context menu,
- * and read the alert it opens. Topics 5 (actions) and 8 (alerts). The
- * {@code ./drivers/chromedriver.exe} path is gone: Selenium Manager finds the driver.
+ * Right-click with {@code Actions.contextClick} and read the alert the page opens for it.
+ * Topics 5 (actions) and 8 (alerts). The {@code ./drivers/chromedriver.exe} path is gone:
+ * Selenium Manager finds the driver.
  *
- * <p>Checks the alert's text. Runs on a local copy of LetCode's context-menu page by default
- * ({@code site/classic/letcode}); {@code -Dclassic.live=true} opens play.letcode.in.
+ * <p>Checks the alert's text.
+ *
+ * <p>Dec 2026: {@code play.letcode.in} no longer exists (its name does not resolve), and the
+ * context menu with a "Click me" item went with it. The program now right-clicks the box on
+ * {@code the-internet.herokuapp.com/context_menu} ({@code -Dclassic.live=true}), which answers
+ * with an alert, or on its local copy ({@code site/classic/theinternet}, the default).
  */
 public class RightClick {
 
     public static void main(String[] args) {
         ChromeDriver driver = new ChromeDriver(Classic.chromeOptions());
         try {
-            driver.get(Classic.page("classic/letcode/contextmenu.html", "https://play.letcode.in/contextmenu"));
+            driver.get(Classic.page("classic/theinternet/context_menu.html", "https://the-internet.herokuapp.com/context_menu"));
             driver.manage().window().maximize();
             driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
-            WebElement ele = driver.findElement(By.className("mat-list-item-content"));
+            WebElement ele = driver.findElement(By.id("hot-spot"));
             new Actions(driver).contextClick(ele).perform(); // right click
-            driver.findElement(By.xpath("//button[.='Click me']")).click();
-            Alert alt = driver.switchTo().alert();
+            Alert alt = new WebDriverWait(driver, Duration.ofSeconds(10)).until(ExpectedConditions.alertIsPresent());
             String text = alt.getText();
             System.out.println(text);
             alt.accept();
-            Classic.check(text != null && !text.isBlank(), "the context menu item opened an alert: " + text);
+            Classic.checkEquals("You selected a context menu", text, "the right-click opened the page's alert");
         } finally {
             driver.quit();
         }

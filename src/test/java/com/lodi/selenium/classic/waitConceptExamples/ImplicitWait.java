@@ -21,10 +21,14 @@ import com.lodi.selenium.classic.Classic;
  *   <li>Script timeout: only for {@code executeAsyncScript}; {@code executeScript} ignores it.
  *       {@code setScriptTimeout} is now {@code scriptTimeout}.</li>
  * </ul>
- * Runs on a local copy of redBus's search box by default ({@code site/classic/redbus}), where the
- * suggestions come 1.5 seconds after typing, so the implicit wait has a real gap to cover; the
- * program checks the timeouts it set and the city it picked. {@code -Dclassic.live=true} opens
- * redbus.in, which may have changed since; {@code t04_waits/WaitsTest} has the tested version.
+ * The program checks the timeouts it set and that {@code findElement} waited for an element that
+ * came later. {@code t04_waits/WaitsTest} has the tested version.
+ *
+ * <p>Dec 2026: redBus's search box changed (no {@code id="src"}). The program now uses
+ * {@code the-internet.herokuapp.com/dynamic_loading/2} ({@code -Dclassic.live=true}): after
+ * "Start", "Hello World!" is added to the page 5 seconds later, and a plain {@code findElement}
+ * finds it because the implicit wait keeps looking. The default is a local copy
+ * ({@code site/classic/theinternet/dynamic_loading}).
  */
 public class ImplicitWait {
 
@@ -37,15 +41,16 @@ public class ImplicitWait {
             driver.manage().timeouts().scriptTimeout(Duration.ofSeconds(100));
             Classic.checkEquals(Duration.ofSeconds(30), driver.manage().timeouts().getImplicitWaitTimeout(), "the implicit wait");
 
-            driver.get(Classic.page("classic/redbus/index.html", "https://www.redbus.in/"));
-            WebElement from = driver.findElement(By.id("src"));
-            from.sendKeys("Ban");
-            System.out.println("Wait starts at : " + LocalTime.now());
-            // The first suggestion appears after a moment; the implicit wait covers that gap
-            driver.findElement(By.xpath("//li[@select-id='results[0]']")).click();
-            System.out.println("Wait ends at : " + LocalTime.now());
-            Classic.check(from.getDomProperty("value").startsWith("Ban") && !from.getDomProperty("value").equals("Ban"),
-                    "the implicit wait found the first suggestion: " + from.getDomProperty("value"));
+            driver.get(Classic.page("classic/theinternet/dynamic_loading/2.html", "https://the-internet.herokuapp.com/dynamic_loading/2"));
+            driver.findElement(By.xpath("//div[@id='start']/button")).click();
+            LocalTime start = LocalTime.now();
+            System.out.println("Wait starts at : " + start);
+            // "Hello World!" is added after 5 seconds; the implicit wait covers that gap
+            WebElement hello = driver.findElement(By.cssSelector("#finish h4"));
+            LocalTime end = LocalTime.now();
+            System.out.println("Wait ends at : " + end);
+            Classic.checkEquals("Hello World!", hello.getText(), "the implicit wait found the element that came later");
+            Classic.check(Duration.between(start, end).toMillis() >= 1000, "findElement waited (" + Duration.between(start, end).toMillis() + " ms)");
         } finally {
             driver.quit();
         }

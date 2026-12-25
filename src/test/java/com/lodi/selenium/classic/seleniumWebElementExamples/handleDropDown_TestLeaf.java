@@ -12,14 +12,21 @@ import org.openqa.selenium.support.ui.Select;
 import com.lodi.selenium.classic.Classic;
 
 /**
- * Drop-downs with {@code Select}: by value, by visible text, list the options, choose
+ * Drop-downs with {@code Select}: by value, by visible text, by index, list the options, choose
  * by typing ({@code sendKeys}), and a multi-select with select, deselect and
  * {@code getAllSelectedOptions}. Topic 12 (forms). Compare {@link handleDropDown_letCode} and
  * {@code t12_forms/FormsTest}.
  *
  * <p>Each choice is checked with {@code getFirstSelectedOption()} or
- * {@code getAllSelectedOptions()}. Runs on a local copy of the page by default ({@code site/classic/leafground}); {@code -Dclassic.live=true}
- * opens LeafGround, whose pages have changed since.
+ * {@code getAllSelectedOptions()}.
+ *
+ * <p>Dec 2026: LeafGround's old drop-down page ({@code pages/Dropdown.html}) is gone, and its new
+ * one uses drop-downs drawn by its framework, which {@code Select} cannot drive. The program now
+ * uses two pages Selenium keeps for its own tests: the single drop-down of
+ * {@code www.selenium.dev/selenium/web/web-form.html} and the multi-select of
+ * {@code .../formPage.html} ({@code -Dclassic.live=true}), or their local copies in
+ * {@code site/classic/seleniumdev} (the default). The class keeps its old name so the topic list
+ * still finds it.
  */
 public class handleDropDown_TestLeaf {
 
@@ -28,59 +35,59 @@ public class handleDropDown_TestLeaf {
         try {
             driver.manage().window().maximize();
             driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
-            driver.get(Classic.page("classic/leafground/Dropdown.html", "http://www.leafground.com/pages/Dropdown.html"));
-
-            // By value (the laptop comment said "by index"; selectByIndex(1) would pick the second option)
-            Select dependants = new Select(driver.findElement(By.xpath("//select[@title='Number of dependants']")));
-            dependants.selectByValue("0");
-            Classic.checkEquals("0", dependants.getFirstSelectedOption().getText(), "selectByValue(\"0\")");
-
-            // By visible text
-            Select dropDown2 = new Select(driver.findElement(By.name("dropdown2")));
-            dropDown2.selectByVisibleText("Appium");
-            Classic.checkEquals("Appium", dropDown2.getFirstSelectedOption().getText(), "selectByVisibleText(\"Appium\")");
+            driver.get(Classic.page("classic/seleniumdev/web-form.html", "https://www.selenium.dev/selenium/web/web-form.html"));
+            Select dropDown = new Select(driver.findElement(By.name("my-select")));
 
             // By value
-            Select dropDown3 = new Select(driver.findElement(By.id("dropdown3")));
-            dropDown3.selectByValue("4");
-            Classic.checkEquals("Loadrunner", dropDown3.getFirstSelectedOption().getText(), "selectByValue(\"4\")");
+            dropDown.selectByValue("2");
+            Classic.checkEquals("Two", dropDown.getFirstSelectedOption().getText(), "selectByValue(\"2\")");
+
+            // By visible text
+            dropDown.selectByVisibleText("Three");
+            Classic.checkEquals("Three", dropDown.getFirstSelectedOption().getText(), "selectByVisibleText(\"Three\")");
+
+            // By index: indexes start at zero, so 1 is the second option
+            dropDown.selectByIndex(1);
+            Classic.checkEquals("One", dropDown.getFirstSelectedOption().getText(), "selectByIndex(1)");
 
             // Count and print the options
-            Select dropDown = new Select(driver.findElement(By.className("dropdown")));
             List<WebElement> allOptions = dropDown.getOptions();
             System.out.println("No of Dropdown List : " + allOptions.size());
             for (WebElement option : allOptions) {
                 System.out.println("Available Options are :  " + option.getText());
             }
-            Classic.check(allOptions.size() > 1, "the drop-down has options (" + allOptions.size() + ")");
+            Classic.checkEquals(4, allOptions.size(), "the drop-down has a prompt and three options");
 
-            // Choose by typing
-            WebElement typed = driver.findElement(By.xpath("//*[contains(text(),'sendKeys')]/parent::select"));
-            typed.sendKeys("UFT");
-            Classic.checkEquals("UFT", new Select(typed).getFirstSelectedOption().getText(), "sendKeys(\"UFT\") chose UFT");
+            // Choose by typing, as a user would with the keyboard
+            WebElement typed = driver.findElement(By.name("my-select"));
+            typed.sendKeys("Two");
+            Classic.checkEquals("Two", new Select(typed).getFirstSelectedOption().getText(), "sendKeys(\"Two\") chose Two");
 
-            // Multi-select
-            Select select = new Select(driver.findElement(By.xpath("//*[contains(text(),'Select your programs')]/parent::select")));
+            // Multi-select, on the second page
+            driver.get(Classic.page("classic/seleniumdev/formPage.html", "https://www.selenium.dev/selenium/web/formPage.html"));
+            Select select = new Select(driver.findElement(By.id("multi")));
             for (WebElement option : select.getOptions()) {
                 System.out.println("Multi-Select DropDownList Options are : " + option.getText());
             }
             // isMultiple(): only a multi-select allows the steps below
-            Classic.check(select.isMultiple(), "the last drop-down is a multi-select");
+            Classic.check(select.isMultiple(), "#multi is a multi-select");
             if (select.isMultiple()) {
-                select.selectByIndex(1);               // Selenium
-                select.selectByValue("2");             // Appium
-                select.selectByVisibleText("Loadrunner");
+                Classic.checkEquals(List.of("Eggs", "Sausages"), texts(select), "selected when the page opens");
+                select.deselectAll();
+                select.selectByIndex(1);                   // Ham
+                select.selectByValue("sausages");
+                select.selectByVisibleText("Onion gravy");
                 System.out.println("Wrapped element : " + select.getWrappedElement().getTagName());
                 System.out.println("First Selected Option is : " + select.getFirstSelectedOption().getText());
                 System.out.println("The selected values in the dropdown options are:");
                 select.getAllSelectedOptions().forEach(option -> System.out.println(option.getText()));
-                Classic.checkEquals(List.of("Selenium", "Appium", "Loadrunner"), texts(select), "three programs selected");
+                Classic.checkEquals(List.of("Ham", "Sausages", "Onion gravy"), texts(select), "three options selected");
 
-                select.deselectByIndex(2);               // Appium
-                select.deselectByVisibleText("Selenium");
+                select.deselectByIndex(2);                 // Sausages
+                select.deselectByVisibleText("Ham");
                 System.out.println("The selected values after deselect are:");
                 select.getAllSelectedOptions().forEach(option -> System.out.println(option.getText()));
-                Classic.checkEquals(List.of("Loadrunner"), texts(select), "after deselecting Appium and Selenium");
+                Classic.checkEquals(List.of("Onion gravy"), texts(select), "after deselecting Sausages and Ham");
 
                 select.deselectAll();
                 Classic.check(select.getAllSelectedOptions().isEmpty(), "deselectAll() left nothing selected");

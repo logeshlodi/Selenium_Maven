@@ -20,6 +20,10 @@ import com.lodi.selenium.classic.Classic;
  * {@code TakesScreenshot}, so the laptop's cast is not needed. Saved under
  * {@code target/classic/screenshots}, and checked to have the logo's size.
  * Runs on a local copy of demoqa's home page by default; {@code -Dclassic.live=true} opens demoqa.com.
+ *
+ * <p>Dec 2026: demoqa.com renamed the element that holds the page from {@code app} to
+ * {@code root}, so the laptop XPath {@code //*[@id='app']/header/a/img} found nothing. The
+ * program now uses {@code //header/a/img}, which does not depend on that id.
  */
 public class takesparticularElementScreenShot {
 
@@ -28,7 +32,7 @@ public class takesparticularElementScreenShot {
         try {
             driver.get(Classic.page("classic/demoqa/index.html", "https://demoqa.com"));
             driver.manage().window().maximize();
-            WebElement logo = driver.findElement(By.xpath("//*[@id='app']/header/a/img"));
+            WebElement logo = driver.findElement(By.xpath("//header/a/img"));
             File screenshot = logo.getScreenshotAs(OutputType.FILE);
             File destination = Classic.outputDir("screenshots")
                     .resolve("TakesParticularElementScreenshot_" + Classic.timestamp() + ".png").toFile();

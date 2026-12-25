@@ -9,13 +9,19 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import com.lodi.selenium.classic.Classic;
 
 /**
- * Tooltip, way 1: read the text from an attribute, without hovering: {@code title} for the
- * browser's own tooltip, {@code data-original-title} for a Bootstrap tooltip. Topic 3 (attributes).
- * Way 2 is {@link tooltipExample_usingActionClass}. {@code getAttribute} became
- * {@code getDomAttribute}.
+ * Tooltip, way 1: read the text from an attribute, without hovering. The browser's own tooltip
+ * (and jQuery UI's) shows the {@code title} attribute. Topic 3 (attributes). Way 2 is
+ * {@link tooltipExample_usingActionClass}. {@code getAttribute} became {@code getDomAttribute}.
  *
- * <p>Checks that the attribute holds the tooltip text. Runs on a local copy of the blog's page by
- * default ({@code site/classic/seleniumpractise}); {@code -Dclassic.live=true} opens the blog.
+ * <p>Checks that the attributes hold the tooltip texts.
+ *
+ * <p>Dec 2026: the seleniumpractise blog page with the Bootstrap tooltip ("Hover over me",
+ * {@code data-original-title}) no longer has it. The program now reads the {@code title}
+ * attributes on jQuery UI's tooltip demo,
+ * {@code jqueryui.com/resources/demos/tooltip/default.html} ({@code -Dclassic.live=true}): the
+ * "Your age" field, which the laptop already named as the example, and the "Tooltips" link. The
+ * default is a local copy ({@code site/classic/jqueryui/tooltip-default.html}). On a page with
+ * Bootstrap 5 the same idea reads {@code data-bs-title} (older Bootstrap: {@code data-original-title}).
  */
 public class tooltipExample_usingTitleAttribute {
 
@@ -24,14 +30,16 @@ public class tooltipExample_usingTitleAttribute {
         try {
             driver.manage().window().maximize();
             driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
-            driver.get(Classic.page("classic/seleniumpractise/bootstrap-tooltip.html",
-                    "https://seleniumpractise.blogspot.com/2019/09/bootstrap-tooltip-in-selenium.html"));
+            driver.get(Classic.page("classic/jqueryui/tooltip-default.html",
+                    "https://jqueryui.com/resources/demos/tooltip/default.html"));
 
-            // The browser's own tooltip, for example on jQuery UI's demo:
-            // driver.findElement(By.id("age")).getDomAttribute("title");
-            String tooltip = driver.findElement(By.linkText("Hover over me")).getDomAttribute("data-original-title");
+            String tooltip = driver.findElement(By.id("age")).getDomAttribute("title");
             System.out.println("Tooltip Present is : " + tooltip);
-            Classic.check(tooltip != null && !tooltip.isBlank(), "the Bootstrap tooltip text is in data-original-title: " + tooltip);
+            Classic.checkEquals("We ask for your age only for statistical purposes.", tooltip, "the field's tooltip text is in title");
+
+            String linkTooltip = driver.findElement(By.linkText("Tooltips")).getDomAttribute("title");
+            System.out.println("Link tooltip is : " + linkTooltip);
+            Classic.checkEquals("That's what this widget is", linkTooltip, "the link's tooltip text is in title");
         } finally {
             driver.quit();
         }

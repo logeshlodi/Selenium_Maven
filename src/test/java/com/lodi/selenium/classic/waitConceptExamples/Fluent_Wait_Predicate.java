@@ -13,14 +13,17 @@ import org.openqa.selenium.support.ui.FluentWait;
 import com.lodi.selenium.classic.Classic;
 
 /**
- * Fluent wait with a true/false condition: the same timer page as {@link Fluent_Wait_Function},
- * but the condition answers "done yet?" instead of returning the element. Topic 4 (waits).
+ * Fluent wait with a true/false condition: the same page as {@link Fluent_Wait_Function}, but the
+ * condition answers "done yet?" instead of returning the element. Topic 4 (waits).
  *
  * <p>On the laptop this used Guava's {@code Predicate}, and the {@code wait.until(predicate)}
  * line was commented out: since Selenium 3, {@code until} takes only a {@code Function}. The
  * Selenium 4 way to write a predicate is a {@code Function<WebDriver, Boolean>}: {@code false}
  * keeps polling, {@code true} ends the wait. Now the wait really runs, and its result is checked.
- * Runs on a local copy of the blog's timer page by default; {@code -Dclassic.live=true} opens the blog.
+ *
+ * <p>Dec 2026: the seleniumpractise blog's timer button is gone; the program now waits for
+ * "Hello World!" on {@code the-internet.herokuapp.com/dynamic_loading/1}
+ * ({@code -Dclassic.live=true}) or its local copy (the default).
  */
 public class Fluent_Wait_Predicate {
 
@@ -28,11 +31,10 @@ public class Fluent_Wait_Predicate {
         WebDriver driver = new ChromeDriver(Classic.chromeOptions());
         try {
             driver.manage().window().maximize();
-            driver.get(Classic.page("classic/seleniumpractise/explicit-wait.html",
-                    "http://seleniumpractise.blogspot.com/2016/08/how-to-use-explicit-wait-in-selenium.html"));
+            driver.get(Classic.page("classic/theinternet/dynamic_loading/1.html", "https://the-internet.herokuapp.com/dynamic_loading/1"));
 
-            // Start the timer
-            driver.findElement(By.xpath("//button[text()='Click me to start timer']")).click();
+            // Start the loading
+            driver.findElement(By.xpath("//div[@id='start']/button[text()='Start']")).click();
 
             FluentWait<WebDriver> wait = new FluentWait<>(driver);
             wait.pollingEvery(Duration.ofSeconds(1));
@@ -40,10 +42,10 @@ public class Fluent_Wait_Predicate {
             wait.ignoring(NoSuchElementException.class); // keep polling while the element is missing
 
             Function<WebDriver, Boolean> predicate = d -> {
-                WebElement ele = d.findElement(By.xpath("//p[@id='demo']"));
-                String value = ele.getDomProperty("innerHTML");
-                System.out.println("Value is >>> " + value);
-                return "WebDriver".equalsIgnoreCase(value);
+                WebElement ele = d.findElement(By.cssSelector("#finish h4"));
+                String value = ele.getText();
+                System.out.println("Value is >>> '" + value + "'");
+                return "Hello World!".equals(value);
             };
 
             Boolean met = wait.until(predicate);

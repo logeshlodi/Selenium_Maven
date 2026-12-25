@@ -4,6 +4,8 @@ import java.time.Duration;
 import java.util.List;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.ElementClickInterceptedException;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 
@@ -16,6 +18,11 @@ import com.lodi.selenium.classic.Classic;
  *
  * <p>The laptop's "Pass"/"fail" print is now a check, and the tick is checked too. Runs on a local
  * copy of the page by default ({@code site/classic/letcode}); {@code -Dclassic.live=true} opens letcode.in.
+ *
+ * <p>Dec 2026: on letcode.in an advert in a frame caught the checkbox click
+ * ({@code ElementClickInterceptedException}). The program now scrolls the checkbox to the middle
+ * of the window and clicks again; the local copy has an advert bar at the bottom so both runs
+ * meet the same problem.
  */
 public class dynamicTable_letCode {
 
@@ -42,13 +49,31 @@ public class dynamicTable_letCode {
                 System.out.println(lastName);
                 if (lastName.equals("Chatterjee")) {
                     present = cells.get(3).findElement(By.tagName("input"));
-                    present.click();
+                    clickEvenUnderAnAdvert(driver, present);
                     break;
                 }
             }
             Classic.check(present != null && present.isSelected(), "Chatterjee's checkbox is ticked");
         } finally {
             driver.quit();
+        }
+    }
+
+    /**
+     * Selenium scrolls an element just into view before it clicks, so it can end up at the very
+     * bottom of the window, under LetCode's advert. The click then fails with
+     * {@link ElementClickInterceptedException} ("Other element would receive the click"). Scroll
+     * the element to the middle of the window and click again.
+     */
+    static void clickEvenUnderAnAdvert(ChromeDriver driver, WebElement element) {
+        try {
+            element.click();
+        } catch (ElementClickInterceptedException covered) {
+            System.out.println("Something covers the checkbox, scrolling it to the middle: "
+                    + covered.getRawMessage().lines().findFirst().orElse(""));
+            ((JavascriptExecutor) driver).executeScript(
+                    "arguments[0].scrollIntoView({block: 'center', inline: 'center'});", element);
+            element.click();
         }
     }
 }

@@ -34,8 +34,12 @@ import com.lodi.selenium.classic.NeedsDesktop;
  * writes a small file under {@code target/classic/upload} (or uses {@code -Dupload.file=<path>}),
  * and the sleeps became Robot's own {@code delay}. On Linux the dialog (GTK) first needs
  * Control+L to show its "type a file name" box; Windows' dialog has the focus there already.
- * The program checks that the page received the file. Runs on a local copy of LeafGround's upload
- * page by default; {@code -Dclassic.live=true} opens LeafGround.
+ * The program checks that the file field received the file.
+ *
+ * <p>Dec 2026: LeafGround's old {@code pages/upload.html} is gone. The program now uses the
+ * upload form of {@code the-internet.herokuapp.com/upload} ({@code -Dclassic.live=true}) or its
+ * local copy ({@code site/classic/theinternet/upload.html}, the default). It only chooses the file
+ * and does not press Upload, so no file of yours is sent to a public site.
  */
 @NeedsDesktop("java.awt.Robot types into the operating system's file dialog")
 public class fileUploadExamples {
@@ -55,10 +59,10 @@ public class fileUploadExamples {
         try {
             driver.manage().window().maximize();
             driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
-            driver.get(Classic.page("classic/leafground/upload.html", "http://www.leafground.com/pages/upload.html"));
+            driver.get(Classic.page("classic/theinternet/upload.html", "https://the-internet.herokuapp.com/upload"));
 
-            // Click the upload button, which opens the operating system's file dialog
-            WebElement fileUpload = driver.findElement(By.name("filename"));
+            // Click the "Choose file" button, which opens the operating system's file dialog
+            WebElement fileUpload = driver.findElement(By.id("file-upload"));
             new Actions(driver).moveToElement(fileUpload).click().perform();
 
             // StringSelection carries the text; put it on the clipboard
@@ -78,12 +82,12 @@ public class fileUploadExamples {
             robot.keyRelease(KeyEvent.VK_ENTER);
             robot.delay(1000);
 
-            if (!Classic.live()) {
-                String name = file.getFileName().toString();
-                new WebDriverWait(driver, Duration.ofSeconds(10))
-                        .until(d -> name.equals(d.findElement(By.id("chosen")).getText()));
-                Classic.checkEquals(name, driver.findElement(By.id("chosen")).getText(), "the page received the file");
-            }
+            // The field now holds the file; browsers show it as C:\fakepath\<name>
+            String name = file.getFileName().toString();
+            new WebDriverWait(driver, Duration.ofSeconds(10))
+                    .until(d -> String.valueOf(fileUpload.getDomProperty("value")).endsWith(name));
+            System.out.println("Chosen: " + fileUpload.getDomProperty("value"));
+            Classic.check(String.valueOf(fileUpload.getDomProperty("value")).endsWith(name), "the file field received " + name);
         } finally {
             driver.quit();
         }

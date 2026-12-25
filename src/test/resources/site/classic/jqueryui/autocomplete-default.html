@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>jQuery UI Autocomplete - Default functionality</title>
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <!-- Local stand-in for jqueryui.com/resources/demos/autocomplete/default.html (classic
+       autoCompletionExamples): the same word list, the same #tags field and the same
+       ul.ui-autocomplete list of li.ui-menu-item suggestions. Plain JavaScript, not jQuery UI. -->
+  <div class="ui-widget">
+    <label for="tags">Tags: </label>
+    <input id="tags" class="ui-autocomplete-input" autocomplete="off">
+  </div>
+  <ul id="ui-id-1" class="ui-menu ui-widget ui-autocomplete box" style="display: none;"></ul>
+  <script>
+    const availableTags = ["ActionScript", "AppleScript", "Asp", "BASIC", "C", "C++", "Clojure",
+      "COBOL", "ColdFusion", "Erlang", "Fortran", "Groovy", "Haskell", "Java", "JavaScript", "Lisp",
+      "Perl", "PHP", "Python", "Ruby", "Scala", "Scheme"];
+    const field = document.getElementById("tags");
+    const menu = document.getElementById("ui-id-1");
+    field.addEventListener("input", () => {
+      const typed = field.value.toLowerCase();
+      menu.innerHTML = "";
+      // jQuery UI waits 300 ms after the last key before it shows suggestions
+      setTimeout(() => {
+        for (const tag of availableTags.filter(t => typed && t.toLowerCase().includes(typed))) {
+          const item = document.createElement("li");
+          item.className = "ui-menu-item";
+          const wrapper = document.createElement("div");
+          wrapper.className = "ui-menu-item-wrapper";
+          wrapper.textContent = tag;
+          item.appendChild(wrapper);
+          item.addEventListener("click", () => { field.value = tag; menu.style.display = "none"; });
+          menu.appendChild(item);
+        }
+        menu.style.display = menu.children.length ? "block" : "none";
+      }, 300);
+    });
+  </script>
+</body>
+</html>

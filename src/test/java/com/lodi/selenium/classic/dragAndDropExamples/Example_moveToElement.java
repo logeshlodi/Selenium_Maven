@@ -11,12 +11,15 @@ import org.openqa.selenium.interactions.Actions;
 import com.lodi.selenium.classic.Classic;
 
 /**
- * Hover over a menu with {@code Actions.moveToElement} so its sub-menu opens, then click a
- * sub-menu link. Topic 5 (actions). {@code t05_actions/ActionsTest} hovers on the local practice site.
+ * Hover over an element with {@code Actions.moveToElement} so a hidden part opens, then click a
+ * link in it. Topic 5 (actions). {@code t05_actions/ActionsTest} hovers on the local practice site.
  *
- * <p>Checks that the sub-menu opened only on hover and that the link led to its page. Runs on a
- * local copy of the shop's menu by default ({@code site/classic/reliance}); {@code -Dclassic.live=true}
- * opens reliancedigital.in, whose menu may have changed.
+ * <p>Checks that the caption shows only on hover and that its link led to its page.
+ *
+ * <p>Dec 2026: reliancedigital.in redesigned its menu ("MOBILES &amp; TABLETS" is gone). The
+ * program now hovers over the first picture on {@code the-internet.herokuapp.com/hovers}
+ * ({@code -Dclassic.live=true}), whose caption and "View profile" link show only while the mouse
+ * is over it, or on its local copy ({@code site/classic/theinternet}, the default).
  */
 public class Example_moveToElement {
 
@@ -25,21 +28,22 @@ public class Example_moveToElement {
         try {
             driver.manage().window().maximize();
             driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
-            driver.get(Classic.page("classic/reliance/index.html", "https://www.reliancedigital.in/"));
-            WebElement goToMobile = driver.findElement(By.xpath("//*[.='MOBILES & TABLETS']"));
+            driver.get(Classic.page("classic/theinternet/hovers.html", "https://the-internet.herokuapp.com/hovers"));
+            WebElement firstPicture = driver.findElement(By.xpath("(//div[@class='figure'])[1]"));
             // Link text is the text the user sees, so By.linkText finds the link only once it shows;
             // this XPath finds it while it is still hidden.
-            WebElement hidden = driver.findElement(By.xpath("//a[normalize-space()='Mobile Accessories']"));
-            Classic.check(Classic.live() || !hidden.isDisplayed(), "the sub-menu is closed before hovering");
+            WebElement hidden = firstPicture.findElement(By.xpath(".//a[normalize-space()='View profile']"));
+            Classic.check(!hidden.isDisplayed(), "the caption is closed before hovering");
 
             // Actions: keyboard and mouse interactions. perform() builds and runs the chain.
-            new Actions(driver).moveToElement(goToMobile).perform();
-            WebElement accessories = driver.findElement(By.linkText("Mobile Accessories"));
-            Classic.check(accessories.isDisplayed(), "hovering opened the sub-menu");
+            new Actions(driver).moveToElement(firstPicture).perform();
+            WebElement caption = firstPicture.findElement(By.tagName("h5"));
+            Classic.check(caption.isDisplayed() && hidden.isDisplayed(), "hovering opened the caption: " + caption.getText());
+            Classic.checkEquals("name: user1", caption.getText(), "the caption of the first picture");
 
-            accessories.click();
-            System.out.println(driver.getTitle());
-            Classic.check(driver.getTitle().contains("Mobile Accessories"), "the sub-menu link opened its page");
+            hidden.click();
+            System.out.println(driver.getCurrentUrl());
+            Classic.check(driver.getCurrentUrl().endsWith("/users/1"), "the caption's link opened the profile page: " + driver.getCurrentUrl());
         } finally {
             driver.quit();
         }
