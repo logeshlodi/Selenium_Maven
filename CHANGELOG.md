@@ -2,8 +2,8 @@
 
 ## Classic programs on live sites again (December 2026)
 
-- The weekly live run had 38 of the 83 classic programs failing because their pages changed or went
-  away. All 38 now work on a live page again, each keeping its lesson:
+- The weekly live run had 40 of the 83 classic programs failing because their pages changed or went
+  away. All 40 now work on a live page again, each keeping its lesson:
   - fixed in place on LetCode and demoqa (`ItemsPrice`, `dynamicTable_letCode`,
     `handlingIFrames_LetCode`, `windowHandling_letCode`, `tooltipExample_usingActionClass`,
     `cropParticularElement`, `takesparticularElementScreenShot`), including two ways past adverts

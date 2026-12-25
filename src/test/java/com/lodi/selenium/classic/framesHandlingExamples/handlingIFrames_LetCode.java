@@ -62,7 +62,9 @@ public class handlingIFrames_LetCode {
             Classic.checkEquals("User", secondName.getDomProperty("value"), "the last name in the first frame");
 
             driver.switchTo().defaultContent();
-            Classic.checkEquals(totalFrames.size(), driver.findElements(By.tagName("iframe")).size(), "defaultContent() is the page again");
+            // Back on the page: its own frame is there again (counting frames would not do: the
+            // adverts on letcode.in add frames while the page is open)
+            Classic.check(!driver.findElements(By.name("firstFr")).isEmpty(), "defaultContent() is the page again");
         } finally {
             driver.quit();
         }

@@ -39,15 +39,15 @@ for `admin`/`admin` like the-internet.herokuapp.com.
 
 ## Live sites, checked in December 2026
 
-In December 2026 the weekly live run found 38 of the 83 programs failing (40 by the end of the
-month) on their live sites,
+In December 2026 the weekly live run found 40 of the 83 programs failing on their live sites,
 because the pages had changed or gone, not because of Selenium. Each one now works on a live page
 again, keeping what it teaches:
 
 - **Fixed in place (the site is still there):** LetCode (`ItemsPrice`, `dynamicTable_letCode`,
   `handlingIFrames_LetCode`, `windowHandling_letCode`) and demoqa (`tooltipExample_usingActionClass`,
   `cropParticularElement`, `takesparticularElementScreenShot`). Adverts now cover parts of those
-  pages, so two programs show how to get past one (scroll to the middle, switch frames by element).
+  pages, so programs show how to get past them (scroll to the middle, click with JavaScript as a
+  last resort, switch frames by element, hide a banner that lies over a link).
 - **LeafGround's new pages:** LeafGround replaced its old `pages/*.html` with `*.xhtml` pages that
   have the same tasks. `editFieldsExamples`, `runInExistingBrowserExamples`, `RobotMouseEvent`
   (`input.xhtml`), `buttonExamples` (`button.xhtml`), `hyperLinkExamples` (`link.xhtml`),

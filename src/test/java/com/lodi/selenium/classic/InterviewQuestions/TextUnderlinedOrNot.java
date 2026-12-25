@@ -24,7 +24,8 @@ import com.lodi.selenium.classic.Classic;
  * shows a bot check). Wikipedia's portal, {@code www.wikipedia.org} ({@code -Dclassic.live=true}),
  * has the same kind of link (தமிழ், {@code lang="ta"}) in its language list, underlined only on
  * hover. The list opens with "Read Wikipedia in your language", so the program opens it when the
- * link is hidden. The default is a local copy ({@code site/classic/wikipedia}).
+ * link is hidden, and hides anything that lies over the link (in December, a fundraising banner).
+ * The default is a local copy ({@code site/classic/wikipedia}).
  */
 public class TextUnderlinedOrNot {
 
@@ -45,6 +46,22 @@ public class TextUnderlinedOrNot {
             // In the middle of the window, so no banner at the top or bottom is between the mouse
             // and the link; then wait a moment for the browser to apply the :hover style
             ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", tamil);
+            // In December Wikipedia lays a fundraising banner over the page, and the mouse then
+            // hovers over the banner, not the link. If something lies over the link, hide it: it is
+            // not what this program tests.
+            Object hidden = ((JavascriptExecutor) driver).executeScript(
+                    "const a = arguments[0], r = a.getBoundingClientRect();"
+                            + "const e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);"
+                            + "if (!e || e === a || a.contains(e)) { return null; }"
+                            + "let top = e;"
+                            + "while (top.parentElement && top.parentElement !== document.body"
+                            + "    && !['fixed', 'absolute'].includes(getComputedStyle(top).position)) { top = top.parentElement; }"
+                            + "top.style.display = 'none';"
+                            + "return top.tagName + (top.id ? '#' + top.id : '') + (top.className ? '.' + top.className : '');",
+                    tamil);
+            if (hidden != null) {
+                System.out.println("Hid what lay over the link: " + hidden);
+            }
             new Actions(driver).moveToElement(tamil).perform();
             String after;
             try {

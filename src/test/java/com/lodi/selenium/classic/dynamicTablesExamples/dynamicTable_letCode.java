@@ -21,8 +21,8 @@ import com.lodi.selenium.classic.Classic;
  *
  * <p>Dec 2026: on letcode.in an advert in a frame caught the checkbox click
  * ({@code ElementClickInterceptedException}). The program now scrolls the checkbox to the middle
- * of the window and clicks again; the local copy has an advert bar at the bottom so both runs
- * meet the same problem.
+ * of the window and clicks again, and clicks with JavaScript if an advert is in the middle too; the
+ * local copy has an advert bar at the bottom so both runs meet the same problem.
  */
 public class dynamicTable_letCode {
 
@@ -73,7 +73,15 @@ public class dynamicTable_letCode {
                     + covered.getRawMessage().lines().findFirst().orElse(""));
             ((JavascriptExecutor) driver).executeScript(
                     "arguments[0].scrollIntoView({block: 'center', inline: 'center'});", element);
-            element.click();
+            try {
+                element.click();
+            } catch (ElementClickInterceptedException stillCovered) {
+                // Adverts can also sit in the middle of the page. The last resort is a JavaScript
+                // click: it reaches the element whatever lies over it, which a real user could not do,
+                // so use it only for things that are not what the test is about.
+                System.out.println("Still covered, clicking with JavaScript");
+                ((JavascriptExecutor) driver).executeScript("arguments[0].click();", element);
+            }
         }
     }
 }

@@ -4,6 +4,8 @@ import java.time.Duration;
 
 import org.openqa.selenium.Alert;
 import org.openqa.selenium.By;
+import org.openqa.selenium.ElementClickInterceptedException;
+import org.openqa.selenium.ElementNotInteractableException;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -69,8 +71,19 @@ public class alertExamples {
             driver.get(Classic.page("classic/theinternet/entry_ad.html", "https://the-internet.herokuapp.com/entry_ad"));
             WebElement modal = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("modal")));
             System.out.println("Modal window : " + modal.findElement(By.tagName("h3")).getText());
-            modal.findElement(By.xpath(".//div[@class='modal-footer']/p[text()='Close']")).click();
-            wait.until(ExpectedConditions.invisibilityOf(modal));
+            // The window grows in with an animation, so a click right away can miss "Close":
+            // try again until the window is gone
+            By close = By.xpath("//div[@id='modal']//div[@class='modal-footer']/p[text()='Close']");
+            new WebDriverWait(driver, Duration.ofSeconds(10))
+                    .ignoring(ElementClickInterceptedException.class)
+                    .ignoring(ElementNotInteractableException.class)
+                    .until(d -> {
+                if (!modal.isDisplayed()) {
+                    return true;
+                }
+                d.findElement(close).click();
+                return !modal.isDisplayed();
+            });
             Classic.check(!modal.isDisplayed(), "Close closed the modal window");
         } finally {
             driver.quit();

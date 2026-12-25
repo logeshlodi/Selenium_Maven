@@ -1,12 +1,14 @@
 package com.lodi.selenium.classic.waitConceptExamples;
 
 import java.time.Duration;
+import java.util.Map;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.support.ui.FluentWait;
 import org.openqa.selenium.support.ui.Wait;
 
@@ -25,12 +27,22 @@ import com.lodi.selenium.classic.Classic;
  * name and password that page prints for everyone ({@code tomsmith} /
  * {@code SuperSecretPassword!}), then waits for the secure area's Logout button and clicks it.
  * The default is a local copy ({@code site/classic/theinternet}), where the button comes
- * 2.5 seconds after the login, so the wait has a real gap to cover.
+ * 2.5 seconds after the login, so the wait has a real gap to cover. Chrome's password manager is
+ * turned off for this browser: after a login with a published demo password it opens a "Change
+ * your password" dialog that takes the next click.
  */
 public class FluentWaitExample {
 
     public static void main(String[] args) {
-        WebDriver driver = new ChromeDriver(Classic.chromeOptions());
+        ChromeOptions options = Classic.chromeOptions();
+        // After a login with a well-known demo password, Chrome's password manager opens its own
+        // "Change your password" dialog, which takes the clicks meant for the page (here: Logout).
+        // Turn the password manager and its leak check off for this browser.
+        options.setExperimentalOption("prefs", Map.of(
+                "credentials_enable_service", false,
+                "profile.password_manager_enabled", false,
+                "profile.password_manager_leak_detection", false));
+        WebDriver driver = new ChromeDriver(options);
         try {
             driver.navigate().to(Classic.page("classic/theinternet/login.html", "https://the-internet.herokuapp.com/login"));
             driver.findElement(By.name("username")).sendKeys("tomsmith");
