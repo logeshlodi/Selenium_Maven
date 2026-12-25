@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>The Internet</title>
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <!-- Local stand-in for the-internet.herokuapp.com/dynamic_controls (classic
+       ExplicitWait_invisibilityOf, ExplicitWait_textToBe): each button changes the page 3 seconds
+       after the click, with the same markup and messages as the live page. -->
+  <div class="example">
+    <h4>Dynamic Controls (local practice copy)</h4>
+    <h4 class="subheader">Remove/add</h4>
+    <form id="checkbox-example">
+      <div id="checkbox"><input type="checkbox" label="blah"> A checkbox</div>
+      <button autocomplete="off" type="button" onclick="swapCheckbox()">Remove</button>
+    </form>
+    <hr>
+    <h4 class="subheader">Enable/disable</h4>
+    <form id="input-example">
+      <input type="text" disabled style="width: 30%;">
+      <button autocomplete="off" type="button" onclick="swapInput()">Enable</button>
+    </form>
+  </div>
+  <script>
+    function clearMessage() { document.getElementById('message')?.remove(); }
+    function loading(form) {
+      form.querySelector('#loading')?.remove();
+      const div = document.createElement('div');
+      div.id = 'loading';
+      div.textContent = 'Wait for it...';
+      form.querySelector('button').after(div);
+      return div;
+    }
+    function message(button, text) {
+      const p = document.createElement('p');
+      p.id = 'message';
+      p.textContent = text;
+      button.after(p);
+    }
+    function swapCheckbox() {
+      const form = document.getElementById('checkbox-example');
+      const button = form.querySelector('button');
+      button.disabled = true;
+      clearMessage();
+      const load = loading(form);
+      setTimeout(() => {
+        if (button.textContent === 'Remove') {
+          document.getElementById('checkbox').remove();
+          button.textContent = 'Add';
+          message(button, "It's gone!");
+        } else {
+          button.textContent = 'Remove';
+          const div = document.createElement('div');
+          div.innerHTML = "<input type='checkbox' id='checkbox'> A checkbox";
+          button.after(div);
+          message(button, "It's back!");
+        }
+        button.disabled = false;
+        load.style.display = 'none';
+      }, 3000);
+    }
+    function swapInput() {
+      const form = document.getElementById('input-example');
+      const button = form.querySelector('button');
+      const input = form.querySelector('input');
+      button.disabled = true;
+      clearMessage();
+      const load = loading(form);
+      setTimeout(() => {
+        if (button.textContent === 'Enable') {
+          input.disabled = false;
+          message(button, "It's enabled!");
+          button.textContent = 'Disable';
+        } else {
+          button.textContent = 'Enable';
+          input.disabled = true;
+          message(button, "It's disabled!");
+        }
+        button.disabled = false;
+        load.style.display = 'none';
+      }, 3000);
+    }
+  </script>
+</body>
+</html>

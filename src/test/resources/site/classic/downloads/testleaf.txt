@@ -1,1 +1,0 @@
-A small text file for the classic fileDownloadExamples program.

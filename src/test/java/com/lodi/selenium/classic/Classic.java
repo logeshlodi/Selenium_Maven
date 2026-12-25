@@ -45,7 +45,9 @@ import com.sun.net.httpserver.HttpsServer;
  * {@link PracticeSite}), so the program runs offline and the same way every time. The site the
  * program was first written for is kept:
  * <ul>
- *   <li>{@code -Dclassic.live=true} opens the original live site (LeafGround, LetCode, demoqa...);</li>
+ *   <li>{@code -Dclassic.live=true} opens the live site (LeafGround, LetCode, demoqa...): the one the
+ *       program was written for, or, where that page is gone, a similar public practice page
+ *       (see docs/CLASSIC-EXAMPLES.md);</li>
  *   <li>{@code -Durl=https://...} opens any address you give instead (for programs that open one page).</li>
  * </ul>
  *
@@ -90,7 +92,7 @@ public final class Classic {
     /**
      * The page a program opens: {@code -Durl} if given, else the live address with
      * {@code -Dclassic.live=true}, else the local practice page (a path under
-     * {@code src/test/resources/site}, for example {@code classic/leafground/Alert.html}).
+     * {@code src/test/resources/site}, for example {@code classic/theinternet/javascript_alerts.html}).
      */
     public static String page(String localPage, String liveUrl) {
         String url = System.getProperty("url");

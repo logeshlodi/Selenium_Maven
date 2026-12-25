@@ -29,8 +29,13 @@ import com.lodi.selenium.classic.NeedsDesktop;
  *
  * <p>Needs a desktop and a visible browser: without one the program prints "Skipped" and stops;
  * CI runs it on a virtual screen. Changed: {@code Thread.sleep} became Robot's own {@code delay},
- * the Enter key is also released, and the browser quits. Firefox, as on the laptop. Runs on a
- * local copy of LeafGround's edit page by default; {@code -Dclassic.live=true} opens LeafGround.
+ * the Enter key is also released, and the browser quits. Firefox, as on the laptop.
+ *
+ * <p>Dec 2026: LeafGround's old edit page ({@code pages/Edit.html}, with {@code id="email"}) is
+ * gone. The program now clicks the e-mail field of {@code www.leafground.com/input.xhtml}
+ * ({@code -Dclassic.live=true}), found from its heading, or of the local copy
+ * {@code site/classic/leafground/input.html} (the default). The click counter is added by the
+ * program itself, so the check works on both.
  */
 @NeedsDesktop("java.awt.Robot moves and clicks the mouse")
 public class RobotMouseEvent {
@@ -42,8 +47,9 @@ public class RobotMouseEvent {
         WebDriver driver = new FirefoxDriver(Classic.firefoxOptions());
         try {
             driver.manage().window().maximize();
-            driver.get(Classic.page("classic/leafground/Edit.html", "http://www.leafground.com/pages/Edit.html"));
-            WebElement webElement = driver.findElement(By.id("email"));
+            driver.get(Classic.page("classic/leafground/input.html", "https://www.leafground.com/input.xhtml"));
+            WebElement webElement = driver.findElement(
+                    By.xpath("//h5[starts-with(normalize-space(),'Type email and Tab')]/following::input[1]"));
             webElement.sendKeys("ENTER");
             Robot robot = new Robot();
 
@@ -68,7 +74,11 @@ public class RobotMouseEvent {
                     webElement);
             int x = point.get(0).intValue();
             int y = point.get(1).intValue();
-            js.executeScript("arguments[0].dataset.mouseDowns = '0'", webElement);
+            // Count real mouse presses on the field, so the program can check that Robot's click
+            // got there (works on the live page too, which has no such counter of its own)
+            js.executeScript("const f = arguments[0]; f.dataset.mouseDowns = '0';"
+                    + "f.addEventListener('mousedown', () => { f.dataset.mouseDowns = String(Number(f.dataset.mouseDowns) + 1); });",
+                    webElement);
 
             // 3. Move there and click the left mouse button
             robot.mouseMove(x, y);

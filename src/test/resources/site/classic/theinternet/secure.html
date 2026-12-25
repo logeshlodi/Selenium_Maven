@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>The Internet</title>
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <!-- Local stand-in for the-internet.herokuapp.com/secure (classic FluentWaitExample). The
+       message and the Logout button are added 2.5 seconds after the page opens, so the fluent
+       wait has a real gap to cover (on the live site they come with the page). -->
+  <div id="flash-messages"></div>
+  <div class="example" id="secure">
+    <h2>Secure Area (local practice copy)</h2>
+  </div>
+  <script>
+    setTimeout(() => {
+      document.getElementById('flash-messages').innerHTML =
+        '<div class="flash success" id="flash">You logged into a secure area!</div>';
+      document.getElementById('secure').insertAdjacentHTML('beforeend',
+        '<a class="button secondary radius" href="login.html"><i> Logout</i></a>');
+    }, 2500);
+  </script>
+</body>
+</html>

@@ -17,6 +17,9 @@ import com.lodi.selenium.classic.Classic;
  * {@code -Dclassic.live=true} on letcode.in/table. "Pass"/"Fail" is now a check that stops the
  * program when the sum is wrong. {@code t11_tables/TablesTest} does the same with a column found
  * by its header name.
+ *
+ * <p>Dec 2026: letcode.in now puts the total cells in a row ({@code tfoot/tr/td}), so the XPath
+ * {@code tfoot/td[2]} found nothing; {@code tfoot//td[2]} matches both layouts.
  */
 public class ItemsPrice {
 
@@ -35,7 +38,9 @@ public class ItemsPrice {
                 sum += Integer.parseInt(text.strip());
             }
             System.out.println("Total " + sum);
-            WebElement sumPrice = driver.findElement(By.xpath("//table[@id='shopping']/tfoot/td[2]"));
+            // The total row lives in <tfoot>. LetCode now wraps it in a <tr> (tfoot/tr/td), so
+            // "//" between tfoot and td works with or without that row.
+            WebElement sumPrice = driver.findElement(By.xpath("//table[@id='shopping']/tfoot//td[2]"));
             int total = Integer.parseInt(sumPrice.getText().strip());
             System.out.println(total == sum ? "Pass" : "Fail");
             Classic.checkEquals(total, sum, "the sum of the prices equals the total row");

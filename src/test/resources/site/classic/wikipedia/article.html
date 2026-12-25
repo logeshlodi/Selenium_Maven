@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Wikipedia</title>
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <!-- Local stand-in for an article on en.wikipedia.org: the title comes from ?title=. -->
+  <form id="searchform" action="index.html"><input type="search" name="search" placeholder="Search Wikipedia"></form>
+  <h1 id="firstHeading" class="firstHeading mw-first-heading"></h1>
+  <div id="mw-content-text"><p>A local practice article.</p></div>
+  <script>
+    const title = new URLSearchParams(location.search).get("title") || "Main Page";
+    document.title = title + " - Wikipedia";
+    document.getElementById("firstHeading").textContent = title;
+  </script>
+</body>
+</html>

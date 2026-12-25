@@ -26,16 +26,17 @@ import com.lodi.selenium.classic.Classic;
  * does the same against the local practice site and also shows Selenium 4's managed downloads
  * ({@code HasDownloads}), which work on a Grid too.
  *
- * <p>Runs on a local copy of LeafGround's download page by default ({@code site/classic/leafground},
- * which serves a real {@code testleaf.xlsx} and {@code testleaf.txt}) and checks both files;
- * {@code -Dclassic.live=true} opens the laptop's address on LeafGround, which has redesigned its
- * site since.
+ * <p>Dec 2026: LeafGround's old download page ("Download Excel", "Download PDF", "Download Text")
+ * is gone. The program now downloads a text file and a picture from the page the Selenium project
+ * keeps for this, {@code www.selenium.dev/selenium/web/downloads/download.html}
+ * ({@code -Dclassic.live=true}), or from its local copy ({@code site/classic/seleniumdev}, with the
+ * files in {@code site/classic/downloads}), and checks that both arrived.
  */
 public class fileDownloadExamples {
 
     public static void main(String[] args) throws IOException {
         Path downloads = Classic.outputDir("downloads").toAbsolutePath();
-        List<String> expectedFiles = Classic.live() ? List.of("testleaf.xlsx") : List.of("testleaf.xlsx", "testleaf.txt");
+        List<String> expectedFiles = List.of("file_1.txt", "file_2.jpg");
         for (String name : expectedFiles) {
             Files.deleteIfExists(downloads.resolve(name)); // so an old run's file does not count
         }
@@ -47,13 +48,11 @@ public class fileDownloadExamples {
         try {
             driver.manage().window().maximize();
             driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
-            String downloadPage = Classic.page("classic/leafground/download.html", "http://www.leafground.com/pages/download.html");
+            String downloadPage = Classic.page("classic/seleniumdev/download.html",
+                    "https://www.selenium.dev/selenium/web/downloads/download.html");
             driver.get(downloadPage);
-            driver.findElement(By.partialLinkText("Download Excel")).click();
-            driver.findElement(By.partialLinkText("Download PDF")).click();
-            driver.navigate().back();
-            driver.findElement(By.partialLinkText("Download Text")).click();
-            driver.navigate().back();
+            driver.findElement(By.linkText("File 1")).click();
+            driver.findElement(By.linkText("File 2")).click();
 
             for (String name : expectedFiles) {
                 Path expected = downloads.resolve(name);

@@ -17,12 +17,12 @@ Public sites change, add bot checks or go offline (several of these have redesig
 every program now opens a **local copy** of the page it was written for by default: small pages
 under `src/test/resources/site/classic/<site>/` that keep the ids, names and structure the
 program's locators expect, served on `127.0.0.1` by the same `PracticeSite` the tests use. The
-original site is kept:
+live site is kept (the original one, or a similar practice page where the original is gone):
 
 | You want | Run with |
 | --- | --- |
 | the local page (default, works offline) | nothing extra |
-| the live site the program was written for | `-Dclassic.live=true` |
+| the live site (see "Live sites, checked in December 2026") | `-Dclassic.live=true` |
 | any other address (programs that open one page) | `-Durl=https://...` |
 | to watch the browser / to hide it | `-Dheadless=false` / `-Dheadless=true` (default: visible on a laptop, headless on CI) |
 
@@ -36,6 +36,38 @@ The certificate examples use a local HTTPS page with a self-signed certificate t
 makes for `127.0.0.1` with the JDK's `keytool` (in `target/classic/ssl`), the stand-in for
 badssl.com. The basic-authentication example uses the practice site's `/basic_auth` page, which asks
 for `admin`/`admin` like the-internet.herokuapp.com.
+
+## Live sites, checked in December 2026
+
+In December 2026 the weekly live run found 40 of the 83 programs failing on their live sites,
+because the pages had changed or gone, not because of Selenium. Each one now works on a live page
+again, keeping what it teaches:
+
+- **Fixed in place (the site is still there):** LetCode (`ItemsPrice`, `dynamicTable_letCode`,
+  `handlingIFrames_LetCode`, `windowHandling_letCode`) and demoqa (`tooltipExample_usingActionClass`,
+  `cropParticularElement`, `takesparticularElementScreenShot`). Adverts now cover parts of those
+  pages, so programs show how to get past them (scroll to the middle, click with JavaScript as a
+  last resort, switch frames by element, hide a banner that lies over a link).
+- **LeafGround's new pages:** LeafGround replaced its old `pages/*.html` with `*.xhtml` pages that
+  have the same tasks. `editFieldsExamples`, `runInExistingBrowserExamples`, `RobotMouseEvent`
+  (`input.xhtml`), `buttonExamples` (`button.xhtml`), `hyperLinkExamples` (`link.xhtml`),
+  `handlingIFrames_TestLeaf` and `NoSuchFrameExceptionExample` (`frame.xhtml`) use them. Their ids
+  are made up by the page framework, so the programs find each field from its heading.
+- **Moved to a similar practice page** where the old page has no new version, or the new one
+  cannot be driven the same way (LeafGround's new check boxes and drop-downs are drawn by its
+  framework, so `Select` and `isSelected` do not work there):
+  - [the-internet.herokuapp.com](https://the-internet.herokuapp.com/) (kept by Sauce Labs): alerts,
+    a modal window, dynamic controls and loading, tables, upload, login, context menu, hovers;
+  - Selenium's own test pages on [selenium.dev](https://www.selenium.dev/selenium/web/web-form.html):
+    check boxes, radio buttons, drop-downs, downloads;
+  - [jQuery UI's demos](https://jqueryui.com/): auto-complete, tooltip, the date pickers;
+  - [Wikipedia's portal](https://www.wikipedia.org/) for the Google programs that search: Google now
+    shows a bot check to the browser in CI. The programs that only open Google's home page still
+    pass there and keep it.
+
+Each class's Javadoc has a "Dec 2026" paragraph with what changed and why, and the tables below
+name the new page. The local copies follow the new pages, so the local and live runs use the same
+locators. Uploads choose the file but do not send it, so nothing of yours goes to a public site.
 
 ## What changed so they work with Selenium 4.55 and Java 25
 
@@ -147,12 +179,12 @@ branch; the new one is `src/test/java/com/lodi/selenium/classic/<package>/<Progr
 
 | Program | Topic | Local page (default) / live site | What it shows | Changed for Selenium 4 / Java 25 | In CI |
 | --- | --- | --- | --- | --- | --- |
-| `GetGoogleSuggestions` | 2, 4 | `google/index.html` / Google | Read Google's suggestions and click one | sleep became a wait for the list | verify |
-| `HighLight` | 9 | `google/index.html` / Google | Flash an element with JavaScript | quit added | verify |
-| `ItemsPrice` | 11 | `letcode/table.html` / LetCode | Sum a price column and compare with the total | quit in finally | verify |
+| `GetGoogleSuggestions` | 2, 4 | `wikipedia/index.html` / Wikipedia portal | Read the search suggestions and click one | sleep became a wait for the list; Dec 2026: moved from Google (bot check in CI) | verify |
+| `HighLight` | 9 | `wikipedia/index.html` / Wikipedia portal | Flash an element with JavaScript | quit added; Dec 2026: moved from Google (bot check, `btnK` gone) | verify |
+| `ItemsPrice` | 11 | `letcode/table.html` / LetCode | Sum a price column and compare with the total | quit in finally; Dec 2026: XPath `tfoot//td[2]` (LetCode added a row) | verify |
 | `PrintTitle` | 9 | `letcode/index.html` / LetCode | Title through `return document.title` | quit added | verify |
-| `SearchResultLinks` | 2, 4 | `google/index.html` / Google | Print the result links | sleep became a wait | verify |
-| `TextUnderlinedOrNot` | 3, 5 | `google/index.html` / Google | `text-decoration` before and after hovering | quit added | verify |
+| `SearchResultLinks` | 2, 4 | `wikipedia/index.html` / Wikipedia portal | Print the result links | sleep became a wait; Dec 2026: moved from Google (bot check) | verify |
+| `TextUnderlinedOrNot` | 3, 5 | `wikipedia/index.html` / Wikipedia portal | `text-decoration` before and after hovering | quit added; Dec 2026: moved from Google; opens the language list first | verify |
 | `UST_AutomationQuestion` | 7 | `ust/home.html` / Advance Auto Parts | Switch to a new window and back | `D:\` driver path removed; sleep became `numberOfWindowsToBe` | verify |
 | `activeElementExamples` | 2, 17 | `google/index.html` / Google | Type without locating: `activeElement()` and PageFactory | static field became an instance field with `@FindBy` | verify |
 | `differentWays_GoogleSearch` | 5, 12 | `google/index.html` / Google | 4 ways to press Enter: `Keys.ENTER`, `\n`, `submit()`, Robot | pick the way with `-Dexec.args=1..4` | verify; Robot way in desktop job |
@@ -167,8 +199,8 @@ branch; the new one is `src/test/java/com/lodi/selenium/classic/<package>/<Progr
 | `AutomateWeatherApp` | 1 | a Chrome extension (no local copy) | Load a `.crx` and test its popup page | needs `-Dextension.weather=`; sleeps became waits | skipped: needs the file |
 | `ChromeExtDictionary` | 1 | a Chrome extension (no local copy) | Test an extension's popup and options pages | needs `-Dextension.dictionary=`; sleep became a wait | skipped: needs the file |
 | `clipBoardCopyPasteExamples` | 9 | `clipboardjs/index.html` / clipboardjs.com | Read the system clipboard after a copy button | copied text passed to `window.open` as an argument | desktop job |
-| `fileDownloadExamples` | 13 | `leafground/download.html` / LeafGround | Download and check the file arrived | download folder set to `target/classic/downloads` with a Chrome preference; `C:\Users\...` and the sleep replaced by a `FluentWait` | verify |
-| `fileUploadExamples` | 13 | `leafground/upload.html` / LeafGround | Upload through the OS dialog with Robot | file written under `target/classic/upload` (or `-Dupload.file=`) | desktop job |
+| `fileDownloadExamples` | 13 | `seleniumdev/download.html` / selenium.dev downloads | Download and check the file arrived | download folder set to `target/classic/downloads` with a Chrome preference; `C:\Users\...` and the sleep replaced by a `FluentWait`; Dec 2026: moved from LeafGround (page gone) | verify |
+| `fileUploadExamples` | 13 | `theinternet/upload.html` / the-internet | Choose a file through the OS dialog with Robot | file written under `target/classic/upload` (or `-Dupload.file=`); Dec 2026: moved from LeafGround; chooses the file but does not upload it | desktop job |
 | `handleUntrustedSSL_Chrome` | 1 | local self-signed HTTPS page / badssl.com | `setAcceptInsecureCerts(true)` in Chrome | quit in finally | verify |
 | `handleUntrustedSSL_Edge` | 1 | local self-signed HTTPS page / badssl.com | The same in Edge | quit in finally | verify |
 | `handleUntrustedSSL_Firefox` | 1 | local self-signed HTTPS page / badssl.com | The same in Firefox, with `false` to show the warning page | `-Dexec.args=true` accepts | verify |
@@ -179,10 +211,10 @@ branch; the new one is `src/test/java/com/lodi/selenium/classic/<package>/<Progr
 
 | Program | Topic | Local page (default) / live site | What it shows | Changed for Selenium 4 / Java 25 | In CI |
 | --- | --- | --- | --- | --- | --- |
-| `handleCalendar_clickDatePicker` | 12 | `spicejet/index.html` / SpiceJet | Click through a two-month picker to a date | date is two months ahead instead of 2019; recursion became a loop of at most 12 months; sleeps became waits | verify |
-| `handleCalendar_usingList` | 12 | `seleniumpractise/calendar.html` / seleniumpractise blog | Pick a day from a list of cells (Firefox) | quit in finally | verify |
+| `handleCalendar_clickDatePicker` | 12 | `jqueryui/datepicker-multiple.html` / jQuery UI demo | Click through a three-month picker to a date | date is two months ahead instead of 2019; recursion became a loop of at most 12 months; sleeps became waits; Dec 2026: moved from SpiceJet (picker gone); date four months ahead | verify |
+| `handleCalendar_usingList` | 12 | `jqueryui/datepicker-default.html` / jQuery UI demo | Pick a day from a list of cells (Firefox) | quit in finally; Dec 2026: moved from the blog to the jQuery UI demo it showed | verify |
 | `handleCalendar_usingSendKeys` | 12 | `guru99/test.html` / Guru99 | Type the date and time | quit in finally | verify |
-| `handleCalendar_usingXpath` | 12 | `seleniumpractise/calendar.html` / seleniumpractise blog | Pick a day with one XPath (Firefox) | quit in finally | verify |
+| `handleCalendar_usingXpath` | 12 | `jqueryui/datepicker-default.html` / jQuery UI demo | Pick a day with one XPath (Firefox) | quit in finally; Dec 2026: moved from the blog to the jQuery UI demo it showed | verify |
 
 ### Cookies: `cookiesExamples`
 
@@ -199,14 +231,14 @@ branch; the new one is `src/test/java/com/lodi/selenium/classic/<package>/<Progr
 | `edgeIncognitoExamples` | 1 | `index.html` / chercher.tech | Edge InPrivate | `InPrivate` became `--inprivate` | verify |
 | `firefoxIncognitoExamples` | 1 | `index.html` / chercher.tech | Firefox private browsing | `-private-window` became `-private`; profile way explained | verify |
 | `operaIncognitoExamples` | 1 | `index.html` / chercher.tech | Opera private mode | was fully commented out (OperaDriver is gone); now `ChromeOptions` with Opera's binary from `-Dopera.binary=` | skipped: needs the file |
-| `runInExistingBrowserExamples` | 1, 3 | `leafground/Edit.html` / LeafGround | Attach to a running Chrome (`debuggerAddress`) and read capabilities | options now passed to the driver; e-mail is an example address | verify |
+| `runInExistingBrowserExamples` | 1, 3 | `leafground/input.html` / LeafGround input.xhtml | Attach to a running Chrome (`debuggerAddress`) and read capabilities | options now passed to the driver; e-mail is an example address; Dec 2026: LeafGround's new input page, fields found from their headings | verify |
 
 ### Mouse and keyboard actions: `dragAndDropExamples`
 
 | Program | Topic | Local page (default) / live site | What it shows | Changed for Selenium 4 / Java 25 | In CI |
 | --- | --- | --- | --- | --- | --- |
-| `Example_moveToElement` | 5 | `reliance/index.html` / Reliance Digital | Hover to open a menu | quit in finally | verify |
-| `RightClick` | 5, 8 | `letcode/contextmenu.html` / LetCode | Right-click menu, then the alert | `./drivers` path removed | verify |
+| `Example_moveToElement` | 5 | `theinternet/hovers.html` / the-internet | Hover to show a hidden caption and click its link | quit in finally; Dec 2026: moved from Reliance Digital (menu gone) | verify |
+| `RightClick` | 5, 8 | `theinternet/context_menu.html` / the-internet | Right-click, then the alert | `./drivers` path removed; Dec 2026: moved from play.letcode.in (site gone) | verify |
 | `draggableExample_dragAndDropBy` | 5, 6 | `jqueryui/draggable.html` / jQuery UI | Drag by an offset | offsets are relative now; position printed before and after | verify |
 | `droppableExample_clickAndHold` | 5, 6 | `jqueryui/droppable.html` / jQuery UI | Drag and drop in small steps | quit in finally | verify |
 | `droppableExample_dragAndDrop` | 5, 6 | `jqueryui/droppable.html` / jQuery UI | Drag and drop in one call | extra `release()` removed | verify |
@@ -217,15 +249,15 @@ branch; the new one is `src/test/java/com/lodi/selenium/classic/<package>/<Progr
 
 | Program | Topic | Local page (default) / live site | What it shows | Changed for Selenium 4 / Java 25 | In CI |
 | --- | --- | --- | --- | --- | --- |
-| `dynamicTable_TestLeaf` | 11 | `leafground/table.html` / LeafGround | Headers, rows, cells; tick a row by text and by lowest value | `E:\` driver path removed | verify |
-| `dynamicTable_letCode` | 11 | `letcode/table.html` / LetCode | Count rows and tick a row by last name | quit in finally | verify |
+| `dynamicTable_TestLeaf` | 11 | `theinternet/tables.html` / the-internet | Headers, rows, cells; act in a row by text; highest and lowest value | `E:\` driver path removed; Dec 2026: moved from LeafGround (page gone) | verify |
+| `dynamicTable_letCode` | 11 | `letcode/table.html` / LetCode | Count rows and tick a row by last name | quit in finally; Dec 2026: scrolls the box to the middle when an advert covers it | verify |
 
 ### Frames: `framesHandlingExamples`
 
 | Program | Topic | Local page (default) / live site | What it shows | Changed for Selenium 4 / Java 25 | In CI |
 | --- | --- | --- | --- | --- | --- |
-| `handlingIFrames_LetCode` | 6 | `letcode/frame.html` / LetCode | Frame by name, inner frame by index, `parentFrame` | sample names and an example e-mail typed in | verify |
-| `handlingIFrames_TestLeaf` | 6 | `leafground/frame.html` / LeafGround | Frame by index, nested frames, `defaultContent` | quit in finally | verify |
+| `handlingIFrames_LetCode` | 6 | `letcode/frame.html` / LetCode | Frame by name, inner frame by element, `parentFrame` | sample names and an example e-mail typed in; Dec 2026: inner frame by element (index 1 was an advert) | verify |
+| `handlingIFrames_TestLeaf` | 6 | `leafground/frame.html` / LeafGround frame.xhtml | Frame by index, nested frames, `defaultContent` | quit in finally; Dec 2026: LeafGround's new frame page (nested frame is now index 2) | verify |
 
 ### JavaScript executor: `javascriptExecutorExamples`
 
@@ -244,7 +276,7 @@ branch; the new one is `src/test/java/com/lodi/selenium/classic/<package>/<Progr
 
 | Program | Topic | Local page (default) / live site | What it shows | Changed for Selenium 4 / Java 25 | In CI |
 | --- | --- | --- | --- | --- | --- |
-| `RobotMouseEvent` | 5 | `leafground/Edit.html` / LeafGround | Move and click the real mouse (Firefox) | sleeps became `robot.delay`; quit | desktop job |
+| `RobotMouseEvent` | 5 | `leafground/input.html` / LeafGround input.xhtml | Move and click the real mouse (Firefox) | sleeps became `robot.delay`; quit; Dec 2026: LeafGround's new input page; the program counts the click itself | desktop job |
 | `scrollDownExamples_usingRobot` | 9 | `echoecho/htmlforms11.html` / echoecho.com | Scroll with Page Down and Page Up | sleeps became `robot.delay`; position printed | desktop job |
 
 ### Selenium exceptions: `seleniumExceptionsExamples`
@@ -254,57 +286,57 @@ branch; the new one is `src/test/java/com/lodi/selenium/classic/<package>/<Progr
 | `ElementNotVisibleExample` | 3 | `HiddenField.html` / local page | Click a hidden element (now `ElementNotInteractableException`) | page ships in `src/test/resources/classic`; exception caught and named | verify |
 | `InvalidElementStateExample` | 3 | `HiddenField.html` / local page | `clear()` on a read-only field | page ships in `src/test/resources/classic` | verify |
 | `NoSuchElementExample` | 2 | `google/index.html` / Google | A locator that matches nothing | exception caught and named | verify |
-| `NoSuchFrameExceptionExample` | 6 | `leafground/frame.html` / LeafGround | A frame index that does not exist | exception caught and named | verify |
+| `NoSuchFrameExceptionExample` | 6 | `leafground/frame.html` / LeafGround frame.xhtml | A frame index that does not exist | exception caught and named; Dec 2026: live address updated | verify |
 | `NoSuchSessionExceptionExample` | 1, 19 | `google/index.html` / Google | Using the driver after `quit()` | exception caught and named | verify |
-| `StaleElementReferenceExample` | 3, 4 | `google/index.html` / Google | An element from a page that was replaced | exception caught and named | verify |
-| `UnhandledAlertExample` | 8 | `leafground/Alert.html` / LeafGround | Clicking while an alert is open | exception caught; alert text printed | verify |
+| `StaleElementReferenceExample` | 3, 4 | `wikipedia/index.html` / Wikipedia portal | An element from a page that was replaced | exception caught and named; Dec 2026: moved from Google (bot check) | verify |
+| `UnhandledAlertExample` | 8 | `theinternet/javascript_alerts.html` / the-internet | Clicking while an alert is open | exception caught; alert text printed; Dec 2026: moved from LeafGround (page gone) | verify |
 | `UnreachableBrowserExample` | 20 | `google/index.html` / none | A browser that cannot be reached | asks a dead address instead of Internet Explorer (`-Dexec.args=ie` for IE) | verify |
 
 ### Web elements: `seleniumWebElementExamples`
 
 | Program | Topic | Local page (default) / live site | What it shows | Changed for Selenium 4 / Java 25 | In CI |
 | --- | --- | --- | --- | --- | --- |
-| `alertExamples` | 8 | `leafground/Alert.html` / LeafGround | Alert, confirm, prompt, multi-line and an HTML "sweet alert" | quit in finally | verify |
-| `autoCompletionExamples` | 12, 4 | `leafground/autoComplete.html` / LeafGround | Pick from auto-complete suggestions | wait for the suggestions added | verify |
-| `buttonExamples` | 3 | `leafground/Button.html` / LeafGround | Position, colour and size of a button | `getRect()` added | verify |
-| `checkBoxExample` | 12, 3 | `leafground/checkbox.html` / LeafGround | Tick, read and untick check boxes | quit in finally | verify |
-| `editFieldsExamples` | 12, 3 | `leafground/Edit.html` / LeafGround | Type, append, read, clear, enabled | `getAttribute` became `getDomProperty`; example e-mail | verify |
-| `handleDropDown_TestLeaf` | 12 | `leafground/Dropdown.html` / LeafGround | `Select`: by value, text, typing; multi-select | quit in finally | verify |
+| `alertExamples` | 8 | `theinternet/javascript_alerts.html`, `entry_ad.html` / the-internet | Alert, confirm, prompt, multi-line and a modal window in the page | quit in finally; Dec 2026: moved from LeafGround (page gone); waits with `alertIsPresent` | verify |
+| `autoCompletionExamples` | 12, 4 | `jqueryui/autocomplete-default.html` / jQuery UI demo | Pick from auto-complete suggestions | wait for the suggestions added; Dec 2026: moved from LeafGround (page gone) | verify |
+| `buttonExamples` | 3 | `leafground/button.html` / LeafGround button.xhtml | Click, enabled, position, colour and size of a button | `getRect()` added; Dec 2026: LeafGround's new button page, buttons found from their headings | verify |
+| `checkBoxExample` | 12, 3 | `seleniumdev/web-form.html` / Selenium web form | Tick, read and untick check boxes | quit in finally; Dec 2026: moved from LeafGround (page gone) | verify |
+| `editFieldsExamples` | 12, 3 | `leafground/input.html` / LeafGround input.xhtml | Type, append, read, clear, enabled | `getAttribute` became `getDomProperty`; example e-mail; Dec 2026: LeafGround's new input page, fields found from their headings | verify |
+| `handleDropDown_TestLeaf` | 12 | `seleniumdev/web-form.html`, `formPage.html` / Selenium test pages | `Select`: by value, text, index, typing; multi-select | quit in finally; Dec 2026: moved from LeafGround (page gone) | verify |
 | `handleDropDown_letCode` | 12 | `letcode/dropdowns.html` / LetCode, Semantic UI | `Select`, and a drop-down built from divs | quit in finally | verify |
-| `hyperLinkExamples` | 2, 3 | `leafground/Link.html` / LeafGround | Links: click, `href`, broken link, count | `getAttribute` became `getDomAttribute` | verify |
-| `radioButtonExampes` | 12 | `leafground/radio.html` / LeafGround | Radio buttons and `isSelected` | quit in finally | verify |
-| `tooltipExample_usingActionClass` | 5, 4 | `demoqa/tool-tips.html` / demoqa | Tooltip by hovering | `close()` became `quit()` | verify |
-| `tooltipExample_usingTitleAttribute` | 3 | `seleniumpractise/bootstrap-tooltip.html` / seleniumpractise blog | Tooltip from an attribute | `getAttribute` became `getDomAttribute` | verify |
+| `hyperLinkExamples` | 2, 3 | `leafground/link.html` / LeafGround link.xhtml | Links: click, `href`, broken link, count | `getAttribute` became `getDomAttribute`; Dec 2026: LeafGround's new link page | verify |
+| `radioButtonExampes` | 12 | `seleniumdev/web-form.html` / Selenium web form | Radio buttons and `isSelected` | quit in finally; Dec 2026: moved from LeafGround (page gone); short locators | verify |
+| `tooltipExample_usingActionClass` | 5, 4 | `demoqa/tool-tips.html` / demoqa | Tooltip by hovering | `close()` became `quit()`; Dec 2026: scrolls to the field and hovers again if adverts moved it | verify |
+| `tooltipExample_usingTitleAttribute` | 3 | `jqueryui/tooltip-default.html` / jQuery UI demo | Tooltip from an attribute | `getAttribute` became `getDomAttribute`; Dec 2026: moved from the blog (tooltip gone) | verify |
 
 ### Screenshots: `takesScreenShotExamples`
 
 | Program | Topic | Local page (default) / live site | What it shows | Changed for Selenium 4 / Java 25 | In CI |
 | --- | --- | --- | --- | --- | --- |
-| `cropParticularElement` | 14 | `demoqa/index.html` / demoqa | Element screenshot by cutting it out of a window screenshot (commons-io `FileUtils`) | saved under `target/classic/screenshots` instead of `D:\` | verify |
+| `cropParticularElement` | 14 | `demoqa/index.html` / demoqa | Element screenshot by cutting it out of a window screenshot (commons-io `FileUtils`) | saved under `target/classic/screenshots` instead of `D:\`; Dec 2026: XPath `//header/a/img` (demoqa renamed `app`) | verify |
 | `takesEntireScreen_usingAShot` | 14 | `demoqa/alerts.html` / demoqa | Full page with AShot | saved under `target/classic/screenshots` | verify |
 | `takesFullScreenShot` | 14 | `demoqa/alerts.html` / demoqa | Window screenshot with `FileHandler` | saved under `target/classic/screenshots` | verify |
 | `takesScreenShotwithAlert_usingRobot` | 14, 8 | `demoqa/alerts.html` / demoqa | Whole screen with Robot while an alert is open | saved under `target/classic/screenshots` | desktop job |
-| `takesparticularElementScreenShot` | 14 | `demoqa/index.html` / demoqa | Element screenshot, Selenium 4 way | cast removed; saved under `target/classic/screenshots` | verify |
+| `takesparticularElementScreenShot` | 14 | `demoqa/index.html` / demoqa | Element screenshot, Selenium 4 way | cast removed; saved under `target/classic/screenshots`; Dec 2026: XPath `//header/a/img` (demoqa renamed `app`) | verify |
 
 ### Waits: `waitConceptExamples`
 
 | Program | Topic | Local page (default) / live site | What it shows | Changed for Selenium 4 / Java 25 | In CI |
 | --- | --- | --- | --- | --- | --- |
 | `ExplicitWait_alertIsPresent` | 4, 8 | `letcode/waits.html` / LetCode | Wait for an alert | quit in finally | verify |
-| `ExplicitWait_invisibilityOf` | 4 | `leafground/disapper.html` / LeafGround | Wait for a button to disappear and a text to appear | quit in finally | verify |
-| `ExplicitWait_presenceOfElementLocated` | 4 | `leafground/appear.html` / LeafGround | `textToBe` and `presenceOfElementLocated` | quit in finally | verify |
-| `ExplicitWait_textToBe` | 4 | `leafground/TextChange.html` / LeafGround | Wait for a text, then the alert | sleep became `alertIsPresent` | verify |
-| `FluentWaitExample` | 4 | `phptravels/login.html` / PHPTravels demo | Fluent wait after a login | anonymous class became a lambda | verify |
-| `Fluent_Wait_Function` | 4 | `seleniumpractise/explicit-wait.html` / seleniumpractise blog | Fluent wait returning an element | Guava `Function` became `java.util.function.Function`; polls every second | verify |
-| `Fluent_Wait_Predicate` | 4 | `seleniumpractise/explicit-wait.html` / seleniumpractise blog | Fluent wait returning true or false | Guava `Predicate` became a `Function<WebDriver, Boolean>`, and the wait now runs | verify |
-| `ImplicitWait` | 4 | `redbus/index.html` / redBus | Implicit, page load and script timeouts | 300 s became 30 s; `setScriptTimeout` became `scriptTimeout` | verify |
+| `ExplicitWait_invisibilityOf` | 4 | `theinternet/dynamic_controls.html` / the-internet | Wait for a check box to disappear and a text to appear | quit in finally; Dec 2026: moved from LeafGround (page gone) | verify |
+| `ExplicitWait_presenceOfElementLocated` | 4 | `theinternet/dynamic_loading/2.html` / the-internet | `textToBe` and `presenceOfElementLocated` | quit in finally; Dec 2026: moved from LeafGround (page gone) | verify |
+| `ExplicitWait_textToBe` | 4 | `theinternet/dynamic_controls.html` / the-internet | Wait for a button's text, then use the field it enabled | sleep became `alertIsPresent`; Dec 2026: moved from LeafGround (page gone) | verify |
+| `FluentWaitExample` | 4 | `theinternet/login.html` / the-internet | Fluent wait after a login | anonymous class became a lambda; Dec 2026: moved from PHPTravels (login changed) | verify |
+| `Fluent_Wait_Function` | 4 | `theinternet/dynamic_loading/1.html` / the-internet | Fluent wait returning an element | Guava `Function` became `java.util.function.Function`; polls every second; Dec 2026: moved from the blog (timer gone); reads `getText()` | verify |
+| `Fluent_Wait_Predicate` | 4 | `theinternet/dynamic_loading/1.html` / the-internet | Fluent wait returning true or false | Guava `Predicate` became a `Function<WebDriver, Boolean>`, and the wait now runs; Dec 2026: moved from the blog (timer gone) | verify |
+| `ImplicitWait` | 4 | `theinternet/dynamic_loading/2.html` / the-internet | Implicit, page load and script timeouts; `findElement` waits for a late element | 300 s became 30 s; `setScriptTimeout` became `scriptTimeout`; Dec 2026: moved from redBus (search box changed) | verify |
 
 ### Windows: `windowHandlingExamples`
 
 | Program | Topic | Local page (default) / live site | What it shows | Changed for Selenium 4 / Java 25 | In CI |
 | --- | --- | --- | --- | --- | --- |
 | `windowHandling_LearnAutomation` | 7 | `naukri/index.html` / Naukri | Close every pop-up with an Iterator | `D:\` driver path removed | verify |
-| `windowHandling_letCode` | 7 | `letcode/windows.html` / LetCode | Switch windows by index | wait for the second window added | verify |
+| `windowHandling_letCode` | 7 | `letcode/windows.html` / LetCode | Switch windows by index | wait for the second window added; Dec 2026: live address `/window` (was `/windows`) | verify |
 ## Also from the laptop
 
 - `seleniumBasics.java`: its two laptop changes went into `t01_first_script/FirstScript`, which is the

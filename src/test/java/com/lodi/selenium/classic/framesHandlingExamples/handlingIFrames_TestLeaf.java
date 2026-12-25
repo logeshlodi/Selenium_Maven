@@ -11,13 +11,18 @@ import com.lodi.selenium.classic.Classic;
 
 /**
  * Frames on LeafGround: switch to a frame by index, step out with {@code parentFrame()}, chain
- * into a nested frame ({@code frame(1).switchTo().frame("frame2")}), come back with
+ * into a nested frame ({@code frame(2).switchTo().frame("frame2")}), come back with
  * {@code defaultContent()}, and count the frames. Topic 6 (frames). Compare
  * {@link handlingIFrames_LetCode}.
  *
  * <p>Checks that each button changed its text after the click, and the number of frames. Runs on
  * a local copy of the page by default ({@code site/classic/leafground}); {@code -Dclassic.live=true}
  * opens LeafGround.
+ *
+ * <p>Dec 2026: LeafGround's old {@code pages/frame.html} is gone. The new
+ * {@code www.leafground.com/frame.xhtml} has the same three frames in another order (the nested
+ * frame is now the third, index 2) and the nested button is also {@code id="Click"}; the program
+ * and the local copy follow it.
  */
 public class handlingIFrames_TestLeaf {
 
@@ -25,7 +30,7 @@ public class handlingIFrames_TestLeaf {
         WebDriver driver = new ChromeDriver(Classic.chromeOptions());
         try {
             driver.manage().window().maximize();
-            driver.get(Classic.page("classic/leafground/frame.html", "http://www.leafground.com/pages/frame.html"));
+            driver.get(Classic.page("classic/leafground/frame.html", "https://www.leafground.com/frame.xhtml"));
 
             // A single frame by index (when it has no id or name); indexes start at zero
             driver.switchTo().frame(0);
@@ -37,9 +42,9 @@ public class handlingIFrames_TestLeaf {
             // parentFrame() goes back one level, not all the way
             driver.switchTo().parentFrame();
 
-            // Nested frames
-            driver.switchTo().frame(1).switchTo().frame("frame2");
-            WebElement clickCheckboxinNestedFrame = driver.findElement(By.id("Click1"));
+            // Nested frames: the third frame (index 2) holds a frame named "frame2"
+            driver.switchTo().frame(2).switchTo().frame("frame2");
+            WebElement clickCheckboxinNestedFrame = driver.findElement(By.id("Click"));
             clickCheckboxinNestedFrame.click();
             System.out.println(clickCheckboxinNestedFrame.getText());
             Classic.check(clickCheckboxinNestedFrame.getText().contains("Clicked"), "the button in the nested frame was clicked");

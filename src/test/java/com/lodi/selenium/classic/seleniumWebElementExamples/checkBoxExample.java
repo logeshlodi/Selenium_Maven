@@ -11,11 +11,16 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import com.lodi.selenium.classic.Classic;
 
 /**
- * Check boxes: tick some, read whether one is ticked ({@code isSelected}), untick the ticked
+ * Check boxes: tick one, read whether one is ticked ({@code isSelected}), untick the ticked
  * ones, and tick all in a group. Topic 12 (forms) and topic 3 ({@code isSelected}).
  *
- * <p>Checks every step with {@code isSelected()}. Runs on a local copy of the page by default ({@code site/classic/leafground}); {@code -Dclassic.live=true}
- * opens LeafGround, whose pages have changed since.
+ * <p>Checks every step with {@code isSelected()}.
+ *
+ * <p>Dec 2026: LeafGround's old check box page ({@code pages/checkbox.html}) is gone, and its new
+ * one draws its own boxes over hidden inputs. The program now uses the plain check boxes of
+ * Selenium's own practice form, {@code www.selenium.dev/selenium/web/web-form.html}
+ * ({@code -Dclassic.live=true}): one ticked, one not, both named {@code my-check}. The default is a
+ * local copy ({@code site/classic/seleniumdev/web-form.html}).
  */
 public class checkBoxExample {
 
@@ -24,34 +29,34 @@ public class checkBoxExample {
         try {
             driver.manage().window().maximize();
             driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
-            driver.get(Classic.page("classic/leafground/checkbox.html", "http://www.leafground.com/pages/checkbox.html"));
+            driver.get(Classic.page("classic/seleniumdev/web-form.html", "https://www.selenium.dev/selenium/web/web-form.html"));
 
-            driver.findElement(By.xpath("//*[text()='Java']/input")).click();
-            driver.findElement(By.xpath("//*[text()='SQL']/input")).click();
-            Classic.check(driver.findElement(By.xpath("//*[text()='Java']/input")).isSelected()
-                    && driver.findElement(By.xpath("//*[text()='SQL']/input")).isSelected(), "Java and SQL are ticked");
+            // Is the check box ticked when the page opens?
+            WebElement checked = driver.findElement(By.id("my-check-1"));
+            System.out.println("Checkbox is Selected or not : " + checked.isSelected());
+            Classic.check(checked.isSelected(), "'Checked checkbox' is ticked when the page opens");
 
-            // Is the check box ticked?
-            WebElement selenium = driver.findElement(By.xpath("//*[text()='Selenium']/input"));
-            System.out.println("Checkbox is Selected or not : " + selenium.isSelected());
-            Classic.check(selenium.isSelected(), "Selenium is ticked when the page opens");
+            // Tick one
+            WebElement unchecked = driver.findElement(By.id("my-check-2"));
+            Classic.check(!unchecked.isSelected(), "'Default checkbox' is not ticked when the page opens");
+            unchecked.click();
+            Classic.check(unchecked.isSelected(), "'Default checkbox' is ticked after the click");
 
             // Untick the ticked ones
-            for (String label : List.of("Not Selected", "I am Selected")) {
-                WebElement checkbox = driver.findElement(By.xpath("//*[text()='" + label + "']/input"));
+            List<WebElement> group = driver.findElements(By.name("my-check"));
+            for (WebElement checkbox : group) {
                 if (checkbox.isSelected()) {
                     checkbox.click();
                 }
-                Classic.check(!checkbox.isSelected(), "'" + label + "' is not ticked");
             }
+            Classic.check(group.stream().noneMatch(WebElement::isSelected), "no box in the group is ticked");
 
             // Tick all
-            List<WebElement> checkAll = driver.findElements(By.xpath("//*[contains(text(),'Option')]/input"));
-            for (WebElement checkAllCheckBox : checkAll) {
+            for (WebElement checkAllCheckBox : group) {
                 checkAllCheckBox.click();
             }
-            Classic.check(!checkAll.isEmpty() && checkAll.stream().allMatch(WebElement::isSelected),
-                    "all " + checkAll.size() + " options are ticked");
+            Classic.check(group.size() == 2 && group.stream().allMatch(WebElement::isSelected),
+                    "all " + group.size() + " boxes in the group are ticked");
         } finally {
             driver.quit();
         }

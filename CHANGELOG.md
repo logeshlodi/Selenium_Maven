@@ -1,5 +1,33 @@
 # Changelog
 
+## Classic programs on live sites again (December 2026)
+
+- The weekly live run had 40 of the 83 classic programs failing because their pages changed or went
+  away. All 40 now work on a live page again, each keeping its lesson:
+  - fixed in place on LetCode and demoqa (`ItemsPrice`, `dynamicTable_letCode`,
+    `handlingIFrames_LetCode`, `windowHandling_letCode`, `tooltipExample_usingActionClass`,
+    `cropParticularElement`, `takesparticularElementScreenShot`), including two ways past adverts
+    (scroll to the middle after `ElementClickInterceptedException`, switch frames by element);
+  - moved to LeafGround's new `*.xhtml` pages, finding fields from their headings
+    (`editFieldsExamples`, `runInExistingBrowserExamples`, `RobotMouseEvent`, `buttonExamples`,
+    `hyperLinkExamples`, `handlingIFrames_TestLeaf`);
+  - moved to similar practice pages: the-internet.herokuapp.com (alerts, modal window, dynamic
+    controls and loading, tables, upload, login, context menu, hovers), Selenium's own test pages on
+    selenium.dev (check boxes, radio buttons, drop-downs, downloads), jQuery UI's demos
+    (auto-complete, tooltip, the date pickers, including `handleCalendar_usingList` and
+    `handleCalendar_usingXpath`, whose blog page stopped showing its date field) and Wikipedia's portal (the Google search
+    programs, which hit a bot check in CI).
+- `NoSuchFrameExceptionExample` passed live only because its old page had no frames; it now opens
+  LeafGround's frame page.
+- The local copies under `src/test/resources/site/classic/` follow the new pages (new folders
+  `theinternet`, `seleniumdev`, `wikipedia`), and the copies of pages no program opens any more are
+  removed. `docs/CLASSIC-EXAMPLES.md` has a "Live sites, checked in December 2026" section and the
+  new page for each program; each class's Javadoc says what changed.
+- `clipBoardCopyPasteExamples` waits until the clipboard holds the copied text, instead of reading it
+  at once (it sometimes read what an earlier program had left there).
+- `fileUploadExamples` chooses the file but no longer submits it, so the live run sends nothing to a
+  public site.
+
 ## Laptop examples verified in CI (December 2026)
 
 - All 83 classic programs now run in CI, not only compile. Each opens a local copy of the page it was

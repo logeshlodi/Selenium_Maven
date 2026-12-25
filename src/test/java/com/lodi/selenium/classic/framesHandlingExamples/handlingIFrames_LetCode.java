@@ -11,7 +11,7 @@ import com.lodi.selenium.classic.Classic;
 
 /**
  * Frames and nested frames on LetCode: count the iframes, switch into a frame by name, into an
- * inner frame by index, back out with {@code parentFrame()}, and to the page with
+ * inner frame by its element, back out with {@code parentFrame()}, and to the page with
  * {@code defaultContent()}. Topic 6 (frames).
  *
  * <p>The comment from the laptop still holds: after {@code defaultContent()} the elements found
@@ -20,6 +20,10 @@ import com.lodi.selenium.classic.Classic;
  * ({@code frameToBeAvailableAndSwitchToIt}). Each value typed is read back and checked.
  * Runs on a local copy of the page by default ({@code site/classic/letcode}); {@code -Dclassic.live=true}
  * opens letcode.in.
+ *
+ * <p>Dec 2026: {@code frame(1)} picked an advert frame on letcode.in, so the e-mail field was not
+ * found. The program now switches with {@code frame(WebElement)}; the local copy keeps a frame
+ * before the inner one to show why an index is fragile.
  */
 public class handlingIFrames_LetCode {
 
@@ -41,8 +45,11 @@ public class handlingIFrames_LetCode {
             WebElement secondName = driver.findElement(By.name("lname"));
             secondName.sendKeys("User");
 
-            // Switch to the inner frame by index
-            driver.switchTo().frame(1);
+            // Switch to the inner frame. The laptop used its index, frame(1), but letcode.in now
+            // loads advert frames too, so index 1 can be an advert. Switching by the frame element
+            // (found by its title) always reaches the right one.
+            WebElement innerFrame = driver.findElement(By.cssSelector("iframe[title='Inner Frame']"));
+            driver.switchTo().frame(innerFrame);
             WebElement email = driver.findElement(By.name("email"));
             email.sendKeys("learner@example.com");
             Classic.checkEquals("learner@example.com", email.getDomProperty("value"), "the e-mail in the inner frame");
@@ -55,7 +62,9 @@ public class handlingIFrames_LetCode {
             Classic.checkEquals("User", secondName.getDomProperty("value"), "the last name in the first frame");
 
             driver.switchTo().defaultContent();
-            Classic.checkEquals(totalFrames.size(), driver.findElements(By.tagName("iframe")).size(), "defaultContent() is the page again");
+            // Back on the page: its own frame is there again (counting frames would not do: the
+            // adverts on letcode.in add frames while the page is open)
+            Classic.check(!driver.findElements(By.name("firstFr")).isEmpty(), "defaultContent() is the page again");
         } finally {
             driver.quit();
         }

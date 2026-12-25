@@ -16,8 +16,12 @@ import com.lodi.selenium.classic.Classic;
  * {@code presenceOfElementLocated} (in the page's HTML; {@code visibilityOfElementLocated} also
  * needs it to be shown). Topic 4 (waits).
  *
- * <p>Checks the text once it is there. Runs on a local copy of the page by default ({@code site/classic/leafground}), where the change comes
- * 2.5 seconds after the page opens; {@code -Dclassic.live=true} opens LeafGround.
+ * <p>Checks the text once it is there.
+ *
+ * <p>Dec 2026: LeafGround's old {@code pages/appear.html} ("Voila! I'm here Guys") is gone. The
+ * program now uses {@code the-internet.herokuapp.com/dynamic_loading/2}
+ * ({@code -Dclassic.live=true}): after "Start", "Hello World!" is added to the page 5 seconds
+ * later. The default is a local copy ({@code site/classic/theinternet/dynamic_loading}).
  */
 public class ExplicitWait_presenceOfElementLocated {
 
@@ -25,17 +29,19 @@ public class ExplicitWait_presenceOfElementLocated {
         WebDriver driver = new ChromeDriver(Classic.chromeOptions());
         try {
             driver.manage().window().maximize();
-            driver.get(Classic.page("classic/leafground/appear.html", "http://www.leafground.com/pages/appear.html"));
+            driver.get(Classic.page("classic/theinternet/dynamic_loading/2.html", "https://the-internet.herokuapp.com/dynamic_loading/2"));
             WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30));
-            By voila = By.xpath("//*[contains(text(),'Voila')]");
+            By helloWorld = By.cssSelector("#finish h4");
+            Classic.check(driver.findElements(helloWorld).isEmpty(), "'Hello World!' is not in the page before Start");
 
-            Boolean textVisible = wait.until(ExpectedConditions.textToBe(voila, "Voila! I'm here Guys"));
+            driver.findElement(By.xpath("//div[@id='start']/button")).click();
+            Boolean textVisible = wait.until(ExpectedConditions.textToBe(helloWorld, "Hello World!"));
             System.out.println("Text is Visible : " + textVisible);
             Classic.check(textVisible, "textToBe saw the text");
 
-            WebElement text = wait.until(ExpectedConditions.presenceOfElementLocated(voila));
+            WebElement text = wait.until(ExpectedConditions.presenceOfElementLocated(helloWorld));
             System.out.println("Get the Text : " + text.getText());
-            Classic.checkEquals("Voila! I'm here Guys", text.getText(), "the element's text");
+            Classic.checkEquals("Hello World!", text.getText(), "the element's text");
         } finally {
             driver.quit();
         }

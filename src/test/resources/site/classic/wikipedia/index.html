@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Wikipedia</title>
+  <link rel="stylesheet" href="../../style.css">
+  <style>
+    a { text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .search-input { position: relative; display: inline-block; }
+    .suggestions-dropdown { position: absolute; left: 0; z-index: 2; width: 100%; margin: 0; padding: 0; list-style: none; background: #fff; border: 1px solid #a2a9b1; }
+    .suggestion-link { display: block; padding: .5rem; color: inherit; }
+    .suggestion-title { margin: 0; font-size: 1rem; }
+    .suggestion-description { margin: 0; font-size: .8rem; color: #54595d; }
+    .lang-list-content { display: none; }
+    .lang-list-active .lang-list-content { display: block; }
+  </style>
+</head>
+<body>
+  <!-- Local stand-in for www.wikipedia.org, the portal page (classic GetGoogleSuggestions,
+       HighLight, SearchResultLinks, TextUnderlinedOrNot, StaleElementReferenceExample, which used
+       Google until Google started to show a bot check to the browser in CI). The same ids, names
+       and classes as the live page: #searchInput (name="search"), the submit button, the
+       suggestions list (.suggestions-dropdown a.suggestion-link h3.suggestion-title), and the
+       language list behind "Read Wikipedia in your language". The suggestions and the search
+       are plain JavaScript over a few fixed titles. -->
+  <h1>Wikipedia (local practice copy)</h1>
+  <div role="search" class="search-container">
+    <form class="pure-form" id="search-form" action="search-redirect.html">
+      <fieldset>
+        <div class="search-input" id="search-input">
+          <label for="searchInput" class="screen-reader-text">Search Wikipedia</label>
+          <input id="searchInput" name="search" type="search" size="20" autofocus autocomplete="off">
+        </div>
+        <button class="pure-button pure-button-primary-progressive" type="submit"><i class="sprite svg-search-icon">Search</i></button>
+      </fieldset>
+    </form>
+  </div>
+  <nav data-jsl10n="all-languages-nav-label">
+    <div class="lang-list-button-wrapper">
+      <button id="js-lang-list-button" class="lang-list-button" type="button">Read Wikipedia in your language</button>
+    </div>
+    <div class="lang-list-border"></div>
+    <div class="lang-list-content">
+      <ul>
+        <li><a href="https://hi.wikipedia.org/" lang="hi" title="Hindī">हिन्दी</a></li>
+        <li><a href="https://ta.wikipedia.org/" lang="ta" title="Tamiḻ">தமிழ்</a></li>
+        <li><a href="https://te.wikipedia.org/" lang="te" title="Telugu">తెలుగు</a></li>
+      </ul>
+    </div>
+  </nav>
+  <script>
+    const articles = {
+      "Game of Thrones": "American fantasy drama TV series (2011–2019)",
+      "Game of Thrones (franchise)": "American fantasy media franchise",
+      "A Game of Thrones": "1996 novel by George R. R. Martin",
+      "Game of Thrones season 1": "Season of television series",
+      "Game of Thrones season 8": "Season of television series",
+      "Agni": "Hindu god of fire",
+      "12 Angry Men (1957 film)": "Film by Sidney Lumet"
+    };
+    const input = document.getElementById("searchInput");
+    const form = document.getElementById("search-form");
+    let dropdown = null;
+    const articleUrl = title => "article.html?title=" + encodeURIComponent(title);
+
+    input.addEventListener("input", () => {
+      dropdown?.remove();
+      dropdown = null;
+      const typed = input.value.trim().toLowerCase();
+      if (typed.length < 2) { return; }
+      // The live portal asks Wikipedia's search API, so the list comes a moment later
+      setTimeout(() => {
+        const matches = Object.keys(articles).filter(t => t.toLowerCase().includes(typed));
+        if (!matches.length || input.value.trim().toLowerCase() !== typed) { return; }
+        dropdown = document.createElement("div");
+        dropdown.className = "suggestions-dropdown";
+        for (const title of matches) {
+          dropdown.insertAdjacentHTML("beforeend",
+            '<a class="suggestion-link" href="' + articleUrl(title) + '"><div class="suggestion-text">'
+            + '<h3 class="suggestion-title">' + title + '</h3><p class="suggestion-description">'
+            + articles[title] + '</p></div></a>');
+        }
+        document.getElementById("search-input").appendChild(dropdown);
+      }, 300);
+    });
+    // "Go": an exact title opens the article, anything else the list of search results
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const query = input.value.trim();
+      const exact = Object.keys(articles).find(t => t.toLowerCase() === query.toLowerCase());
+      location.href = exact ? articleUrl(exact) : "results.html?search=" + encodeURIComponent(query);
+    });
+    document.getElementById("js-lang-list-button").addEventListener("click", () => {
+      document.querySelector("nav").classList.toggle("lang-list-active");
+    });
+  </script>
+</body>
+</html>

@@ -14,36 +14,45 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import com.lodi.selenium.classic.Classic;
 
 /**
- * Interview question: search Google and print the main result links. Topics 2 (findElements,
- * XPath axes) and 4 (waits).
+ * Interview question: search and print the result links. Topics 2 (findElements, XPath axes)
+ * and 4 (waits).
  *
- * <p>{@code Thread.sleep(5000)} became an explicit wait for the results. The XPath is the one from
- * the laptop. Runs against a local copy of Google's search and results pages by default and
- * checks that result links were found; {@code -Dclassic.live=true} searches Google itself, which
- * may show a consent page or a bot check, and whose markup changes.
+ * <p>{@code Thread.sleep(5000)} became an explicit wait for the results. Checks that result links
+ * were found and that each has an address.
+ *
+ * <p>Dec 2026: Google now shows a bot check ("unusual traffic") to the browser in CI, so the live
+ * run never reached the page. The program now uses another search page that has the same parts
+ * and is meant to be used by anyone, Wikipedia's portal {@code www.wikipedia.org}
+ * ({@code -Dclassic.live=true}), or its local copy ({@code site/classic/wikipedia}, the default).
+ * The programs that only open Google's home page still pass there and keep it.
+ * The search words are not an article title, so Wikipedia shows its list of results. The XPath
+ * keeps the laptop's idea (from the results area, follow down to each result's heading and link),
+ * with Wikipedia's names.
  */
 public class SearchResultLinks {
 
     public static void main(String[] args) {
         WebDriver driver = new ChromeDriver(Classic.chromeOptions());
         try {
-            driver.get(Classic.page("classic/google/index.html", "https://www.google.co.in"));
+            driver.get(Classic.page("classic/wikipedia/index.html", "https://www.wikipedia.org/"));
             driver.manage().window().maximize();
-            WebElement searchBox = driver.findElement(By.name("q"));
-            searchBox.sendKeys("12 Angry men" + Keys.ENTER);
-            new WebDriverWait(driver, Duration.ofSeconds(10))
-                    .until(ExpectedConditions.presenceOfElementLocated(By.id("search")));
+            WebElement searchBox = driver.findElement(By.name("search"));
+            searchBox.sendKeys("12 Angry Men jury" + Keys.ENTER);
+            new WebDriverWait(driver, Duration.ofSeconds(15))
+                    .until(ExpectedConditions.presenceOfElementLocated(By.cssSelector("ul.mw-search-results")));
 
             // Every URL on the page:
             // driver.findElements(By.xpath("//a")).forEach(link -> System.out.println(link.getDomAttribute("href")));
 
-            // Only the main result links
-            List<WebElement> mainLinks =
-                    driver.findElements(By.xpath("//*[@id='search']//following::h3//following::div/cite"));
+            // Only the result links
+            List<WebElement> mainLinks = driver.findElements(By.xpath(
+                    "//*[@id='mw-content-text']//ul[contains(@class,'mw-search-results')]"
+                            + "//descendant::div[contains(@class,'mw-search-result-heading')]/a"));
             for (WebElement link : mainLinks) {
-                System.out.println(link.getText());
+                System.out.println(link.getText() + " -> " + link.getDomAttribute("href"));
             }
             Classic.check(!mainLinks.isEmpty(), "the results page lists result links (" + mainLinks.size() + ")");
+            Classic.check(mainLinks.stream().allMatch(link -> link.getDomAttribute("href") != null), "every result link has an address");
         } finally {
             driver.quit();
         }

@@ -13,10 +13,12 @@ import com.lodi.selenium.classic.Classic;
  * <p>{@code ChromeDriver} itself has {@code executeScript}, so no cast to
  * {@code JavascriptExecutor} is needed here; {@code t09_javascript/JavaScriptExecutorTest} shows
  * the cast that works with every browser. The short pauses are the flashing effect itself, not a
- * wait for the page, so they stay.
+ * wait for the page, so they stay. Checks the style the last flash left on the search button.
  *
- * <p>Runs against a local copy of Google's search page by default and checks the style the last
- * flash left on the button; {@code -Dclassic.live=true} opens Google itself.
+ * <p>Dec 2026: Google renamed its search button (no {@code name="btnK"} any more) and shows a bot
+ * check to the browser in CI. The program now flashes the search button of Wikipedia's portal,
+ * {@code www.wikipedia.org} ({@code -Dclassic.live=true}), or of its local copy
+ * ({@code site/classic/wikipedia}, the default).
  */
 public class HighLight {
 
@@ -24,8 +26,8 @@ public class HighLight {
         ChromeDriver driver = new ChromeDriver(Classic.chromeOptions());
         try {
             driver.manage().window().maximize();
-            driver.get(Classic.page("classic/google/index.html", "https://www.google.com/"));
-            WebElement button = driver.findElement(By.name("btnK"));
+            driver.get(Classic.page("classic/wikipedia/index.html", "https://www.wikipedia.org/"));
+            WebElement button = driver.findElement(By.cssSelector("#search-form button[type='submit']"));
             for (int i = 0; i <= 10; i++) {
                 driver.executeScript("arguments[0].setAttribute('style', 'background: yellow; border: 2px solid red;');", button);
                 Thread.sleep(250); // part of the visual effect, not a wait

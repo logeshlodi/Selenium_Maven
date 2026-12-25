@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>The Internet</title>
+  <link rel="stylesheet" href="../../style.css">
+  <style> #hot-spot { border-style: dashed; border-width: 5px; width: 250px; height: 150px; } </style>
+</head>
+<body>
+  <!-- Local stand-in for the-internet.herokuapp.com/context_menu (classic RightClick): a
+       right-click in the box opens a JavaScript alert. -->
+  <div class="example">
+    <h3>Context Menu (local practice copy)</h3>
+    <p>Right-click in the box below to see one called 'the-internet'.</p>
+    <div id="hot-spot" oncontextmenu="displayMessage(); return false;"></div>
+  </div>
+  <script>
+    function displayMessage() { alert('You selected a context menu'); }
+  </script>
+</body>
+</html>

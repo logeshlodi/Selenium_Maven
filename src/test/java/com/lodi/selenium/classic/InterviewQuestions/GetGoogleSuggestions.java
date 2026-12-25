@@ -13,16 +13,19 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import com.lodi.selenium.classic.Classic;
 
 /**
- * Interview question: type into Google's search box, read the auto-suggestions and click the
- * one that contains a word. Topics 2 (findElements) and 4 (waits).
+ * Interview question: type into a search box, read the auto-suggestions and click the one that
+ * contains a word. Topics 2 (findElements) and 4 (waits). The class keeps the laptop's name.
  *
  * <p>Changed for Selenium 4: {@code Thread.sleep(5000)} became an explicit wait for the
  * suggestion list, and the browser quits in {@code finally}. The tested way to read a list is
- * {@code t02_locators/LocatorsTest}.
+ * {@code t02_locators/LocatorsTest}. Checks that clicking the suggestion opened its article.
  *
- * <p>Runs against a local copy of Google's search page ({@code site/classic/google}) by default,
- * and checks that clicking the "cast" suggestion searched for it. {@code -Dclassic.live=true}
- * opens Google itself, which may show a consent page or a bot check first, and whose markup changes.
+ * <p>Dec 2026: Google now shows a bot check ("unusual traffic") to the browser in CI, so the live
+ * run never reached the page. The program now uses another search page that has the same parts
+ * and is meant to be used by anyone, Wikipedia's portal {@code www.wikipedia.org}
+ * ({@code -Dclassic.live=true}), or its local copy ({@code site/classic/wikipedia}, the default).
+ * The programs that only open Google's home page still pass there and keep it.
+ * Its suggestions are article titles, so the program clicks the first one with "season" in it.
  */
 public class GetGoogleSuggestions {
 
@@ -30,21 +33,21 @@ public class GetGoogleSuggestions {
         WebDriver driver = new ChromeDriver(Classic.chromeOptions());
         try {
             driver.manage().window().maximize();
-            driver.get(Classic.page("classic/google/index.html", "https://www.google.co.in"));
-            WebElement searchBox = driver.findElement(By.name("q"));
+            driver.get(Classic.page("classic/wikipedia/index.html", "https://www.wikipedia.org/"));
+            WebElement searchBox = driver.findElement(By.name("search"));
             searchBox.sendKeys("Game of Thrones");
 
             // Wait until the suggestions are shown, instead of sleeping for a fixed 5 seconds.
-            By suggestionsLocator = By.xpath("//ul[@role='listbox']//li");
+            By suggestionsLocator = By.cssSelector(".suggestions-dropdown .suggestion-title");
             List<WebElement> searchSuggestions = new WebDriverWait(driver, Duration.ofSeconds(10))
                     .until(ExpectedConditions.visibilityOfAllElementsLocatedBy(suggestionsLocator));
-            Classic.check(!searchSuggestions.isEmpty(), "Google shows suggestions while typing");
+            Classic.check(!searchSuggestions.isEmpty(), "the search box shows suggestions while typing");
 
             String clicked = null;
             for (WebElement webElement : searchSuggestions) {
                 String text = webElement.getText();
                 System.out.println(text);
-                if (text.contains("cast")) {
+                if (text.contains("season")) {
                     clicked = text;
                     webElement.click();
                     break;
@@ -53,9 +56,11 @@ public class GetGoogleSuggestions {
             // Another way: click by position, for example the third suggestion:
             // searchSuggestions.get(2).click();
 
-            Classic.check(clicked != null, "a suggestion contains 'cast'");
-            new WebDriverWait(driver, Duration.ofSeconds(10)).until(ExpectedConditions.titleContains("cast"));
-            Classic.check(driver.getTitle().contains(clicked), "clicking the suggestion searched for '" + clicked + "'");
+            Classic.check(clicked != null, "a suggestion contains 'season'");
+            String title = clicked;
+            new WebDriverWait(driver, Duration.ofSeconds(10)).until(ExpectedConditions.titleContains(title));
+            System.out.println("Opened : " + driver.getTitle());
+            Classic.check(driver.getTitle().contains(clicked), "clicking the suggestion opened '" + clicked + "'");
         } finally {
             driver.quit();
         }

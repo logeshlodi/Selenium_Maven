@@ -12,8 +12,10 @@ import com.lodi.selenium.classic.Classic;
  * Topic 8 (alerts): switch to the alert and accept or dismiss it first. By default Selenium 4
  * dismisses the alert and throws ({@code unhandledPromptBehavior} "dismiss and notify").
  *
- * <p>Checks that the exception is thrown. Runs on a local copy of LeafGround's alert page by
- * default; {@code -Dclassic.live=true} opens LeafGround.
+ * <p>Checks that the exception is thrown. Dec 2026: LeafGround's old alert page is gone; the
+ * program now opens a JS alert on {@code the-internet.herokuapp.com/javascript_alerts}
+ * ({@code -Dclassic.live=true}) or its local copy ({@code site/classic/theinternet}, the default),
+ * then clicks another button while the alert is still open.
  */
 public class UnhandledAlertExample {
 
@@ -21,9 +23,9 @@ public class UnhandledAlertExample {
         WebDriver driver = new ChromeDriver(Classic.chromeOptions());
         boolean thrown = false;
         try {
-            driver.get(Classic.page("classic/leafground/Alert.html", "http://www.leafground.com/pages/Alert.html"));
-            driver.findElement(By.xpath("//button[contains(text(),'Alert Box')]")).click();
-            driver.findElement(By.xpath("//*[@id='contentblock']/section/div[1]/div/div/label")).click();
+            driver.get(Classic.page("classic/theinternet/javascript_alerts.html", "https://the-internet.herokuapp.com/javascript_alerts"));
+            driver.findElement(By.xpath("//button[text()='Click for JS Alert']")).click();
+            driver.findElement(By.xpath("//button[text()='Click for JS Confirm']")).click();
         } catch (UnhandledAlertException e) {
             System.out.println("Thrown: " + e.getClass().getSimpleName() + ", alert text: " + e.getAlertText());
             thrown = true;
