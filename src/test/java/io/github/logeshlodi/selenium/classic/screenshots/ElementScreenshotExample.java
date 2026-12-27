@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.takesScreenShotExamples;
+package io.github.logeshlodi.selenium.classic.screenshots;
 
 import java.awt.image.BufferedImage;
 import java.io.File;
@@ -14,12 +14,12 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.io.FileHandler;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * Element screenshot, the Selenium 4 way: {@code element.getScreenshotAs(OutputType.FILE)}.
- * Topic 14 (screenshots); the same call as {@code t14_screenshots/ScreenshotsTest}. Compare
- * {@link cropParticularElement}, the cut-it-out-yourself way. A {@code WebElement} is already
+ * Topic 14 (screenshots); the same call as {@code lesson14_screenshots/ScreenshotsTest}. Compare
+ * {@link CropElementScreenshotExample}, the cut-it-out-yourself way. A {@code WebElement} is already
  * {@code TakesScreenshot}, so the laptop's cast is not needed. Saved under
  * {@code target/classic/screenshots}, and checked to have the logo's size.
  * Runs on a local copy of demoqa's home page by default; {@code -Dclassic.live=true} opens demoqa.com.
@@ -28,7 +28,7 @@ import com.lodi.selenium.classic.Classic;
  * {@code root}, so the laptop XPath {@code //*[@id='app']/header/a/img} found nothing. The
  * program now uses {@code //header/a/img}, which does not depend on that id.
  */
-public class takesparticularElementScreenShot {
+public class ElementScreenshotExample {
 
     public static void main(String[] args) throws IOException {
         WebDriver driver = new ChromeDriver(Classic.chromeOptions());
@@ -37,8 +37,8 @@ public class takesparticularElementScreenShot {
             driver.manage().window().maximize();
             WebElement logo = driver.findElement(By.xpath("//header/a/img"));
             // The live logo is a picture that loads after the page: wait until it has a size
-            new WebDriverWait(driver, Duration.ofSeconds(15)).until(d -> logo.getSize().getWidth() > 0
-                    && Boolean.TRUE.equals(((JavascriptExecutor) d).executeScript(
+            new WebDriverWait(driver, Duration.ofSeconds(15)).until(webDriver -> logo.getSize().getWidth() > 0
+                    && Boolean.TRUE.equals(((JavascriptExecutor) webDriver).executeScript(
                             "return arguments[0].complete && arguments[0].naturalWidth > 0", logo)));
             File screenshot = logo.getScreenshotAs(OutputType.FILE);
             File destination = Classic.outputDir("screenshots")

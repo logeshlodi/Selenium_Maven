@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.InterviewQuestions;
+package io.github.logeshlodi.selenium.classic.interview;
 
 import java.time.Duration;
 import java.util.List;
@@ -7,7 +7,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * Interview question: add up the prices in a web table and compare the sum with the table's
@@ -15,13 +15,13 @@ import com.lodi.selenium.classic.Classic;
  *
  * <p>Runs on a local copy of LetCode's table page by default ({@code site/classic/letcode}),
  * {@code -Dclassic.live=true} on letcode.in/table. "Pass"/"Fail" is now a check that stops the
- * program when the sum is wrong. {@code t11_tables/TablesTest} does the same with a column found
+ * program when the sum is wrong. {@code lesson11_tables/TablesTest} does the same with a column found
  * by its header name.
  *
  * <p>Dec 2026: letcode.in now puts the total cells in a row ({@code tfoot/tr/td}), so the XPath
  * {@code tfoot/td[2]} found nothing; {@code tfoot//td[2]} matches both layouts.
  */
-public class ItemsPrice {
+public class ItemsPriceTotalExample {
 
     public static void main(String[] args) {
         ChromeDriver driver = new ChromeDriver(Classic.chromeOptions());

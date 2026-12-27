@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic;
+package io.github.logeshlodi.selenium.classic;
 
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;

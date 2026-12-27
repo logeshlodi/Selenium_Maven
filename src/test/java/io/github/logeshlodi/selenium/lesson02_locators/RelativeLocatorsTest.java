@@ -1,4 +1,4 @@
-package com.lodi.selenium.t02_locators;
+package io.github.logeshlodi.selenium.lesson02_locators;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.openqa.selenium.support.locators.RelativeLocator.with;
@@ -9,8 +9,8 @@ import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
-import com.lodi.selenium.support.BrowserTest;
-import com.lodi.selenium.support.PracticeSite;
+import io.github.logeshlodi.selenium.support.BrowserTest;
+import io.github.logeshlodi.selenium.support.PracticeSite;
 
 /**
  * Topic 2b: relative locators (Selenium 4). Find an element by where it is on screen compared

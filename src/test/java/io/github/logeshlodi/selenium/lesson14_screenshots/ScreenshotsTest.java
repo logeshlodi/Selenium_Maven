@@ -1,4 +1,4 @@
-package com.lodi.selenium.t14_screenshots;
+package io.github.logeshlodi.selenium.lesson14_screenshots;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
@@ -23,15 +23,15 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chromium.ChromiumDriver;
 import org.openqa.selenium.firefox.HasFullPageScreenshot;
 
-import com.lodi.selenium.support.BrowserTest;
-import com.lodi.selenium.support.PracticeSite;
+import io.github.logeshlodi.selenium.support.BrowserTest;
+import io.github.logeshlodi.selenium.support.PracticeSite;
 
 /**
  * Topic 14: screenshots. Selenium takes screenshots of the visible window and of one element.
  * Full-page screenshots come from Firefox directly and from Chrome and Edge through the
  * DevTools protocol. AShot, a library from the Selenium 2 days, did this before; it is no
  * longer maintained, so these tests do not use it. The classic program
- * {@code classic.takesScreenShotExamples.takesEntireScreen_usingAShot} keeps it for comparison.
+ * {@code classic.screenshots.FullPageAShotExample} keeps it for comparison.
  *
  * <p>Screenshots go to target/screenshots. The {@code BrowserExtension} also saves one
  * automatically when a test fails.

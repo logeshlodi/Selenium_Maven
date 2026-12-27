@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.javascriptExecutorExamples;
+package io.github.logeshlodi.selenium.classic.javascript;
 
 import java.time.Duration;
 
@@ -8,20 +8,20 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * Different ways to scroll with JavaScript: to a position, by an amount (negative scrolls up),
  * to the bottom, to the top, and to an element ({@code scrollIntoView}). Topic 9 (JavaScript).
  *
  * <p>Changed: the 3-second sleeps between scrolls became a print and a check of
- * {@code window.scrollY}, which shows that each scroll worked. {@code t09_javascript/JavaScriptExecutorTest}
+ * {@code window.scrollY}, which shows that each scroll worked. {@code lesson09_javascript/JavaScriptExecutorTest}
  * checks the same positions; Selenium 4's {@code Actions.scrollToElement} is a way without
- * JavaScript, and {@code robotClassExamples.scrollDownExamples_usingRobot} is a way with the keyboard.
+ * JavaScript, and {@code robot.RobotScrollExample} is a way with the keyboard.
  * Runs on a local copy of the long page by default ({@code site/classic/echoecho});
  * {@code -Dclassic.live=true} opens echoecho.com.
  */
-public class scrollDownExamples {
+public class ScrollWithJavaScriptExample {
 
     public static void main(String[] args) {
         WebDriver driver = new ChromeDriver(Classic.chromeOptions());
@@ -58,8 +58,8 @@ public class scrollDownExamples {
     }
 
     private static long position(JavascriptExecutor executor, String step) {
-        long y = Math.round(((Number) executor.executeScript("return window.scrollY")).doubleValue());
-        System.out.println(step + ": window.scrollY = " + y);
-        return y;
+        long scrollY = Math.round(((Number) executor.executeScript("return window.scrollY")).doubleValue());
+        System.out.println(step + ": window.scrollY = " + scrollY);
+        return scrollY;
     }
 }

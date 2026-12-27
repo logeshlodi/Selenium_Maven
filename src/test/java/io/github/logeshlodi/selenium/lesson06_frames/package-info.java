@@ -1,2 +1,2 @@
 /** Topic 6: iframes, nested frames and switching back. */
-package com.lodi.selenium.t06_frames;
+package io.github.logeshlodi.selenium.lesson06_frames;

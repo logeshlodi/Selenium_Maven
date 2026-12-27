@@ -1,4 +1,4 @@
-package com.lodi.selenium.t04_waits;
+package io.github.logeshlodi.selenium.lesson04_waits;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -18,8 +18,8 @@ import org.openqa.selenium.support.ui.FluentWait;
 import org.openqa.selenium.support.ui.Wait;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import com.lodi.selenium.support.BrowserTest;
-import com.lodi.selenium.support.PracticeSite;
+import io.github.logeshlodi.selenium.support.BrowserTest;
+import io.github.logeshlodi.selenium.support.PracticeSite;
 
 /**
  * Topic 4: waits, the main cure for flaky tests.
@@ -87,8 +87,8 @@ class WaitsTest {
         driver.findElement(By.id("count")).click();
 
         // Any function that returns a non-null, non-false value ends the wait.
-        String value = wait.until(d -> {
-            String text = d.findElement(By.id("counter")).getText();
+        String value = wait.until(webDriver -> {
+            String text = webDriver.findElement(By.id("counter")).getText();
             return text.equals("5") ? text : null;
         });
 
@@ -106,7 +106,7 @@ class WaitsTest {
                 .ignoring(NoSuchElementException.class)
                 .withMessage("the first row never appeared");
 
-        assertThat(fluent.until(d -> d.findElement(By.cssSelector("#rows li"))).getText()).isEqualTo("Row 1");
+        assertThat(fluent.until(webDriver -> webDriver.findElement(By.cssSelector("#rows li"))).getText()).isEqualTo("Row 1");
     }
 
     @Test

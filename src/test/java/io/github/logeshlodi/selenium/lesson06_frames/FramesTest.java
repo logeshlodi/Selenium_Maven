@@ -1,4 +1,4 @@
-package com.lodi.selenium.t06_frames;
+package io.github.logeshlodi.selenium.lesson06_frames;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -12,8 +12,8 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import com.lodi.selenium.support.BrowserTest;
-import com.lodi.selenium.support.PracticeSite;
+import io.github.logeshlodi.selenium.support.BrowserTest;
+import io.github.logeshlodi.selenium.support.PracticeSite;
 
 /**
  * Topic 6: iframes. An iframe is a separate document; Selenium only sees one document at a time.

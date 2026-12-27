@@ -1,4 +1,4 @@
-package com.lodi.selenium.t15_cookies;
+package io.github.logeshlodi.selenium.lesson15_cookies;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -9,8 +9,8 @@ import org.openqa.selenium.Cookie;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 
-import com.lodi.selenium.support.BrowserTest;
-import com.lodi.selenium.support.PracticeSite;
+import io.github.logeshlodi.selenium.support.BrowserTest;
+import io.github.logeshlodi.selenium.support.PracticeSite;
 
 /**
  * Topic 15: cookies. Add, read and delete them through {@code driver.manage()}.

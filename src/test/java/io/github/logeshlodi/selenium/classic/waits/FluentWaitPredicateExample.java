@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.waitConceptExamples;
+package io.github.logeshlodi.selenium.classic.waits;
 
 import java.time.Duration;
 import java.util.function.Function;
@@ -10,10 +10,10 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.FluentWait;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
- * Fluent wait with a true/false condition: the same page as {@link Fluent_Wait_Function}, but the
+ * Fluent wait with a true/false condition: the same page as {@link FluentWaitFunctionExample}, but the
  * condition answers "done yet?" instead of returning the element. Topic 4 (waits).
  *
  * <p>On the laptop this used Guava's {@code Predicate}, and the {@code wait.until(predicate)}
@@ -25,7 +25,7 @@ import com.lodi.selenium.classic.Classic;
  * "Hello World!" on {@code the-internet.herokuapp.com/dynamic_loading/1}
  * ({@code -Dclassic.live=true}) or its local copy (the default).
  */
-public class Fluent_Wait_Predicate {
+public class FluentWaitPredicateExample {
 
     public static void main(String[] args) {
         WebDriver driver = new ChromeDriver(Classic.chromeOptions());
@@ -41,16 +41,16 @@ public class Fluent_Wait_Predicate {
             wait.withTimeout(Duration.ofSeconds(30));
             wait.ignoring(NoSuchElementException.class); // keep polling while the element is missing
 
-            Function<WebDriver, Boolean> predicate = d -> {
-                WebElement ele = d.findElement(By.cssSelector("#finish h4"));
-                String value = ele.getText();
+            Function<WebDriver, Boolean> predicate = webDriver -> {
+                WebElement helloText = webDriver.findElement(By.cssSelector("#finish h4"));
+                String value = helloText.getText();
                 System.out.println("Value is >>> '" + value + "'");
                 return "Hello World!".equals(value);
             };
 
-            Boolean met = wait.until(predicate);
-            System.out.println("Condition met: " + met);
-            Classic.check(met, "the predicate became true");
+            Boolean conditionMet = wait.until(predicate);
+            System.out.println("Condition met: " + conditionMet);
+            Classic.check(conditionMet, "the predicate became true");
         } finally {
             driver.quit();
         }

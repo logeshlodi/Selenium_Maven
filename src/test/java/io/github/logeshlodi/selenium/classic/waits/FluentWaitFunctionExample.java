@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.waitConceptExamples;
+package io.github.logeshlodi.selenium.classic.waits;
 
 import java.time.Duration;
 import java.util.function.Function;
@@ -10,12 +10,12 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.FluentWait;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * Fluent wait with a {@code Function<WebDriver, WebElement>}: start the page's loading, then
  * poll until a hidden text is shown. Returning {@code null} means "not yet, keep polling";
- * returning the element ends the wait. Topic 4 (waits). Compare {@link Fluent_Wait_Predicate},
+ * returning the element ends the wait. Topic 4 (waits). Compare {@link FluentWaitPredicateExample},
  * which returns true or false instead.
  *
  * <p>Changed: Guava's {@code com.google.common.base.Function} became Java's own
@@ -30,7 +30,7 @@ import com.lodi.selenium.classic.Classic;
  * ({@code innerHTML}, which the laptop read, would say "Hello World!" at once). The default is a
  * local copy ({@code site/classic/theinternet/dynamic_loading}).
  */
-public class Fluent_Wait_Function {
+public class FluentWaitFunctionExample {
 
     public static void main(String[] args) {
         WebDriver driver = new ChromeDriver(Classic.chromeOptions());
@@ -47,11 +47,11 @@ public class Fluent_Wait_Function {
             wait.ignoring(NoSuchElementException.class);
 
             // Takes a WebDriver, returns the WebElement once the condition holds
-            Function<WebDriver, WebElement> helloIsShown = d -> {
-                WebElement ele = d.findElement(By.cssSelector("#finish h4"));
-                String value = ele.getText();
+            Function<WebDriver, WebElement> helloIsShown = webDriver -> {
+                WebElement helloText = webDriver.findElement(By.cssSelector("#finish h4"));
+                String value = helloText.getText();
                 System.out.println("Value is >>> '" + value + "'");
-                return "Hello World!".equals(value) ? ele : null;
+                return "Hello World!".equals(value) ? helloText : null;
             };
 
             WebElement element = wait.until(helloIsShown);

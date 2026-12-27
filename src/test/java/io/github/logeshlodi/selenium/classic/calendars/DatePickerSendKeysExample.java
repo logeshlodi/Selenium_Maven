@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.calendarExamples;
+package io.github.logeshlodi.selenium.classic.calendars;
 
 import java.time.Duration;
 import java.util.List;
@@ -11,12 +11,12 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * Fill a date-time field by typing, without opening any picker: the browser's own
  * {@code datetime-local} control takes the digits and Tab moves to the time part.
- * Topic 12 (forms, date fields), the same idea as {@code t12_forms/FormsTest}.
+ * Topic 12 (forms, date fields), the same idea as {@code lesson12_forms/FormsTest}.
  *
  * <p>The digits go in the order the browser shows the parts, which depends on its language: the
  * laptop typed {@code 25092013} (day, month, year, as in India). The program now asks the browser
@@ -24,7 +24,7 @@ import com.lodi.selenium.classic.Classic;
  * 14:45, in that order, then checks the field's value. Runs on a local copy of Guru99's field by
  * default ({@code site/classic/guru99}); {@code -Dclassic.live=true} opens demo.guru99.com.
  */
-public class handleCalendar_usingSendKeys {
+public class DatePickerSendKeysExample {
 
     public static void main(String[] args) {
         WebDriver driver = new ChromeDriver(Classic.chromeOptions());

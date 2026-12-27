@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.desiredCapabilitiesExamples;
+package io.github.logeshlodi.selenium.classic.capabilities;
 
 import java.util.List;
 import java.util.Map;
@@ -7,7 +7,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * Start Chrome in incognito mode with {@code ChromeOptions.addArguments("--incognito")}.
@@ -24,7 +24,7 @@ import com.lodi.selenium.classic.Classic;
  * cannot tell whether it is in a private window, by design). Opens a local page by default;
  * {@code -Dclassic.live=true} opens chercher.tech.
  */
-public class chromeIncognitoExamples {
+public class ChromeIncognitoExample {
 
     public static void main(String[] args) {
         ChromeOptions options = Classic.chromeOptions();

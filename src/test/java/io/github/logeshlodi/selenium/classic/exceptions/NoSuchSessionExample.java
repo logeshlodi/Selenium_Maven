@@ -1,11 +1,11 @@
-package com.lodi.selenium.classic.seleniumExceptionsExamples;
+package io.github.logeshlodi.selenium.classic.exceptions;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.NoSuchSessionException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * Exception: {@code NoSuchSessionException}, from using a driver after {@code quit()}.
@@ -15,7 +15,7 @@ import com.lodi.selenium.classic.Classic;
  * <p>Checks that the exception is thrown. Runs on a local copy of Google's search page by
  * default; {@code -Dclassic.live=true} opens Google.
  */
-public class NoSuchSessionExceptionExample {
+public class NoSuchSessionExample {
 
     public static void main(String[] args) {
         WebDriver driver = new ChromeDriver(Classic.chromeOptions());

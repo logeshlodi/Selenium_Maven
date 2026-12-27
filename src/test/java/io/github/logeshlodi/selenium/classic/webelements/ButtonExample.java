@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.seleniumWebElementExamples;
+package io.github.logeshlodi.selenium.classic.webelements;
 
 import java.time.Duration;
 
@@ -10,7 +10,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * What Selenium can read from a button: click it, its position ({@code getLocation}), its colour
@@ -27,7 +27,7 @@ import com.lodi.selenium.classic.Classic;
  * is found from its heading. The default is a local copy ({@code site/classic/leafground/button.html}).
  * The old checks against fixed values (light green, 150 by 40) belonged to the old page.
  */
-public class buttonExamples {
+public class ButtonExample {
 
     /** The first button after the {@code <h5>} heading that starts with the given words. */
     static By buttonAfter(String heading) {
@@ -46,7 +46,7 @@ public class buttonExamples {
             String titleBefore = driver.getTitle();
             driver.findElement(buttonAfter("Click and Confirm title")).click();
             new WebDriverWait(driver, Duration.ofSeconds(10))
-                    .until(d -> !titleBefore.equals(d.getTitle()));
+                    .until(webDriver -> !titleBefore.equals(webDriver.getTitle()));
             System.out.println("Title after the click : " + driver.getTitle());
             Classic.check(!driver.getTitle().equals(titleBefore), "the button opened another page (" + driver.getTitle() + ")");
             driver.navigate().back();

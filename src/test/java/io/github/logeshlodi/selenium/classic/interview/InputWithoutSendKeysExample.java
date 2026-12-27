@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.InterviewQuestions;
+package io.github.logeshlodi.selenium.classic.interview;
 
 import java.awt.AWTException;
 import java.awt.Robot;
@@ -15,8 +15,8 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import com.lodi.selenium.classic.Classic;
-import com.lodi.selenium.classic.NeedsDesktop;
+import io.github.logeshlodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.NeedsDesktop;
 
 /**
  * Interview question: enter text without {@code sendKeys}. Topic 9 (JavaScript), and topic 5
@@ -33,7 +33,7 @@ import com.lodi.selenium.classic.NeedsDesktop;
  * search page by default; {@code -Dclassic.live=true} opens Google itself.
  */
 @NeedsDesktop("method 2 pastes from the clipboard with java.awt.Robot")
-public class inputWithoutSendKeysExample {
+public class InputWithoutSendKeysExample {
 
     public static void main(String[] args) throws AWTException {
         WebDriver driver = new ChromeDriver(Classic.chromeOptions());
@@ -61,7 +61,7 @@ public class inputWithoutSendKeysExample {
                 robot.keyPress(KeyEvent.VK_V);
                 robot.keyRelease(KeyEvent.VK_V);
                 robot.keyRelease(modifier);
-                new WebDriverWait(driver, Duration.ofSeconds(5)).until(d -> "Theni".equals(searchBox.getDomProperty("value")));
+                new WebDriverWait(driver, Duration.ofSeconds(5)).until(webDriver -> "Theni".equals(searchBox.getDomProperty("value")));
                 System.out.println("After Robot paste: " + searchBox.getDomProperty("value"));
                 Classic.checkEquals("Theni", searchBox.getDomProperty("value"), "method 2 (Robot paste) filled the box");
             }

@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.robotClassExamples;
+package io.github.logeshlodi.selenium.classic.robot;
 
 import java.awt.AWTException;
 import java.awt.Robot;
@@ -10,12 +10,12 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import com.lodi.selenium.classic.Classic;
-import com.lodi.selenium.classic.NeedsDesktop;
+import io.github.logeshlodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.NeedsDesktop;
 
 /**
  * Scroll with the keyboard's Page Down and Page Up keys through {@code java.awt.Robot}.
- * Topic 9 (scrolling), the keyboard way; compare {@code javascriptExecutorExamples.scrollDownExamples}.
+ * Topic 9 (scrolling), the keyboard way; compare {@code javascript.ScrollWithJavaScriptExample}.
  * Selenium can press the same keys without Robot:
  * {@code new Actions(driver).sendKeys(Keys.PAGE_DOWN).perform()}.
  *
@@ -25,7 +25,7 @@ import com.lodi.selenium.classic.NeedsDesktop;
  * the long page by default; {@code -Dclassic.live=true} opens echoecho.com.
  */
 @NeedsDesktop("java.awt.Robot presses Page Down and Page Up")
-public class scrollDownExamples_usingRobot {
+public class RobotScrollExample {
 
     public static void main(String[] args) throws AWTException {
         if (!Classic.desktopForWholeProgram("Robot's Page Down and Page Up")) {
@@ -43,14 +43,14 @@ public class scrollDownExamples_usingRobot {
             robot.keyPress(KeyEvent.VK_PAGE_DOWN);
             robot.keyRelease(KeyEvent.VK_PAGE_DOWN);
             robot.delay(1000);
-            wait.until(d -> scrollY(js) > 0);
+            wait.until(webDriver -> scrollY(js) > 0);
             System.out.println("After Page Down: " + scrollY(js));
             Classic.check(scrollY(js) > 0, "Page Down scrolled down");
 
             robot.keyPress(KeyEvent.VK_PAGE_UP);
             robot.keyRelease(KeyEvent.VK_PAGE_UP);
             robot.delay(1000);
-            wait.until(d -> scrollY(js) == 0);
+            wait.until(webDriver -> scrollY(js) == 0);
             System.out.println("After Page Up: " + scrollY(js));
             Classic.check(scrollY(js) == 0, "Page Up scrolled back to the top");
         } finally {

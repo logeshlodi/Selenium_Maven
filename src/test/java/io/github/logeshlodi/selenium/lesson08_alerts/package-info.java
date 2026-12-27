@@ -1,2 +1,2 @@
 /** Topic 8: JavaScript alert, confirm and prompt dialogs. */
-package com.lodi.selenium.t08_alerts;
+package io.github.logeshlodi.selenium.lesson08_alerts;

@@ -1,4 +1,4 @@
-package com.lodi.selenium.t11_tables;
+package io.github.logeshlodi.selenium.lesson11_tables;
 
 import java.util.ArrayList;
 import java.util.List;

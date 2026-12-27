@@ -1,10 +1,10 @@
-package com.lodi.selenium.classic.advanceSeleniumExamples;
+package io.github.logeshlodi.selenium.classic.advanced;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.edge.EdgeOptions;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * Open a site with a self-signed certificate in Edge: {@code setAcceptInsecureCerts(true)}.
@@ -14,7 +14,7 @@ import com.lodi.selenium.classic.Classic;
  * ({@link Classic#selfSignedPage()}); the program checks that Edge shows the page itself.
  * {@code -Dclassic.live=true} opens self-signed.badssl.com.
  */
-public class handleUntrustedSSL_Edge {
+public class UntrustedCertificateEdgeExample {
 
     public static void main(String[] args) {
         EdgeOptions edgeOptions = Classic.edgeOptions();

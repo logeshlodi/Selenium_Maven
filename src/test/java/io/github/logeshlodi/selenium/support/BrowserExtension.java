@@ -1,4 +1,4 @@
-package com.lodi.selenium.support;
+package io.github.logeshlodi.selenium.support;
 
 import java.io.IOException;
 import java.nio.file.Files;

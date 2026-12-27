@@ -1,8 +1,8 @@
-package com.lodi.selenium.t01_first_script;
+package io.github.logeshlodi.selenium.lesson01_first_script;
 
 import org.openqa.selenium.WebDriver;
 
-import com.lodi.selenium.support.Browser;
+import io.github.logeshlodi.selenium.support.Browser;
 
 /**
  * Topic 1: the first Selenium script, a plain {@code main} method.
@@ -32,7 +32,7 @@ import com.lodi.selenium.support.Browser;
  * </pre>
  * {@link FirstScriptTest} runs the same steps as a JUnit test against the local practice site.
  */
-public class FirstScript {
+public class FirstScriptExample {
 
     static final String DEFAULT_URL = "https://www.selenium.dev/selenium/web/web-form.html";
     static final String DEFAULT_TITLE = "Web form";

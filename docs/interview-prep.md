@@ -11,7 +11,7 @@ and trade-offs. The code that shows each answer is named in brackets. Official d
 - **B: What is Selenium Manager?** A tool inside Selenium (since 4.6) that finds the installed browser and
   downloads the matching driver. It replaces `System.setProperty("webdriver.chrome.driver", ...)` and WebDriverManager. [`Browser`]
 - **B: `close()` versus `quit()`?** `close()` closes the current window; `quit()` closes all windows and ends the session and driver process. [`WindowsTest`]
-- **I: Why declare `WebDriver driver` and not `ChromeDriver driver`?** Coding to the interface keeps tests browser independent. [`FirstScript`]
+- **I: Why declare `WebDriver driver` and not `ChromeDriver driver`?** Coding to the interface keeps tests browser independent. [`FirstScriptExample`]
 - **I: What are options classes?** `ChromeOptions` and friends: typed capabilities (headless, window size, prefs). They replaced `DesiredCapabilities`. [`Browser`]
 - **A: What happens on `new ChromeDriver()`?** Selenium Manager resolves the driver, Selenium starts it as a
   local service, sends a "new session" request with the capabilities, and gets a session id used by every later command.

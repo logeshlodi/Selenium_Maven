@@ -1,4 +1,4 @@
-package com.lodi.selenium.t20_remote_grid;
+package io.github.logeshlodi.selenium.lesson20_remote_grid;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
@@ -21,7 +21,7 @@ import org.openqa.selenium.remote.RemoteWebDriver;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.lodi.selenium.support.Settings;
+import io.github.logeshlodi.selenium.support.Settings;
 
 /**
  * Topic 20: running the browser on a remote Selenium Grid instead of this machine.

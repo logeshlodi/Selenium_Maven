@@ -1,10 +1,10 @@
-package com.lodi.selenium.classic.seleniumExceptionsExamples;
+package io.github.logeshlodi.selenium.classic.exceptions;
 
 import org.openqa.selenium.NoSuchFrameException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * Exception: {@code NoSuchFrameException}, from switching to a frame index that does not exist
@@ -14,7 +14,7 @@ import com.lodi.selenium.classic.Classic;
  * default; {@code -Dclassic.live=true} opens www.leafground.com/frame.xhtml (Dec 2026: the old
  * {@code pages/frame.html} is gone, so the live run passed without any frames on the page).
  */
-public class NoSuchFrameExceptionExample {
+public class NoSuchFrameExample {
 
     public static void main(String[] args) {
         WebDriver driver = new ChromeDriver(Classic.chromeOptions());

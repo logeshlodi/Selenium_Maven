@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.takesScreenShotExamples;
+package io.github.logeshlodi.selenium.classic.screenshots;
 
 import java.awt.image.BufferedImage;
 import java.io.File;
@@ -12,7 +12,7 @@ import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 import ru.yandex.qatools.ashot.AShot;
 import ru.yandex.qatools.ashot.Screenshot;
@@ -24,7 +24,7 @@ import ru.yandex.qatools.ashot.shooting.ShootingStrategies;
  *
  * <p>AShot's last release (1.5.4) is from 2019 and it is no longer maintained, which is why the
  * tests take full-page screenshots with Firefox's {@code getFullPageScreenshotAs} or Chrome's
- * DevTools instead ({@code t14_screenshots/ScreenshotsTest}). It is kept here as a second way, and
+ * DevTools instead ({@code lesson14_screenshots/ScreenshotsTest}). It is kept here as a second way, and
  * the pom adds it for this program only. {@code takeScreenshot(driver, element)} takes one
  * element. The picture goes to {@code target/classic/screenshots} instead of a {@code D:\} folder.
  *
@@ -32,7 +32,7 @@ import ru.yandex.qatools.ashot.shooting.ShootingStrategies;
  * page. Runs on a local copy of demoqa's alerts page by default ({@code site/classic/demoqa});
  * {@code -Dclassic.live=true} opens demoqa.com.
  */
-public class takesEntireScreen_usingAShot {
+public class FullPageAShotExample {
 
     public static void main(String[] args) throws IOException {
         WebDriver driver = new ChromeDriver(Classic.chromeOptions());
@@ -42,12 +42,12 @@ public class takesEntireScreen_usingAShot {
             Alert simpleAlert = driver.switchTo().alert();
             simpleAlert.accept();
 
-            Screenshot s = new AShot()
+            Screenshot fullPageShot = new AShot()
                     .shootingStrategy(ShootingStrategies.viewportPasting(1000))
                     .takeScreenshot(driver);
             File destination = Classic.outputDir("screenshots")
                     .resolve("TakesFullScreenshot_" + Classic.timestamp() + ".png").toFile();
-            ImageIO.write(s.getImage(), "PNG", destination);
+            ImageIO.write(fullPageShot.getImage(), "PNG", destination);
             System.out.println("Saved " + destination.getAbsolutePath());
 
             BufferedImage saved = Classic.checkPicture(destination);

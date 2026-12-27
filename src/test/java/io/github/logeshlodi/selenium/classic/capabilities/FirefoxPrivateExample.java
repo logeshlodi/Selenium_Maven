@@ -1,10 +1,10 @@
-package com.lodi.selenium.classic.desiredCapabilitiesExamples;
+package io.github.logeshlodi.selenium.classic.capabilities;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.firefox.FirefoxOptions;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * Start Firefox in private browsing. Topic 1 (browser options).
@@ -23,16 +23,16 @@ import com.lodi.selenium.classic.Classic;
  * <p>Checks that the switch is in the options the driver got and that the page opened. Opens a
  * local page by default; {@code -Dclassic.live=true} opens chercher.tech.
  */
-public class firefoxIncognitoExamples {
+public class FirefoxPrivateExample {
 
     public static void main(String[] args) {
-        FirefoxOptions firefoxoptions = Classic.firefoxOptions();
-        firefoxoptions.addArguments("-private");
-        WebDriver driver = new FirefoxDriver(firefoxoptions);
+        FirefoxOptions firefoxOptions = Classic.firefoxOptions();
+        firefoxOptions.addArguments("-private");
+        WebDriver driver = new FirefoxDriver(firefoxOptions);
         try {
             driver.get(Classic.page("classic/index.html", "https://chercher.tech"));
             System.out.println(driver.getTitle());
-            Classic.check(chromeIncognitoExamples.arguments(firefoxoptions).contains("-private"), "Firefox was started with -private");
+            Classic.check(ChromeIncognitoExample.arguments(firefoxOptions).contains("-private"), "Firefox was started with -private");
             Classic.check(!driver.getTitle().isBlank(), "the page opened: " + driver.getTitle());
         } finally {
             driver.quit();

@@ -1,8 +1,8 @@
-package com.lodi.selenium.classic.InterviewQuestions;
+package io.github.logeshlodi.selenium.classic.interview;
 
 import org.openqa.selenium.chrome.ChromeDriver;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * Interview question: get the page title without {@code getTitle()}, through JavaScript.
@@ -12,7 +12,7 @@ import com.lodi.selenium.classic.Classic;
  * both ways give the same title. Runs on a local copy of LetCode's home page by default;
  * {@code -Dclassic.live=true} opens letcode.in.
  */
-public class PrintTitle {
+public class PrintTitleExample {
 
     public static void main(String[] args) {
         ChromeDriver driver = new ChromeDriver(Classic.chromeOptions());

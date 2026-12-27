@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.dragAndDropExamples;
+package io.github.logeshlodi.selenium.classic.actions;
 
 import java.time.Duration;
 
@@ -8,17 +8,17 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.interactions.Actions;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * Drag and drop built from small steps: {@code clickAndHold}, {@code moveToElement},
- * {@code release}. Topic 5 (actions); the same chain {@code t05_actions/ActionsTest} uses.
- * Compare {@link droppableExample_dragAndDrop}, the one-call way.
+ * {@code release}. Topic 5 (actions); the same chain {@code lesson05_actions/ActionsTest} uses.
+ * Compare {@link DragAndDropExample}, the one-call way.
  *
  * <p>Checks that the drop target says "Dropped!". Runs on a local copy of the demo by default ({@code site/classic/jqueryui}, plain JavaScript in
  * an iframe like jQuery UI's); {@code -Dclassic.live=true} opens jqueryui.com.
  */
-public class droppableExample_clickAndHold {
+public class ClickAndHoldDropExample {
 
     public static void main(String[] args) {
         WebDriver driver = new ChromeDriver(Classic.chromeOptions());

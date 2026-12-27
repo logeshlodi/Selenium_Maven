@@ -1,2 +1,2 @@
 /** Topic 15: adding, reading and deleting cookies. */
-package com.lodi.selenium.t15_cookies;
+package io.github.logeshlodi.selenium.lesson15_cookies;

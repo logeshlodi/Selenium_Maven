@@ -1,4 +1,4 @@
-package com.lodi.selenium.t17_page_objects.pages;
+package io.github.logeshlodi.selenium.lesson17_page_objects.pages;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;

@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.waitConceptExamples;
+package io.github.logeshlodi.selenium.classic.waits;
 
 import java.time.Duration;
 
@@ -9,7 +9,7 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * Explicit wait for an alert that appears after a delay: {@code ExpectedConditions.alertIsPresent()}
@@ -19,7 +19,7 @@ import com.lodi.selenium.classic.Classic;
  * <p>Checks the alert's text. Runs on a local copy of LetCode's waits page by default, where the
  * alert comes 2 seconds after the click; {@code -Dclassic.live=true} opens letcode.in.
  */
-public class ExplicitWait_alertIsPresent {
+public class ExplicitWaitAlertIsPresentExample {
 
     public static void main(String[] args) {
         WebDriver driver = new ChromeDriver(Classic.chromeOptions());

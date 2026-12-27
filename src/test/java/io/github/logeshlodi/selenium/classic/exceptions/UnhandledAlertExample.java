@@ -1,11 +1,11 @@
-package com.lodi.selenium.classic.seleniumExceptionsExamples;
+package io.github.logeshlodi.selenium.classic.exceptions;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.UnhandledAlertException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * Exception: {@code UnhandledAlertException}, from clicking on the page while an alert is open.

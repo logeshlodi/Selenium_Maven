@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.dynamicTablesExamples;
+package io.github.logeshlodi.selenium.classic.tables;
 
 import java.time.Duration;
 import java.util.List;
@@ -9,12 +9,12 @@ import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * Read a table's headers, count its rows, and tick the checkbox in the row whose last name is
  * "Chatterjee". Topic 11 (tables), on LetCode's table page. Compare
- * {@link dynamicTable_TestLeaf} and {@code t11_tables/TablesTest}.
+ * {@link WebTableExample} and {@code lesson11_tables/TablesTest}.
  *
  * <p>The laptop's "Pass"/"fail" print is now a check, and the tick is checked too. Runs on a local
  * copy of the page by default ({@code site/classic/letcode}); {@code -Dclassic.live=true} opens letcode.in.
@@ -24,7 +24,7 @@ import com.lodi.selenium.classic.Classic;
  * of the window and clicks again, and clicks with JavaScript if an advert is in the middle too; the
  * local copy has an advert bar at the bottom so both runs meet the same problem.
  */
-public class dynamicTable_letCode {
+public class TableRowCheckboxExample {
 
     public static void main(String[] args) {
         ChromeDriver driver = new ChromeDriver(Classic.chromeOptions());
@@ -36,14 +36,14 @@ public class dynamicTable_letCode {
                 System.out.println(header.getText());
             }
 
-            List<WebElement> allrows = table.findElements(By.cssSelector("tbody tr"));
-            int size = allrows.size();
-            System.out.println("Rows size: " + size);
-            System.out.println(size == 3 ? "Pass" : "fail");
-            Classic.checkEquals(3, size, "the table has three rows");
+            List<WebElement> allRows = table.findElements(By.cssSelector("tbody tr"));
+            int rowCount = allRows.size();
+            System.out.println("Rows size: " + rowCount);
+            System.out.println(rowCount == 3 ? "Pass" : "fail");
+            Classic.checkEquals(3, rowCount, "the table has three rows");
 
             WebElement present = null;
-            for (WebElement row : allrows) {
+            for (WebElement row : allRows) {
                 List<WebElement> cells = row.findElements(By.tagName("td"));
                 String lastName = cells.get(1).getText();
                 System.out.println(lastName);

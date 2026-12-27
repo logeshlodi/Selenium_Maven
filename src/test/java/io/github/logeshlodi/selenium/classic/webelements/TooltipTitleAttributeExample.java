@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.seleniumWebElementExamples;
+package io.github.logeshlodi.selenium.classic.webelements;
 
 import java.time.Duration;
 
@@ -6,12 +6,12 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * Tooltip, way 1: read the text from an attribute, without hovering. The browser's own tooltip
  * (and jQuery UI's) shows the {@code title} attribute. Topic 3 (attributes). Way 2 is
- * {@link tooltipExample_usingActionClass}. {@code getAttribute} became {@code getDomAttribute}.
+ * {@link TooltipHoverExample}. {@code getAttribute} became {@code getDomAttribute}.
  *
  * <p>Checks that the attributes hold the tooltip texts.
  *
@@ -23,7 +23,7 @@ import com.lodi.selenium.classic.Classic;
  * default is a local copy ({@code site/classic/jqueryui/tooltip-default.html}). On a page with
  * Bootstrap 5 the same idea reads {@code data-bs-title} (older Bootstrap: {@code data-original-title}).
  */
-public class tooltipExample_usingTitleAttribute {
+public class TooltipTitleAttributeExample {
 
     public static void main(String[] args) {
         WebDriver driver = new ChromeDriver(Classic.chromeOptions());

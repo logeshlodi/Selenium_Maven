@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.seleniumWebElementExamples;
+package io.github.logeshlodi.selenium.classic.webelements;
 
 import java.time.Duration;
 import java.util.List;
@@ -8,7 +8,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * Check boxes: tick one, read whether one is ticked ({@code isSelected}), untick the ticked
@@ -22,7 +22,7 @@ import com.lodi.selenium.classic.Classic;
  * ({@code -Dclassic.live=true}): one ticked, one not, both named {@code my-check}. The default is a
  * local copy ({@code site/classic/seleniumdev/web-form.html}).
  */
-public class checkBoxExample {
+public class CheckBoxExample {
 
     public static void main(String[] args) {
         WebDriver driver = new ChromeDriver(Classic.chromeOptions());

@@ -1,4 +1,4 @@
-package com.lodi.selenium.t17_page_objects.pages;
+package io.github.logeshlodi.selenium.lesson17_page_objects.pages;
 
 import java.time.Duration;
 
@@ -8,7 +8,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import com.lodi.selenium.t17_page_objects.components.NavBar;
+import io.github.logeshlodi.selenium.lesson17_page_objects.components.NavBar;
 
 /**
  * What every page object shares: the driver, one wait, small helpers and the navigation bar.

@@ -1,2 +1,2 @@
 /** Topic 9: JavascriptExecutor, scrolling and asynchronous scripts. */
-package com.lodi.selenium.t09_javascript;
+package io.github.logeshlodi.selenium.lesson09_javascript;

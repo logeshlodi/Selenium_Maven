@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.robotClassExamples;
+package io.github.logeshlodi.selenium.classic.robot;
 
 import java.awt.AWTException;
 import java.awt.Robot;
@@ -13,8 +13,8 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.firefox.FirefoxDriver;
 
-import com.lodi.selenium.classic.Classic;
-import com.lodi.selenium.classic.NeedsDesktop;
+import io.github.logeshlodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.NeedsDesktop;
 
 /**
  * Move and click the real mouse with {@code java.awt.Robot}, for things outside the page that
@@ -38,7 +38,7 @@ import com.lodi.selenium.classic.NeedsDesktop;
  * program itself, so the check works on both.
  */
 @NeedsDesktop("java.awt.Robot moves and clicks the mouse")
-public class RobotMouseEvent {
+public class RobotMouseClickExample {
 
     public static void main(String[] args) throws AWTException {
         if (!Classic.desktopForWholeProgram("Robot's mouse click")) {
@@ -48,9 +48,9 @@ public class RobotMouseEvent {
         try {
             driver.manage().window().maximize();
             driver.get(Classic.page("classic/leafground/input.html", "https://www.leafground.com/input.xhtml"));
-            WebElement webElement = driver.findElement(
+            WebElement emailField = driver.findElement(
                     By.xpath("//h5[starts-with(normalize-space(),'Type email and Tab')]/following::input[1]"));
-            webElement.sendKeys("ENTER");
+            emailField.sendKeys("ENTER");
             Robot robot = new Robot();
 
             // 1. The size of the browser window. Dimension holds a width and a height.
@@ -71,20 +71,20 @@ public class RobotMouseEvent {
                             + "const top = window.mozInnerScreenY !== undefined ? window.mozInnerScreenY"
                             + " : window.screenY + window.outerHeight - window.innerHeight;"
                             + "return [Math.round(left + r.left + r.width / 2), Math.round(top + r.top + r.height / 2)];",
-                    webElement);
-            int x = point.get(0).intValue();
-            int y = point.get(1).intValue();
+                    emailField);
+            int screenX = point.get(0).intValue();
+            int screenY = point.get(1).intValue();
             // Count real mouse presses on the field, so the program can check that Robot's click
             // got there (works on the live page too, which has no such counter of its own)
             js.executeScript("const f = arguments[0]; f.dataset.mouseDowns = '0';"
                     + "f.addEventListener('mousedown', () => { f.dataset.mouseDowns = String(Number(f.dataset.mouseDowns) + 1); });",
-                    webElement);
+                    emailField);
 
             // 3. Move there and click the left mouse button
-            robot.mouseMove(x, y);
+            robot.mouseMove(screenX, screenY);
             robot.mousePress(InputEvent.BUTTON1_DOWN_MASK);
             robot.mouseRelease(InputEvent.BUTTON1_DOWN_MASK);
-            System.out.println("Clicked at " + x + ", " + y);
+            System.out.println("Clicked at " + screenX + ", " + screenY);
             robot.delay(1000);
 
             // 4. Press Enter, as the laptop did to close the pop-up
@@ -93,8 +93,8 @@ public class RobotMouseEvent {
             System.out.println("Pressed Enter");
             robot.delay(500);
 
-            Classic.check(!"0".equals(webElement.getDomAttribute("data-mouse-downs")),
-                    "Robot's click reached the e-mail field at " + x + ", " + y);
+            Classic.check(!"0".equals(emailField.getDomAttribute("data-mouse-downs")),
+                    "Robot's click reached the e-mail field at " + screenX + ", " + screenY);
         } finally {
             driver.quit();
         }

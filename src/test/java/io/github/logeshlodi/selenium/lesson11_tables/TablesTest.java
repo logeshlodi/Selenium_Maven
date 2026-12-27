@@ -1,4 +1,4 @@
-package com.lodi.selenium.t11_tables;
+package io.github.logeshlodi.selenium.lesson11_tables;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -12,8 +12,8 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 
-import com.lodi.selenium.support.BrowserTest;
-import com.lodi.selenium.support.PracticeSite;
+import io.github.logeshlodi.selenium.support.BrowserTest;
+import io.github.logeshlodi.selenium.support.PracticeSite;
 
 /**
  * Topic 11: web tables. Read cells, find a row by its content, act on a button in that row,
@@ -57,7 +57,7 @@ class TablesTest {
     @Test
     @DisplayName("click the button in the row of one person")
     void actionInRow() {
-        WebElement row = table.rowElement(r -> r.get("Name").equals("Meena"));
+        WebElement row = table.rowElement(rowValues -> rowValues.get("Name").equals("Meena"));
         row.findElement(By.cssSelector("button.edit")).click();
 
         assertThat(driver.findElement(By.id("edit-result")).getText()).isEqualTo("Editing Meena");
@@ -68,7 +68,7 @@ class TablesTest {
     void sorting() {
         driver.findElement(By.id("sort-salary")).click();
 
-        List<Integer> salaries = table.rows().stream().map(r -> Integer.parseInt(r.get("Salary"))).toList();
+        List<Integer> salaries = table.rows().stream().map(rowValues -> Integer.parseInt(rowValues.get("Salary"))).toList();
         assertThat(salaries).isSorted();
     }
 }

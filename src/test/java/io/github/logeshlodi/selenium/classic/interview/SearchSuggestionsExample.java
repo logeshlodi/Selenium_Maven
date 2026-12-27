@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.InterviewQuestions;
+package io.github.logeshlodi.selenium.classic.interview;
 
 import java.time.Duration;
 import java.util.List;
@@ -10,15 +10,15 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * Interview question: type into a search box, read the auto-suggestions and click the one that
- * contains a word. Topics 2 (findElements) and 4 (waits). The class keeps the laptop's name.
+ * contains a word. Topics 2 (findElements) and 4 (waits). (Laptop name: {@code GetGoogleSuggestions}.)
  *
  * <p>Changed for Selenium 4: {@code Thread.sleep(5000)} became an explicit wait for the
  * suggestion list, and the browser quits in {@code finally}. The tested way to read a list is
- * {@code t02_locators/LocatorsTest}. Checks that clicking the suggestion opened its article.
+ * {@code lesson02_locators/LocatorsTest}. Checks that clicking the suggestion opened its article.
  *
  * <p>Dec 2026: Google now shows a bot check ("unusual traffic") to the browser in CI, so the live
  * run never reached the page. The program now uses another search page that has the same parts
@@ -27,7 +27,7 @@ import com.lodi.selenium.classic.Classic;
  * The programs that only open Google's home page still pass there and keep it.
  * Its suggestions are article titles, so the program clicks the first one with "season" in it.
  */
-public class GetGoogleSuggestions {
+public class SearchSuggestionsExample {
 
     public static void main(String[] args) {
         WebDriver driver = new ChromeDriver(Classic.chromeOptions());
@@ -44,12 +44,12 @@ public class GetGoogleSuggestions {
             Classic.check(!searchSuggestions.isEmpty(), "the search box shows suggestions while typing");
 
             String clicked = null;
-            for (WebElement webElement : searchSuggestions) {
-                String text = webElement.getText();
+            for (WebElement suggestion : searchSuggestions) {
+                String text = suggestion.getText();
                 System.out.println(text);
                 if (text.contains("season")) {
                     clicked = text;
-                    webElement.click();
+                    suggestion.click();
                     break;
                 }
             }

@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.windowHandlingExamples;
+package io.github.logeshlodi.selenium.classic.windows;
 
 import java.time.Duration;
 import java.util.Iterator;
@@ -9,7 +9,7 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * Close every pop-up window except the main one: loop over {@code getWindowHandles()} with an
@@ -20,9 +20,9 @@ import com.lodi.selenium.classic.Classic;
  * so the program runs on a local copy that opens two pop-ups when it loads
  * ({@code site/classic/naukri}), waits for them, and checks that only the parent window is left.
  * {@code -Dclassic.live=true} opens naukri.com, where the loop may find only the parent window.
- * {@code t07_windows/WindowsTest} opens its own windows on the local practice site.
+ * {@code lesson07_windows/WindowsTest} opens its own windows on the local practice site.
  */
-public class windowHandling_LearnAutomation {
+public class CloseChildWindowsExample {
 
     public static void main(String[] args) {
         WebDriver driver = new ChromeDriver(Classic.chromeOptions());
@@ -38,11 +38,11 @@ public class windowHandling_LearnAutomation {
             System.out.println("Parent Window : " + parent);
 
             // The handles of all windows this driver opened
-            Set<String> s1 = driver.getWindowHandles();
-            Iterator<String> i1 = s1.iterator();
+            Set<String> windowHandles = driver.getWindowHandles();
+            Iterator<String> handleIterator = windowHandles.iterator();
             int closed = 0;
-            while (i1.hasNext()) {
-                String childWindow = i1.next();
+            while (handleIterator.hasNext()) {
+                String childWindow = handleIterator.next();
                 System.out.println("Child Windows in Iterator : " + childWindow);
                 // Close every window that is not the parent
                 if (!parent.equals(childWindow)) {

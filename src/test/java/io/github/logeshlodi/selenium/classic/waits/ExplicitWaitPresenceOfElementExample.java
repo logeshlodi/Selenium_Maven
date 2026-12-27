@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.waitConceptExamples;
+package io.github.logeshlodi.selenium.classic.waits;
 
 import java.time.Duration;
 
@@ -9,7 +9,7 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * Explicit waits for an element that is added to the page later: {@code textToBe} and
@@ -23,7 +23,7 @@ import com.lodi.selenium.classic.Classic;
  * ({@code -Dclassic.live=true}): after "Start", "Hello World!" is added to the page 5 seconds
  * later. The default is a local copy ({@code site/classic/theinternet/dynamic_loading}).
  */
-public class ExplicitWait_presenceOfElementLocated {
+public class ExplicitWaitPresenceOfElementExample {
 
     public static void main(String[] args) {
         WebDriver driver = new ChromeDriver(Classic.chromeOptions());

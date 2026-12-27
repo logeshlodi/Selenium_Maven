@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.InterviewQuestions;
+package io.github.logeshlodi.selenium.classic.interview;
 
 import java.time.Duration;
 import java.util.List;
@@ -11,7 +11,7 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * Interview question: search and print the result links. Topics 2 (findElements, XPath axes)
@@ -29,7 +29,7 @@ import com.lodi.selenium.classic.Classic;
  * keeps the laptop's idea (from the results area, follow down to each result's heading and link),
  * with Wikipedia's names.
  */
-public class SearchResultLinks {
+public class SearchResultLinksExample {
 
     public static void main(String[] args) {
         WebDriver driver = new ChromeDriver(Classic.chromeOptions());

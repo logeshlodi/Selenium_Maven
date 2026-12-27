@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.calendarExamples;
+package io.github.logeshlodi.selenium.classic.calendars;
 
 import java.time.Duration;
 import java.time.LocalDate;
@@ -13,7 +13,7 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * Pick a date in a multi-month jQuery UI date picker by clicking: read the month titles, click
@@ -32,9 +32,9 @@ import com.lodi.selenium.classic.Classic;
  * ({@code -Dclassic.live=true}), with the same markup the laptop's XPaths were written for
  * ({@code #ui-datepicker-div}, {@code .ui-datepicker-group}, {@code .ui-datepicker-title},
  * {@code a[@title='Next']}). The default is a local copy ({@code site/classic/jqueryui}).
- * {@code t12_forms/FormsTest} fills an {@code <input type=date>} on the local practice site.
+ * {@code lesson12_forms/FormsTest} fills an {@code <input type=date>} on the local practice site.
  */
-public class handleCalendar_clickDatePicker {
+public class DatePickerClickExample {
 
     static WebDriver driver;
     static WebDriverWait wait;
@@ -55,9 +55,9 @@ public class handleCalendar_clickDatePicker {
             // For example "23 April 2027"
             LocalDate wanted = LocalDate.now().plusMonths(4);
             String departDate = wanted.format(DateTimeFormatter.ofPattern("d MMMM yyyy", Locale.ENGLISH));
-            String[] departDateArr = departDate.split(" ");
-            String monthYear = departDateArr[1] + " " + departDateArr[2];
-            String day = departDateArr[0];
+            String[] departDateParts = departDate.split(" ");
+            String monthYear = departDateParts[1] + " " + departDateParts[2];
+            String day = departDateParts[0];
             selectDate(monthYear, day);
 
             String picked = dateField.getDomProperty("value");
@@ -81,9 +81,9 @@ public class handleCalendar_clickDatePicker {
                     List<WebElement> days = driver.findElements(By.xpath(
                             "//div[@id='ui-datepicker-div']//div[contains(@class,'ui-datepicker-group')][" + (i + 1)
                                     + "]/table/tbody/tr/td/a"));
-                    for (WebElement d : days) {
-                        if (d.getText().equals(day)) {
-                            d.click();
+                    for (WebElement dayCell : days) {
+                        if (dayCell.getText().equals(day)) {
+                            dayCell.click();
                             return;
                         }
                     }

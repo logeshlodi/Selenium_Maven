@@ -1,4 +1,4 @@
-package com.lodi.selenium.t09_javascript;
+package io.github.logeshlodi.selenium.lesson09_javascript;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -15,8 +15,8 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import com.lodi.selenium.support.BrowserTest;
-import com.lodi.selenium.support.PracticeSite;
+import io.github.logeshlodi.selenium.support.BrowserTest;
+import io.github.logeshlodi.selenium.support.PracticeSite;
 
 /**
  * Topic 9: running JavaScript in the page with {@link JavascriptExecutor}.
@@ -82,7 +82,7 @@ class JavaScriptExecutorTest {
         new Actions(driver).scrollByAmount(0, button.getRect().getY()).perform();
 
         // A wheel scroll can finish a moment after perform() returns, so wait for the result.
-        Boolean inView = new WebDriverWait(driver, Duration.ofSeconds(3)).until(d -> isInViewport(button));
+        Boolean inView = new WebDriverWait(driver, Duration.ofSeconds(3)).until(webDriver -> isInViewport(button));
         assertThat(inView).isTrue();
     }
 

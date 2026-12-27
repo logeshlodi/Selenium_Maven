@@ -1,4 +1,4 @@
-package com.lodi.selenium.t01_first_script;
+package io.github.logeshlodi.selenium.lesson01_first_script;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -7,8 +7,8 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.WebDriver;
 
-import com.lodi.selenium.support.BrowserTest;
-import com.lodi.selenium.support.PracticeSite;
+import io.github.logeshlodi.selenium.support.BrowserTest;
+import io.github.logeshlodi.selenium.support.PracticeSite;
 
 /**
  * Topic 1 as a test. A {@code main} method prints "Passed" or "Failed" and a person reads it;
@@ -24,7 +24,7 @@ class FirstScriptTest {
     @Tag("smoke")
     @DisplayName("reads the title, URL and source of a page")
     void readsTitleUrlAndSource(WebDriver driver, PracticeSite site) {
-        boolean passed = FirstScript.run(driver, site.url("welcome.html"), "Welcome: Practice Travels");
+        boolean passed = FirstScriptExample.run(driver, site.url("welcome.html"), "Welcome: Practice Travels");
 
         assertThat(passed).as("title matches").isTrue();
         assertThat(driver.getCurrentUrl()).endsWith("/welcome.html");
@@ -34,6 +34,6 @@ class FirstScriptTest {
     @Test
     @DisplayName("reports a wrong title as a failure")
     void reportsWrongTitle(WebDriver driver, PracticeSite site) {
-        assertThat(FirstScript.run(driver, site.url("welcome.html"), "Welcome: Mercury Tours")).isFalse();
+        assertThat(FirstScriptExample.run(driver, site.url("welcome.html"), "Welcome: Mercury Tours")).isFalse();
     }
 }

@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.InterviewQuestions;
+package io.github.logeshlodi.selenium.classic.interview;
 
 import java.awt.AWTException;
 import java.awt.Robot;
@@ -14,8 +14,8 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import com.lodi.selenium.classic.Classic;
-import com.lodi.selenium.classic.NeedsDesktop;
+import io.github.logeshlodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.NeedsDesktop;
 
 /**
  * Different ways to press Enter in a search box. Topics 5 (keyboard) and 12 (forms).
@@ -34,7 +34,7 @@ import com.lodi.selenium.classic.NeedsDesktop;
  * opens Google itself.
  */
 @NeedsDesktop("method 4 presses Enter with java.awt.Robot")
-public class differentWays_GoogleSearch {
+public class WaysToPressEnterExample {
 
     public static void main(String[] args) throws AWTException {
         List<Integer> methods = args.length > 0 ? List.of(Integer.parseInt(args[0])) : List.of(1, 2, 3, 4);

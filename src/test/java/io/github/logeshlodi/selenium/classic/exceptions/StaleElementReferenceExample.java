@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.seleniumExceptionsExamples;
+package io.github.logeshlodi.selenium.classic.exceptions;
 
 import java.time.Duration;
 
@@ -12,7 +12,7 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * Exception: {@code StaleElementReferenceException}, from using an element found on a page that
@@ -42,7 +42,7 @@ public class StaleElementReferenceExample {
             WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
             wait.until(ExpectedConditions.stalenessOf(searchBox));
             wait.until(ExpectedConditions.titleContains("Agni"));
-            wait.until(d -> "complete".equals(((JavascriptExecutor) d).executeScript("return document.readyState")));
+            wait.until(webDriver -> "complete".equals(((JavascriptExecutor) webDriver).executeScript("return document.readyState")));
             try {
                 searchBox.clear();
             } catch (StaleElementReferenceException e) {

@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.waitConceptExamples;
+package io.github.logeshlodi.selenium.classic.waits;
 
 import java.time.Duration;
 import java.util.Map;
@@ -12,13 +12,13 @@ import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.support.ui.FluentWait;
 import org.openqa.selenium.support.ui.Wait;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * Fluent wait after a login: a timeout, a polling interval and an exception to ignore, then a
  * function that returns the element once it is there. Topic 4 (waits).
  *
- * <p>The anonymous {@code Function} class became a lambda. {@code t04_waits/WaitsTest} has the
+ * <p>The anonymous {@code Function} class became a lambda. {@code lesson04_waits/WaitsTest} has the
  * tested fluent wait.
  *
  * <p>Dec 2026: the PHPTravels demo changed its login page again (no {@code name="username"}), and
@@ -53,13 +53,13 @@ public class FluentWaitExample {
                     .withTimeout(Duration.ofSeconds(30))
                     .pollingEvery(Duration.ofSeconds(1))
                     .ignoring(NoSuchElementException.class);
-            WebElement logout = wait.until(d -> d.findElement(By.xpath("//a[contains(normalize-space(),'Logout')]")));
+            WebElement logout = wait.until(webDriver -> webDriver.findElement(By.xpath("//a[contains(normalize-space(),'Logout')]")));
             String message = driver.findElement(By.id("flash")).getText();
             System.out.println("Message : " + message);
             Classic.check(message.contains("You logged into a secure area!"), "the login worked: " + message);
             logout.click();
             // The same fluent wait: the login page loads after the click
-            WebElement loginForm = wait.until(d -> d.findElement(By.id("login")));
+            WebElement loginForm = wait.until(webDriver -> webDriver.findElement(By.id("login")));
             Classic.check(loginForm.isDisplayed(), "Logout went back to the login page");
         } finally {
             driver.quit();

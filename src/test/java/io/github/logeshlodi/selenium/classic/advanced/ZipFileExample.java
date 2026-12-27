@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.advanceSeleniumExamples;
+package io.github.logeshlodi.selenium.classic.advanced;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -8,7 +8,7 @@ import java.util.Base64;
 
 import org.openqa.selenium.io.Zip;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * Zip and unzip a folder with Selenium's own {@code org.openqa.selenium.io.Zip} class (the
@@ -21,7 +21,7 @@ import com.lodi.selenium.classic.Classic;
  * another folder, and checks that both files came back unchanged. Pass
  * {@code -Dzip.file=<path to a .zip>} to unzip one of your own instead.
  */
-public class zipFileExamples {
+public class ZipFileExample {
 
     public static void main(String[] args) throws IOException {
         Path work = Classic.outputDir("zip");

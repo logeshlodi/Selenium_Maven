@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.waitConceptExamples;
+package io.github.logeshlodi.selenium.classic.waits;
 
 import java.time.Duration;
 
@@ -9,12 +9,12 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * Explicit wait until a button's text changes ({@code textToBe}), then use what it changed.
  * Topic 4 (waits). Waiting for an alert ({@code alertIsPresent()}, which replaced the laptop's
- * one-second sleep) is shown in {@link ExplicitWait_alertIsPresent}.
+ * one-second sleep) is shown in {@link ExplicitWaitAlertIsPresentExample}.
  *
  * <p>Checks that the wait ended and the field can be typed into.
  *
@@ -24,7 +24,7 @@ import com.lodi.selenium.classic.Classic;
  * turns into "Disable" 3 seconds after the click, and the text field next to it is enabled. The
  * default is a local copy ({@code site/classic/theinternet}).
  */
-public class ExplicitWait_textToBe {
+public class ExplicitWaitTextToBeExample {
 
     public static void main(String[] args) {
         WebDriver driver = new ChromeDriver(Classic.chromeOptions());

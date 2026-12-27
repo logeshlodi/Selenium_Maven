@@ -1,17 +1,17 @@
-package com.lodi.selenium.classic.InterviewQuestions;
+package io.github.logeshlodi.selenium.classic.interview;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * Interview question: highlight (flash) an element with JavaScript, as frameworks do before a
  * screenshot. Topic 9 (JavaScript executor).
  *
  * <p>{@code ChromeDriver} itself has {@code executeScript}, so no cast to
- * {@code JavascriptExecutor} is needed here; {@code t09_javascript/JavaScriptExecutorTest} shows
+ * {@code JavascriptExecutor} is needed here; {@code lesson09_javascript/JavaScriptExecutorTest} shows
  * the cast that works with every browser. The short pauses are the flashing effect itself, not a
  * wait for the page, so they stay. Checks the style the last flash left on the search button.
  *
@@ -20,7 +20,7 @@ import com.lodi.selenium.classic.Classic;
  * {@code www.wikipedia.org} ({@code -Dclassic.live=true}), or of its local copy
  * ({@code site/classic/wikipedia}, the default).
  */
-public class HighLight {
+public class HighlightElementExample {
 
     public static void main(String[] args) throws InterruptedException {
         ChromeDriver driver = new ChromeDriver(Classic.chromeOptions());

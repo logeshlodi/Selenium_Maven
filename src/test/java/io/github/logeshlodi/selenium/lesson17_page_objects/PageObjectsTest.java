@@ -1,4 +1,4 @@
-package com.lodi.selenium.t17_page_objects;
+package io.github.logeshlodi.selenium.lesson17_page_objects;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -7,11 +7,11 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.WebDriver;
 
-import com.lodi.selenium.support.BrowserTest;
-import com.lodi.selenium.support.PracticeSite;
-import com.lodi.selenium.t17_page_objects.pages.LoginPage;
-import com.lodi.selenium.t17_page_objects.pages.PageFactoryLoginPage;
-import com.lodi.selenium.t17_page_objects.pages.SecureAreaPage;
+import io.github.logeshlodi.selenium.support.BrowserTest;
+import io.github.logeshlodi.selenium.support.PracticeSite;
+import io.github.logeshlodi.selenium.lesson17_page_objects.pages.LoginPage;
+import io.github.logeshlodi.selenium.lesson17_page_objects.pages.PageFactoryLoginPage;
+import io.github.logeshlodi.selenium.lesson17_page_objects.pages.SecureAreaPage;
 
 /**
  * Topic 17: Page Object Model, Page Components and a fluent API.

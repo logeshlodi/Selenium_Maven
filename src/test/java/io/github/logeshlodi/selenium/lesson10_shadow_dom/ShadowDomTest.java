@@ -1,4 +1,4 @@
-package com.lodi.selenium.t10_shadow_dom;
+package io.github.logeshlodi.selenium.lesson10_shadow_dom;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -9,8 +9,8 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.SearchContext;
 import org.openqa.selenium.WebDriver;
 
-import com.lodi.selenium.support.BrowserTest;
-import com.lodi.selenium.support.PracticeSite;
+import io.github.logeshlodi.selenium.support.BrowserTest;
+import io.github.logeshlodi.selenium.support.PracticeSite;
 
 /**
  * Topic 10: Shadow DOM. Web components (Salesforce Lightning, many design systems) keep their

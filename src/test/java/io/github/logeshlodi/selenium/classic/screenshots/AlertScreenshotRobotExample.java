@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.takesScreenShotExamples;
+package io.github.logeshlodi.selenium.classic.screenshots;
 
 import java.awt.AWTException;
 import java.awt.Dimension;
@@ -16,8 +16,8 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 
-import com.lodi.selenium.classic.Classic;
-import com.lodi.selenium.classic.NeedsDesktop;
+import io.github.logeshlodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.NeedsDesktop;
 
 /**
  * Screenshot while an alert is open. Selenium cannot take one then (the alert blocks every
@@ -31,7 +31,7 @@ import com.lodi.selenium.classic.NeedsDesktop;
  * of demoqa's alerts page by default; {@code -Dclassic.live=true} opens demoqa.com.
  */
 @NeedsDesktop("java.awt.Robot captures the screen")
-public class takesScreenShotwithAlert_usingRobot {
+public class AlertScreenshotRobotExample {
 
     public static void main(String[] args) throws IOException, AWTException {
         if (!Classic.desktopForWholeProgram("Robot's screen capture")) {

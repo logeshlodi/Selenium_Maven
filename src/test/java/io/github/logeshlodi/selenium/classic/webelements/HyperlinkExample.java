@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.seleniumWebElementExamples;
+package io.github.logeshlodi.selenium.classic.webelements;
 
 import java.time.Duration;
 import java.util.List;
@@ -8,7 +8,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * Links: click by partial link text, read where a link goes ({@code href}), spot a broken link
@@ -26,7 +26,7 @@ import com.lodi.selenium.classic.Classic;
  * link texts ("Go to Dashboard", "Find the URL without clicking me.", "Broken?"). The default is a
  * local copy ({@code site/classic/leafground/link.html}).
  */
-public class hyperLinkExamples {
+public class HyperlinkExample {
 
     public static void main(String[] args) {
         WebDriver driver = new ChromeDriver(Classic.chromeOptions());
@@ -42,8 +42,8 @@ public class hyperLinkExamples {
             driver.navigate().back();
 
             // Where the link goes, without clicking it
-            WebElement wheretogo = driver.findElement(By.partialLinkText("without clicking me"));
-            String href = wheretogo.getDomAttribute("href");
+            WebElement whereToGoLink = driver.findElement(By.partialLinkText("without clicking me"));
+            String href = whereToGoLink.getDomAttribute("href");
             System.out.println(href);
             Classic.check(href != null && href.contains("grid"), "the link says where it goes: " + href);
 

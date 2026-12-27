@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.advanceSeleniumExamples;
+package io.github.logeshlodi.selenium.classic.advanced;
 
 import java.awt.AWTException;
 import java.awt.Robot;
@@ -18,8 +18,8 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import com.lodi.selenium.classic.Classic;
-import com.lodi.selenium.classic.NeedsDesktop;
+import io.github.logeshlodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.NeedsDesktop;
 
 /**
  * Upload a file through the operating system's file dialog with {@code java.awt.Robot}: click
@@ -27,7 +27,7 @@ import com.lodi.selenium.classic.NeedsDesktop;
  *
  * <p>This is the older way, kept as a second approach. It needs a desktop, a visible browser and
  * exact timing: without a desktop the program prints "Skipped" and stops; CI runs it on a virtual
- * screen. The tested way, {@code t13_files/FileUploadDownloadTest}, types the path into the
+ * screen. The tested way, {@code lesson13_files/FileUploadDownloadTest}, types the path into the
  * {@code <input type=file>} with {@code sendKeys} and never opens the dialog.
  *
  * <p>Changed: the file is no longer {@code C:\Users\<user>\Downloads\testleaf.xlsx}; the program
@@ -42,7 +42,7 @@ import com.lodi.selenium.classic.NeedsDesktop;
  * and does not press Upload, so no file of yours is sent to a public site.
  */
 @NeedsDesktop("java.awt.Robot types into the operating system's file dialog")
-public class fileUploadExamples {
+public class FileUploadRobotExample {
 
     public static void main(String[] args) throws AWTException, IOException {
         if (!Classic.desktopForWholeProgram("the operating system's file dialog")) {
@@ -52,8 +52,8 @@ public class fileUploadExamples {
         Path file = configured != null && !configured.isBlank()
                 ? Path.of(configured)
                 : Files.writeString(Classic.outputDir("upload").resolve("upload-me.txt"), "Uploaded with java.awt.Robot\n");
-        String os = System.getProperty("os.name").toLowerCase(Locale.ROOT);
-        int control = os.contains("mac") ? KeyEvent.VK_META : KeyEvent.VK_CONTROL;
+        String osName = System.getProperty("os.name").toLowerCase(Locale.ROOT);
+        int control = osName.contains("mac") ? KeyEvent.VK_META : KeyEvent.VK_CONTROL;
 
         WebDriver driver = new ChromeDriver(Classic.chromeOptions());
         try {
@@ -72,7 +72,7 @@ public class fileUploadExamples {
             // Paste the path and press Enter to upload the file
             Robot robot = new Robot();
             robot.delay(2000); // give the dialog time to open
-            if (os.contains("linux")) {
+            if (osName.contains("linux")) {
                 press(robot, control, KeyEvent.VK_L); // GTK: open the "type a file name" box
                 robot.delay(500);
             }
@@ -85,7 +85,7 @@ public class fileUploadExamples {
             // The field now holds the file; browsers show it as C:\fakepath\<name>
             String name = file.getFileName().toString();
             new WebDriverWait(driver, Duration.ofSeconds(10))
-                    .until(d -> String.valueOf(fileUpload.getDomProperty("value")).endsWith(name));
+                    .until(webDriver -> String.valueOf(fileUpload.getDomProperty("value")).endsWith(name));
             System.out.println("Chosen: " + fileUpload.getDomProperty("value"));
             Classic.check(String.valueOf(fileUpload.getDomProperty("value")).endsWith(name), "the file field received " + name);
         } finally {

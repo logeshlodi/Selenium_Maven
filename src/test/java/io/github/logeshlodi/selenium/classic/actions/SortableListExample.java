@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.dragAndDropExamples;
+package io.github.logeshlodi.selenium.classic.actions;
 
 import java.time.Duration;
 import java.util.List;
@@ -9,7 +9,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.interactions.Actions;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * Reorder a sortable list: hold item 2, move it over item 1, release. Topic 5 (actions).
@@ -18,7 +18,7 @@ import com.lodi.selenium.classic.Classic;
  * <p>Checks that item 2 is now first. Runs on a local copy of the demo by default ({@code site/classic/jqueryui}, plain JavaScript in
  * an iframe like jQuery UI's); {@code -Dclassic.live=true} opens jqueryui.com.
  */
-public class sortableExample {
+public class SortableListExample {
 
     public static void main(String[] args) {
         WebDriver driver = new ChromeDriver(Classic.chromeOptions());

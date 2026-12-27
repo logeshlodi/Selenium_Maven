@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.waitConceptExamples;
+package io.github.logeshlodi.selenium.classic.waits;
 
 import java.time.Duration;
 
@@ -9,7 +9,7 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * Explicit waits for an element to disappear ({@code invisibilityOf}) and a text to appear
@@ -23,7 +23,7 @@ import com.lodi.selenium.classic.Classic;
  * "It's gone!". {@code invisibilityOf} also counts an element that was taken out of the page.
  * The default is a local copy ({@code site/classic/theinternet}).
  */
-public class ExplicitWait_invisibilityOf {
+public class ExplicitWaitInvisibilityOfExample {
 
     public static void main(String[] args) {
         WebDriver driver = new ChromeDriver(Classic.chromeOptions());
@@ -40,11 +40,11 @@ public class ExplicitWait_invisibilityOf {
 
             String text = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("message"))).getText();
             System.out.println("Text that Appear :  " + text);
-            boolean same = "It's gone!".equalsIgnoreCase(text);
-            if (same) {
+            boolean expectedTextShown = "It's gone!".equalsIgnoreCase(text);
+            if (expectedTextShown) {
                 System.out.println("Both are Same");
             }
-            Classic.check(same, "the text that appeared is the expected one");
+            Classic.check(expectedTextShown, "the text that appeared is the expected one");
         } finally {
             driver.quit();
         }

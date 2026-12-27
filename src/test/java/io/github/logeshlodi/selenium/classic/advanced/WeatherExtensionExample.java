@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.advanceSeleniumExamples;
+package io.github.logeshlodi.selenium.classic.advanced;
 
 import java.nio.file.Path;
 import java.time.Duration;
@@ -12,7 +12,7 @@ import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * Test a Chrome extension: load a {@code .crx} file with {@code ChromeOptions.addExtensions},
@@ -21,23 +21,23 @@ import com.lodi.selenium.classic.Classic;
  *
  * <p>The {@code .crx} file is a third-party weather extension and is not in the repository.
  * Download it yourself and pass its path:
- * {@code -Dextension.weather=Extension/AutomateWeatherApp.crx}. Without it the program says so
+ * {@code -Dextension.weather=Extension/WeatherExtensionExample.crx}. Without it the program says so
  * and stops. The extension id in the address belongs to that extension. Chrome loads extensions
  * only with a visible window (or {@code --headless=new}). The {@code Thread.sleep} calls became
  * explicit waits. Without the file the program prints "Skipped: needs ..." (CI has no such file),
  * and with it it checks that the extension shows the searched location.
  */
-public class AutomateWeatherApp {
+public class WeatherExtensionExample {
 
     public static void main(String[] args) {
         Optional<Path> crx = Classic.fileFromProperty("extension.weather", "the weather extension (.crx)");
         if (crx.isEmpty()) {
             return;
         }
-        ChromeOptions op = Classic.chromeOptions();
-        op.addExtensions(crx.get().toFile());
+        ChromeOptions chromeOptions = Classic.chromeOptions();
+        chromeOptions.addExtensions(crx.get().toFile());
 
-        ChromeDriver driver = new ChromeDriver(op);
+        ChromeDriver driver = new ChromeDriver(chromeOptions);
         try {
             WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
             driver.get("chrome-extension://ngeokhpbgoadbpdpnplcminbjhdecjeb/popup.html");

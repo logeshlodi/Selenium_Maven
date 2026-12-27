@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.seleniumWebElementExamples;
+package io.github.logeshlodi.selenium.classic.webelements;
 
 import java.time.Duration;
 
@@ -13,13 +13,13 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * Every kind of alert: accept a simple alert, dismiss a confirm box, type into a prompt, read a
  * multi-line alert, and close a modal window, which is part of the page (an HTML dialog like
  * LeafGround's old "sweet alert"), not a browser alert, so it is clicked like any element.
- * Topic 8 (alerts). {@code t08_alerts/AlertsTest} waits with
+ * Topic 8 (alerts). {@code lesson08_alerts/AlertsTest} waits with
  * {@code ExpectedConditions.alertIsPresent()} first, as this program does now too.
  *
  * <p>Each step is checked: the alert texts, what the page says after the confirm and the prompt,
@@ -32,7 +32,7 @@ import com.lodi.selenium.classic.Classic;
  * or their local copies in {@code site/classic/theinternet} (the default). That site has no
  * multi-line alert, so the program opens one itself with JavaScript, which also shows how.
  */
-public class alertExamples {
+public class AlertExample {
 
     public static void main(String[] args) {
         WebDriver driver = new ChromeDriver(Classic.chromeOptions());
@@ -77,11 +77,11 @@ public class alertExamples {
             new WebDriverWait(driver, Duration.ofSeconds(10))
                     .ignoring(ElementClickInterceptedException.class)
                     .ignoring(ElementNotInteractableException.class)
-                    .until(d -> {
+                    .until(webDriver -> {
                 if (!modal.isDisplayed()) {
                     return true;
                 }
-                d.findElement(close).click();
+                webDriver.findElement(close).click();
                 return !modal.isDisplayed();
             });
             Classic.check(!modal.isDisplayed(), "Close closed the modal window");

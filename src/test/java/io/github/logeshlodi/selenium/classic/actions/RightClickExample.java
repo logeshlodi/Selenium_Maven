@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.dragAndDropExamples;
+package io.github.logeshlodi.selenium.classic.actions;
 
 import java.time.Duration;
 
@@ -10,7 +10,7 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * Right-click with {@code Actions.contextClick} and read the alert the page opens for it.
@@ -24,7 +24,7 @@ import com.lodi.selenium.classic.Classic;
  * {@code the-internet.herokuapp.com/context_menu} ({@code -Dclassic.live=true}), which answers
  * with an alert, or on its local copy ({@code site/classic/theinternet}, the default).
  */
-public class RightClick {
+public class RightClickExample {
 
     public static void main(String[] args) {
         ChromeDriver driver = new ChromeDriver(Classic.chromeOptions());
@@ -32,12 +32,12 @@ public class RightClick {
             driver.get(Classic.page("classic/theinternet/context_menu.html", "https://the-internet.herokuapp.com/context_menu"));
             driver.manage().window().maximize();
             driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
-            WebElement ele = driver.findElement(By.id("hot-spot"));
-            new Actions(driver).contextClick(ele).perform(); // right click
-            Alert alt = new WebDriverWait(driver, Duration.ofSeconds(10)).until(ExpectedConditions.alertIsPresent());
-            String text = alt.getText();
+            WebElement hotSpot = driver.findElement(By.id("hot-spot"));
+            new Actions(driver).contextClick(hotSpot).perform(); // right click
+            Alert alert = new WebDriverWait(driver, Duration.ofSeconds(10)).until(ExpectedConditions.alertIsPresent());
+            String text = alert.getText();
             System.out.println(text);
-            alt.accept();
+            alert.accept();
             Classic.checkEquals("You selected a context menu", text, "the right-click opened the page's alert");
         } finally {
             driver.quit();

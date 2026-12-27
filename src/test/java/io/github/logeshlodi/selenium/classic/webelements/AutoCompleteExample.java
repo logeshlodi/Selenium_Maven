@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.seleniumWebElementExamples;
+package io.github.logeshlodi.selenium.classic.webelements;
 
 import java.time.Duration;
 import java.util.List;
@@ -10,7 +10,7 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * Auto-complete: type a letter, wait for the suggestions, and click the one with the wanted
@@ -25,7 +25,7 @@ import com.lodi.selenium.classic.Classic;
  * with the same {@code #tags} field and a list of programming languages; it picks "Scala". The
  * default is a local copy ({@code site/classic/jqueryui/autocomplete-default.html}).
  */
-public class autoCompletionExamples {
+public class AutoCompleteExample {
 
     public static void main(String[] args) {
         WebDriver driver = new ChromeDriver(Classic.chromeOptions());

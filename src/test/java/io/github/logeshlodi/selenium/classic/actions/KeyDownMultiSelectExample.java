@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.dragAndDropExamples;
+package io.github.logeshlodi.selenium.classic.actions;
 
 import java.time.Duration;
 import java.util.List;
@@ -10,7 +10,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.interactions.Actions;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * Select several items with Control held down: {@code keyDown(Keys.CONTROL)}, clicks,
@@ -20,7 +20,7 @@ import com.lodi.selenium.classic.Classic;
  * <p>Checks that the four clicked items are selected. Runs on a local copy of the demo by default ({@code site/classic/jqueryui}, plain JavaScript in
  * an iframe like jQuery UI's); {@code -Dclassic.live=true} opens jqueryui.com.
  */
-public class selectableExample_keyDown {
+public class KeyDownMultiSelectExample {
 
     public static void main(String[] args) {
         WebDriver driver = new ChromeDriver(Classic.chromeOptions());

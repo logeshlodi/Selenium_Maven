@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.InterviewQuestions;
+package io.github.logeshlodi.selenium.classic.interview;
 
 import java.time.Duration;
 
@@ -12,7 +12,7 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * Interview question: is a link underlined, before and after the mouse hovers over it? Reads
@@ -27,7 +27,7 @@ import com.lodi.selenium.classic.Classic;
  * link is hidden, and hides anything that lies over the link (in December, a fundraising banner).
  * The default is a local copy ({@code site/classic/wikipedia}).
  */
-public class TextUnderlinedOrNot {
+public class TextUnderlinedExample {
 
     public static void main(String[] args) {
         WebDriver driver = new ChromeDriver(Classic.chromeOptions());
@@ -66,15 +66,15 @@ public class TextUnderlinedOrNot {
             String after;
             try {
                 after = new WebDriverWait(driver, Duration.ofSeconds(5))
-                        .until(d -> tamil.getCssValue("text-decoration").contains("underline")
+                        .until(webDriver -> tamil.getCssValue("text-decoration").contains("underline")
                                 ? tamil.getCssValue("text-decoration") : null);
             } catch (TimeoutException notYet) {
                 after = tamil.getCssValue("text-decoration");
-                Object under = ((JavascriptExecutor) driver).executeScript(
+                Object elementUnderMouse = ((JavascriptExecutor) driver).executeScript(
                         "const r = arguments[0].getBoundingClientRect();"
                                 + "const e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);"
                                 + "return e ? e.outerHTML.slice(0, 200) : null;", tamil);
-                System.out.println("Under the mouse: " + under);
+                System.out.println("Under the mouse: " + elementUnderMouse);
             }
             System.out.println("After hovering: " + after);
             Classic.check(!before.contains("underline"), "the link is not underlined before hovering");

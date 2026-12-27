@@ -1,10 +1,10 @@
-package com.lodi.selenium.classic.advanceSeleniumExamples;
+package io.github.logeshlodi.selenium.classic.advanced;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * Open a site with an untrusted certificate in Chrome: {@code setAcceptInsecureCerts(true)}.
@@ -16,13 +16,13 @@ import com.lodi.selenium.classic.Classic;
  * program checks that Chrome shows the page itself, not its warning. {@code -Dclassic.live=true}
  * opens expired.badssl.com, which keeps such pages online for testing.
  */
-public class handleUntrustedSSL_Chrome {
+public class UntrustedCertificateChromeExample {
 
     public static void main(String[] args) {
         // ChromeOptions with acceptInsecureCerts = true accepts the untrusted certificate
-        ChromeOptions handlingSSL = Classic.chromeOptions();
-        handlingSSL.setAcceptInsecureCerts(true);
-        WebDriver driver = new ChromeDriver(handlingSSL);
+        ChromeOptions chromeOptions = Classic.chromeOptions();
+        chromeOptions.setAcceptInsecureCerts(true);
+        WebDriver driver = new ChromeDriver(chromeOptions);
         try {
             driver.get(Classic.live() ? "https://expired.badssl.com/" : Classic.selfSignedPage());
             System.out.println("The page title is : " + driver.getTitle());

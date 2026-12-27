@@ -1,10 +1,10 @@
-package com.lodi.selenium.t17_page_objects.components;
+package io.github.logeshlodi.selenium.lesson17_page_objects.components;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 
-import com.lodi.selenium.t17_page_objects.pages.LoginPage;
+import io.github.logeshlodi.selenium.lesson17_page_objects.pages.LoginPage;
 
 /**
  * Page Component: a part that appears on many pages, here the navigation bar.

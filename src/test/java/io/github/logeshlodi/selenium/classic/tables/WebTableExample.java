@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.dynamicTablesExamples;
+package io.github.logeshlodi.selenium.classic.tables;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -10,13 +10,13 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * Read a web table: headers, rows and cells; act in the row with a given text; and find the row
  * with the highest and the lowest value in a column. Topic 11 (tables).
  *
- * <p>Changed: no {@code E:\} driver path. {@code t11_tables/TablesTest} finds the column by its
+ * <p>Changed: no {@code E:\} driver path. {@code lesson11_tables/TablesTest} finds the column by its
  * header name and wraps the table in a small {@code HtmlTable} class, so a new column does not
  * break the index numbers used here.
  *
@@ -29,77 +29,77 @@ import com.lodi.selenium.classic.Classic;
  * XPath built from the value. Two people are due the lowest amount, so the program shows how to
  * find every row with that value, not only the first.
  */
-public class dynamicTable_TestLeaf {
+public class WebTableExample {
 
     public static void main(String[] args) {
         WebDriver driver = new ChromeDriver(Classic.chromeOptions());
         try {
             driver.manage().window().maximize();
             driver.get(Classic.page("classic/theinternet/tables.html", "https://the-internet.herokuapp.com/tables"));
-            WebElement findTable = driver.findElement(By.id("table1"));
+            WebElement table = driver.findElement(By.id("table1"));
 
             // Header details
-            List<WebElement> tableHeader = findTable.findElements(By.tagName("th"));
+            List<WebElement> tableHeader = table.findElements(By.tagName("th"));
             System.out.println("No of Table Headers : " + tableHeader.size());
             for (WebElement headerElement : tableHeader) {
                 System.out.println("Header Value : " + headerElement.getText());
             }
 
             // Rows
-            List<WebElement> allrows = findTable.findElements(By.cssSelector("tbody tr"));
-            int rowSize = allrows.size();
+            List<WebElement> allRows = table.findElements(By.cssSelector("tbody tr"));
+            int rowSize = allRows.size();
             System.out.println("No of Table Rows : " + rowSize);
-            for (WebElement rowElement : allrows) {
+            for (WebElement rowElement : allRows) {
                 System.out.println("Row Values are : " + rowElement.getText());
             }
 
             // Cells
-            List<WebElement> allcolumns = findTable.findElements(By.tagName("td"));
-            System.out.println("No of Table Cells : " + allcolumns.size());
-            for (WebElement columnElement : allcolumns) {
-                System.out.println("Column Value is : " + columnElement.getText());
+            List<WebElement> allCells = table.findElements(By.tagName("td"));
+            System.out.println("No of Table Cells : " + allCells.size());
+            for (WebElement cellElement : allCells) {
+                System.out.println("Column Value is : " + cellElement.getText());
             }
-            Classic.check(tableHeader.size() == 6 && rowSize == 4 && allcolumns.size() == 24, "the table has 6 headers, 4 rows and 24 cells");
+            Classic.check(tableHeader.size() == 6 && rowSize == 4 && allCells.size() == 24, "the table has 6 headers, 4 rows and 24 cells");
 
             // Click "edit" in the row of this person (the name could come from an Excel sheet)
-            String scolumnValue = "Bach";
-            WebElement edit = null;
+            String personToEdit = "Bach";
+            WebElement editLink = null;
             for (int i = 1; i <= rowSize; i++) {
-                String sValue = driver.findElement(By.xpath("//table[@id='table1']/tbody/tr[" + i + "]/td[1]")).getText();
-                System.out.println(sValue);
-                if (sValue.equalsIgnoreCase(scolumnValue)) {
-                    edit = driver.findElement(By.xpath("//table[@id='table1']/tbody/tr[" + i + "]/td[6]/a[text()='edit']"));
-                    edit.click();
+                String lastName = driver.findElement(By.xpath("//table[@id='table1']/tbody/tr[" + i + "]/td[1]")).getText();
+                System.out.println(lastName);
+                if (lastName.equalsIgnoreCase(personToEdit)) {
+                    editLink = driver.findElement(By.xpath("//table[@id='table1']/tbody/tr[" + i + "]/td[6]/a[text()='edit']"));
+                    editLink.click();
                     break;
                 }
             }
-            Classic.check(edit != null && driver.getCurrentUrl().endsWith("#edit"), "'edit' in the row of " + scolumnValue + " was clicked");
+            Classic.check(editLink != null && driver.getCurrentUrl().endsWith("#edit"), "'edit' in the row of " + personToEdit + " was clicked");
 
             // The amount each person is due, as numbers
-            List<Double> storeDueInList = new ArrayList<>();
-            for (WebElement row : allrows) {
-                List<WebElement> rowsList = row.findElements(By.tagName("td"));
-                String due = rowsList.get(3).getText().replace("$", "");
-                storeDueInList.add(Double.parseDouble(due.strip()));
+            List<Double> dueAmounts = new ArrayList<>();
+            for (WebElement row : allRows) {
+                List<WebElement> rowCells = row.findElements(By.tagName("td"));
+                String dueText = rowCells.get(3).getText().replace("$", "");
+                dueAmounts.add(Double.parseDouble(dueText.strip()));
             }
-            System.out.println(storeDueInList);
+            System.out.println(dueAmounts);
 
             // The row with the highest amount: build the XPath from the value
-            String findMax = String.format(Locale.ENGLISH, "$%.2f", Collections.max(storeDueInList));
+            String highestDue = String.format(Locale.ENGLISH, "$%.2f", Collections.max(dueAmounts));
             // \" puts a double quote inside the XPath string
-            String finalXpath = "//table[@id='table1']//td[normalize-space()=\"" + findMax + "\"]/preceding-sibling::td[last()]";
+            String finalXpath = "//table[@id='table1']//td[normalize-space()=\"" + highestDue + "\"]/preceding-sibling::td[last()]";
             System.out.println(finalXpath);
             String highest = driver.findElement(By.xpath(finalXpath)).getText();
-            System.out.println("Highest due: " + findMax + " by " + highest);
-            Classic.checkEquals("Doe", highest, "the person with the highest amount due (" + findMax + ")");
+            System.out.println("Highest due: " + highestDue + " by " + highest);
+            Classic.checkEquals("Doe", highest, "the person with the highest amount due (" + highestDue + ")");
 
             // The lowest amount: two rows have it, so findElements returns both
-            String findMin = String.format(Locale.ENGLISH, "$%.2f", Collections.min(storeDueInList));
+            String lowestDue = String.format(Locale.ENGLISH, "$%.2f", Collections.min(dueAmounts));
             List<String> lowest = driver.findElements(By.xpath(
-                    "//table[@id='table1']//td[normalize-space()=\"" + findMin + "\"]/preceding-sibling::td[last()]"))
+                    "//table[@id='table1']//td[normalize-space()=\"" + lowestDue + "\"]/preceding-sibling::td[last()]"))
                     .stream().map(WebElement::getText).toList();
-            System.out.println("Lowest due: " + findMin + " by " + lowest);
-            Classic.checkEquals(List.of("Smith", "Conway"), lowest, "the people with the lowest amount due (" + findMin + ")");
+            System.out.println("Lowest due: " + lowestDue + " by " + lowest);
+            Classic.checkEquals(List.of("Smith", "Conway"), lowest, "the people with the lowest amount due (" + lowestDue + ")");
         } finally {
             driver.quit();
         }

@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.desiredCapabilitiesExamples;
+package io.github.logeshlodi.selenium.classic.capabilities;
 
 import java.nio.file.Path;
 import java.util.Optional;
@@ -7,7 +7,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * Opera in private mode. Topic 1 (browser options).
@@ -24,7 +24,7 @@ import com.lodi.selenium.classic.Classic;
  * program prints "Skipped: needs Opera's program file" and stops (CI has no Opera). With it, it
  * opens a local page (or chercher.tech with {@code -Dclassic.live=true}) and checks that it opened.
  */
-public class operaIncognitoExamples {
+public class OperaPrivateExample {
 
     public static void main(String[] args) {
         Optional<Path> opera = Classic.fileFromProperty("opera.binary", "Opera's program file (Opera installed)");

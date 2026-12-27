@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.InterviewQuestions;
+package io.github.logeshlodi.selenium.classic.interview;
 
 import java.time.Duration;
 
@@ -11,7 +11,7 @@ import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * Interview question: type into a field without locating it yourself. Topics 2 (locators) and
@@ -22,15 +22,15 @@ import com.lodi.selenium.classic.Classic;
  *       Google puts the focus in the search box.</li>
  *   <li>Method 2: {@code PageFactory} fills a field named {@code q} by its name or id when the
  *       field has no {@code @FindBy}. On the laptop the field was {@code static}; here it is an
- *       instance field with {@code @FindBy(name = "q")}, which says what it finds.</li>
+ *       instance field, {@code searchBox}, with {@code @FindBy(name = "q")}, which says what it finds.</li>
  * </ul>
  * Runs against a local copy of Google's search page by default and checks that each method
  * searched; {@code -Dclassic.live=true} opens Google itself.
  */
-public class activeElementExamples {
+public class ActiveElementExample {
 
     @FindBy(name = "q")
-    WebElement q;
+    WebElement searchBox;
 
     public static void main(String[] args) {
         WebDriver driver = new ChromeDriver(Classic.chromeOptions());
@@ -48,8 +48,8 @@ public class activeElementExamples {
 
             // Method 2
             driver.get(start);
-            activeElementExamples page = PageFactory.initElements(driver, activeElementExamples.class);
-            page.q.sendKeys("Theni" + Keys.ENTER);
+            ActiveElementExample page = PageFactory.initElements(driver, ActiveElementExample.class);
+            page.searchBox.sendKeys("Theni" + Keys.ENTER);
             wait.until(ExpectedConditions.titleContains("Theni"));
             Classic.check(driver.getTitle().contains("Theni"), "method 2 (PageFactory) searched for Theni");
         } finally {

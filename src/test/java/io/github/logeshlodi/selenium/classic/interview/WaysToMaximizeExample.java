@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.InterviewQuestions;
+package io.github.logeshlodi.selenium.classic.interview;
 
 import java.time.Duration;
 
@@ -7,7 +7,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * Different ways to size the browser window. Topic 1 (starting a browser, options).
@@ -25,7 +25,7 @@ import com.lodi.selenium.classic.Classic;
  * way 3, which is the same everywhere. Opens a local page by default; {@code -Dclassic.live=true}
  * opens LeafGround.
  */
-public class differentWays_Maximize {
+public class WaysToMaximizeExample {
 
     public static void main(String[] args) {
         ChromeOptions options = Classic.chromeOptions();

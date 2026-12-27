@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic;
+package io.github.logeshlodi.selenium.classic;
 
 import java.awt.GraphicsEnvironment;
 import java.io.IOException;
@@ -30,8 +30,8 @@ import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.edge.EdgeOptions;
 import org.openqa.selenium.firefox.FirefoxOptions;
 
-import com.lodi.selenium.support.Browser;
-import com.lodi.selenium.support.PracticeSite;
+import io.github.logeshlodi.selenium.support.Browser;
+import io.github.logeshlodi.selenium.support.PracticeSite;
 import com.sun.net.httpserver.HttpsConfigurator;
 import com.sun.net.httpserver.HttpsServer;
 
@@ -47,7 +47,7 @@ import com.sun.net.httpserver.HttpsServer;
  * <ul>
  *   <li>{@code -Dclassic.live=true} opens the live site (LeafGround, LetCode, demoqa...): the one the
  *       program was written for, or, where that page is gone, a similar public practice page
- *       (see docs/CLASSIC-EXAMPLES.md);</li>
+ *       (see docs/classic-examples.md);</li>
  *   <li>{@code -Durl=https://...} opens any address you give instead (for programs that open one page).</li>
  * </ul>
  *
@@ -267,7 +267,7 @@ public final class Classic {
     public static Optional<Path> fileFromProperty(String property, String whatItIs) {
         String value = System.getProperty(property);
         if (value == null || value.isBlank()) {
-            skip(whatItIs + "; pass its path with -D" + property + "=<path to the file> (see docs/CLASSIC-EXAMPLES.md)");
+            skip(whatItIs + "; pass its path with -D" + property + "=<path to the file> (see docs/classic-examples.md)");
             return Optional.empty();
         }
         Path file = Path.of(value.strip());

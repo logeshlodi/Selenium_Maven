@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.seleniumWebElementExamples;
+package io.github.logeshlodi.selenium.classic.webelements;
 
 import java.time.Duration;
 import java.util.List;
@@ -9,13 +9,13 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.Select;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * Drop-downs with {@code Select}: by value, by visible text, by index, list the options, choose
  * by typing ({@code sendKeys}), and a multi-select with select, deselect and
- * {@code getAllSelectedOptions}. Topic 12 (forms). Compare {@link handleDropDown_letCode} and
- * {@code t12_forms/FormsTest}.
+ * {@code getAllSelectedOptions}. Topic 12 (forms). Compare {@link CustomDropDownExample} and
+ * {@code lesson12_forms/FormsTest}.
  *
  * <p>Each choice is checked with {@code getFirstSelectedOption()} or
  * {@code getAllSelectedOptions()}.
@@ -28,7 +28,7 @@ import com.lodi.selenium.classic.Classic;
  * {@code site/classic/seleniumdev} (the default). The class keeps its old name so the topic list
  * still finds it.
  */
-public class handleDropDown_TestLeaf {
+public class SelectDropDownExample {
 
     public static void main(String[] args) {
         WebDriver driver = new ChromeDriver(Classic.chromeOptions());
@@ -59,9 +59,9 @@ public class handleDropDown_TestLeaf {
             Classic.checkEquals(4, allOptions.size(), "the drop-down has a prompt and three options");
 
             // Choose by typing, as a user would with the keyboard
-            WebElement typed = driver.findElement(By.name("my-select"));
-            typed.sendKeys("Two");
-            Classic.checkEquals("Two", new Select(typed).getFirstSelectedOption().getText(), "sendKeys(\"Two\") chose Two");
+            WebElement typedDropDown = driver.findElement(By.name("my-select"));
+            typedDropDown.sendKeys("Two");
+            Classic.checkEquals("Two", new Select(typedDropDown).getFirstSelectedOption().getText(), "sendKeys(\"Two\") chose Two");
 
             // Multi-select, on the second page
             driver.get(Classic.page("classic/seleniumdev/formPage.html", "https://www.selenium.dev/selenium/web/formPage.html"));

@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.InterviewQuestions;
+package io.github.logeshlodi.selenium.classic.interview;
 
 import java.time.Duration;
 import java.util.ArrayList;
@@ -11,7 +11,7 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * An automation interview exercise: click a link that opens a new window, switch to it, click
@@ -20,14 +20,14 @@ import com.lodi.selenium.classic.Classic;
  * <p>Changed: no {@code D:\} driver path, and {@code Thread.sleep(3000)} became a wait for the
  * second window. Runs on a local copy of the exercise's pages by default ({@code site/classic/ust}),
  * with checks for each window; {@code -Dclassic.live=true} opens the public site from the exercise,
- * which may have changed since. The tested version of the same steps is {@code t07_windows/WindowsTest}.
+ * which may have changed since. The tested version of the same steps is {@code lesson07_windows/WindowsTest}.
  */
-public class UST_AutomationQuestion {
+public class SwitchToNewWindowExample {
 
     public static void main(String[] args) {
         WebDriver driver = new ChromeDriver(Classic.chromeOptions());
         try {
-            driver.navigate().to(Classic.page("classic/ust/home.html", "https://corp.advanceautoparts.com/home/default.aspx"));
+            driver.navigate().to(Classic.page("classic/autoparts/home.html", "https://corp.advanceautoparts.com/home/default.aspx"));
             driver.manage().window().maximize();
             driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(20));
 
@@ -40,16 +40,16 @@ public class UST_AutomationQuestion {
             new WebDriverWait(driver, Duration.ofSeconds(20)).until(ExpectedConditions.numberOfWindowsToBe(2));
 
             // All windows, with getWindowHandles()
-            Set<String> childWindows = driver.getWindowHandles();
-            System.out.println("No of Windows Opened: " + childWindows.size());
-            System.out.println("All Opened Windows : " + childWindows);
+            Set<String> allWindows = driver.getWindowHandles();
+            System.out.println("No of Windows Opened: " + allWindows.size());
+            System.out.println("All Opened Windows : " + allWindows);
             System.out.println("Parent URL: " + driver.getCurrentUrl());
-            Classic.checkEquals(2, childWindows.size(), "'Shop Now' opened a second window");
+            Classic.checkEquals(2, allWindows.size(), "'Shop Now' opened a second window");
 
             // A Set has no index, so copy it into a List; pick the window that is not the parent
-            List<String> list = new ArrayList<>(childWindows);
-            list.remove(parentWindow);
-            driver.switchTo().window(list.get(0));
+            List<String> windowList = new ArrayList<>(allWindows);
+            windowList.remove(parentWindow);
+            driver.switchTo().window(windowList.get(0));
             System.out.println("Current URL: " + driver.getCurrentUrl());
             Classic.check(!driver.getWindowHandle().equals(parentWindow), "the driver works in the new window");
 

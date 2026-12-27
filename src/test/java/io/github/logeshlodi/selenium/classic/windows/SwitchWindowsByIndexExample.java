@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.windowHandlingExamples;
+package io.github.logeshlodi.selenium.classic.windows;
 
 import java.time.Duration;
 import java.util.ArrayList;
@@ -10,12 +10,12 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * Switch between two windows by index: copy {@code getWindowHandles()} into a {@code List},
  * switch to the second, back to the first, close it, and switch to the one that is left.
- * Topic 7 (windows). Compare {@link windowHandling_LearnAutomation} (an Iterator).
+ * Topic 7 (windows). Compare {@link CloseChildWindowsExample} (an Iterator).
  *
  * <p>Added a wait for the second window, because the click returns before the window exists.
  * Note that a {@code Set} of handles has no guaranteed order; Selenium returns them in the order
@@ -27,7 +27,7 @@ import com.lodi.selenium.classic.Classic;
  * opens a page without the button), so the live address is updated. Its full-page advert adds
  * {@code #google_vignette} to the address, so the addresses are compared without the {@code #} part.
  */
-public class windowHandling_letCode {
+public class SwitchWindowsByIndexExample {
 
     public static void main(String[] args) {
         ChromeDriver driver = new ChromeDriver(Classic.chromeOptions());
@@ -43,20 +43,20 @@ public class windowHandling_letCode {
             Set<String> windowHandles = driver.getWindowHandles();
             System.out.println(windowHandles);
 
-            List<String> list = new ArrayList<>(windowHandles);
-            driver.switchTo().window(list.get(1));
+            List<String> windowList = new ArrayList<>(windowHandles);
+            driver.switchTo().window(windowList.get(1));
             String secondUrl = withoutFragment(driver.getCurrentUrl());
             System.out.println(secondUrl);
             Classic.check(!secondUrl.equals(firstUrl), "the second window shows another page: " + secondUrl);
 
-            driver.switchTo().window(list.get(0));
+            driver.switchTo().window(windowList.get(0));
             System.out.println(driver.getCurrentUrl());
             Classic.checkEquals(firstUrl, withoutFragment(driver.getCurrentUrl()), "back in the first window");
             driver.close();
 
-            list.clear();
-            list.addAll(driver.getWindowHandles());
-            driver.switchTo().window(list.get(0));
+            windowList.clear();
+            windowList.addAll(driver.getWindowHandles());
+            driver.switchTo().window(windowList.get(0));
             System.out.println(driver.getCurrentUrl());
             Classic.checkEquals(secondUrl, withoutFragment(driver.getCurrentUrl()), "the window that is left is the second one");
         } finally {
@@ -69,7 +69,7 @@ public class windowHandling_letCode {
      * {@code #google_vignette} to the address while it shows, which is still the same page.
      */
     static String withoutFragment(String url) {
-        int hash = url.indexOf('#');
-        return hash < 0 ? url : url.substring(0, hash);
+        int hashIndex = url.indexOf('#');
+        return hashIndex < 0 ? url : url.substring(0, hashIndex);
     }
 }

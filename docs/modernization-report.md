@@ -43,15 +43,15 @@ menu is now the last element on the page, and the page's comment explains the le
 
 | File | Purpose | Problems found | Change | Reason | Impact / breaking |
 | --- | --- | --- | --- | --- | --- |
-| `pom.xml` | Build | Java 1.8, Selenium 4.19.1, three unused libraries, archetype plugin block, FIXME URL | Rewritten: Java 25, Selenium 4.55.0, JUnit 6, AssertJ, SLF4J, enforcer, Surefire 3.7.0, exec plugin, profiles | Current versions; only what the code uses | Needs JDK 25; coordinates now `com.lodi:selenium-maven` |
-| `seleniumBasics.java` | First script | Driver path on `E:\`, `RemoteWebDriver` type, no `finally`, `System.exit(0)`, full page source printed, lowercase class name | Moved to `t01_first_script/FirstScript`, same steps, Selenium Manager, `quit()` in `finally`, URL and title as arguments | Runs anywhere; keeps the original lesson | Package and class name changed |
+| `pom.xml` | Build | Java 1.8, Selenium 4.19.1, three unused libraries, archetype plugin block, FIXME URL | Rewritten: Java 25, Selenium 4.55.0, JUnit 6, AssertJ, SLF4J, enforcer, Surefire 3.7.0, exec plugin, profiles | Current versions; only what the code uses | Needs JDK 25; coordinates now `io.github.logeshlodi:learn-selenium-java` (was `com.lodi:selenium-maven`) |
+| `seleniumBasics.java` | First script | Driver path on `E:\`, `RemoteWebDriver` type, no `finally`, `System.exit(0)`, full page source printed, lowercase class name | Moved to `lesson01_first_script/FirstScriptExample`, same steps, Selenium Manager, `quit()` in `finally`, URL and title as arguments | Runs anywhere; keeps the original lesson | Package and class name changed |
 | `App.java` | Archetype hello world | No content | Removed | Not part of the lesson | none |
 | `AppTest.java` | Empty class | No tests | Removed; `FirstScriptTest` and `BrowserFactoryTest` added | Real tests | none |
 | `.project`, `.classpath`, `.settings/*` | Eclipse metadata | Java 1.8 container, machine specific | Removed, ignored | IDEs generate them from the pom | Re-import the Maven project |
 | `Selenium_Maven/.gitignore` | Ignore rules | Only `/target/` | Replaced by a root `.gitignore` | Covers IDE and OS files | none |
 | new `mvnw`, `.mvn/` | Maven wrapper | | Added | Same Maven everywhere | none |
 | new `support/*` | Framework | | Browser factory, settings, extension, practice site | Shared by every topic | none |
-| new `t02_*` … `t20_*` | Learning path | | 19 topic packages | The progression in the brief | none |
+| new `lesson02_*` … `lesson20_*` | Learning path | | 19 topic packages | The progression in the brief | none |
 | new `src/test/resources/site/*` | Practice pages | | 19 pages, 2 download files | Replace dead or volatile demo sites | none |
 | new `docker-compose.yml` | Local Grid | | Hub, Chrome and Firefox nodes | Topic 20 | none |
 | new `.github/workflows/ci.yml` | CI | No CI | Ubuntu and Windows, Chrome, Firefox, Edge, Grid job | Every push proves the guide works | none |
@@ -66,8 +66,8 @@ menu is now the last element on the page, and the page's comment explains the le
 | --- | --- | --- | --- |
 | selenium-java | 4.19.1 | 4.55.0 | Latest stable |
 | webdrivermanager | 6.1.0 | removed | Unused; Selenium Manager does the job |
-| ashot | 1.5.4 | removed, later back in test scope | Unused and unmaintained; Selenium takes element screenshots, Firefox and CDP take full pages. Back for one classic program (see CLASSIC-EXAMPLES.md) |
-| commons-io | 2.16.1 | removed, later back in test scope (2.22.0) | Unused; `java.nio.file.Files` covers file copies. Back for one classic program (see CLASSIC-EXAMPLES.md) |
+| ashot | 1.5.4 | removed, later back in test scope | Unused and unmaintained; Selenium takes element screenshots, Firefox and CDP take full pages. Back for one classic program (see classic-examples.md) |
+| commons-io | 2.16.1 | removed, later back in test scope (2.22.0) | Unused; `java.nio.file.Files` covers file copies. Back for one classic program (see classic-examples.md) |
 | junit-jupiter (via junit-bom) | none | 6.1.3 | Runs the examples |
 | assertj-core | none | 3.27.7 | Fluent and soft assertions |
 | slf4j-api, slf4j-simple | none | 2.0.20 | Logging |
@@ -83,7 +83,7 @@ Recommended libraries for later: Allure (reports), REST Assured (API setup), axe
 - **Duplicate code:** browser start-up lives in one factory; the only repeated code is a few lines of
   set-up per test class, kept on purpose so each topic reads alone.
 - **Complexity:** every test method is short and does one thing; the longest class is the form test.
-- **Naming:** packages `com.lodi.selenium.tNN_topic`, classes in PascalCase, test names in `@DisplayName` sentences.
+- **Naming:** packages `io.github.logeshlodi.selenium.tNN_topic`, classes in PascalCase, test names in `@DisplayName` sentences.
 - **Test quality:** every example asserts its outcome; no `assertTrue(true)`, no sleeps, no order between tests.
 - **Coverage:** all code is test code, so line coverage is not meaningful here; every page element used by a lesson is asserted.
 
@@ -124,5 +124,5 @@ Recommended libraries for later: Allure (reports), REST Assured (API setup), axe
 
 1. Install JDK 25 and use `./mvnw` (or `mvnw.cmd`).
 2. Re-import the project in your IDE from `pom.xml`; the Eclipse files are gone.
-3. The old `Selenium_Maven.seleniumBasics` is now `com.lodi.selenium.t01_first_script.FirstScript`.
+3. The old `Selenium_Maven.seleniumBasics` is now `io.github.logeshlodi.selenium.lesson01_first_script.FirstScriptExample`.
 4. No driver downloads or `webdriver.chrome.driver` settings are needed any more; remove old drivers from your `PATH` if Chrome reports a version mismatch.

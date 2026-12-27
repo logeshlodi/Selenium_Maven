@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.advanceSeleniumExamples;
+package io.github.logeshlodi.selenium.classic.advanced;
 
 import java.nio.file.Path;
 import java.util.Optional;
@@ -9,7 +9,7 @@ import org.openqa.selenium.UsernameAndPassword;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * Two ways through an HTTP Basic Authentication pop-up (the browser's own login window, which
@@ -30,7 +30,7 @@ import com.lodi.selenium.classic.Classic;
  * practice site's {@code /basic_auth}, which asks for the login like the-internet does;
  * {@code -Dclassic.live=true} opens the-internet.herokuapp.com.
  */
-public class httpWindowAuthenicationExamples {
+public class HttpBasicAuthenticationExample {
 
     public static void main(String[] args) {
         String site = Classic.page("basic_auth", "https://the-internet.herokuapp.com/basic_auth");

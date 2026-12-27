@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.InterviewQuestions;
+package io.github.logeshlodi.selenium.classic.interview;
 
 import java.awt.AWTException;
 import java.awt.Robot;
@@ -10,8 +10,8 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import com.lodi.selenium.classic.Classic;
-import com.lodi.selenium.classic.NeedsDesktop;
+import io.github.logeshlodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.NeedsDesktop;
 
 /**
  * Different ways to refresh a page, a common interview question. Topics 1 (navigation) and 9
@@ -29,7 +29,7 @@ import com.lodi.selenium.classic.NeedsDesktop;
  * default; {@code -Dclassic.live=true} opens LeafGround.
  */
 @NeedsDesktop("way 4 presses F5 with java.awt.Robot")
-public class differentWays_Refresh {
+public class WaysToRefreshExample {
 
     public static void main(String[] args) throws AWTException {
         WebDriver driver = new ChromeDriver(Classic.chromeOptions());
@@ -72,9 +72,9 @@ public class differentWays_Refresh {
     }
 
     private static void checkRefreshed(WebDriver driver, String way) {
-        boolean refreshed = new WebDriverWait(driver, Duration.ofSeconds(10)).until(d ->
-                "complete".equals(((JavascriptExecutor) d).executeScript("return document.readyState"))
-                        && Boolean.TRUE.equals(((JavascriptExecutor) d).executeScript("return window.notRefreshed === undefined")));
+        boolean refreshed = new WebDriverWait(driver, Duration.ofSeconds(10)).until(webDriver ->
+                "complete".equals(((JavascriptExecutor) webDriver).executeScript("return document.readyState"))
+                        && Boolean.TRUE.equals(((JavascriptExecutor) webDriver).executeScript("return window.notRefreshed === undefined")));
         Classic.check(refreshed, way + " reloaded the page");
     }
 }

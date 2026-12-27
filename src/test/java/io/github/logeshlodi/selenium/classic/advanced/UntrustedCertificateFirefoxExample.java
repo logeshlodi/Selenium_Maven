@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.advanceSeleniumExamples;
+package io.github.logeshlodi.selenium.classic.advanced;
 
 import java.util.List;
 
@@ -7,7 +7,7 @@ import org.openqa.selenium.WebDriverException;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.firefox.FirefoxOptions;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * The same certificate check in Firefox, with {@code setAcceptInsecureCerts(false)} as on the
@@ -20,7 +20,7 @@ import com.lodi.selenium.classic.Classic;
  * page is a local HTTPS page with a self-signed certificate ({@link Classic#selfSignedPage()});
  * {@code -Dclassic.live=true} opens self-signed.badssl.com.
  */
-public class handleUntrustedSSL_Firefox {
+public class UntrustedCertificateFirefoxExample {
 
     public static void main(String[] args) {
         List<Boolean> runs = args.length > 0 ? List.of(Boolean.parseBoolean(args[0])) : List.of(false, true);

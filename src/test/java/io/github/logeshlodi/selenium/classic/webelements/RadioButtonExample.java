@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.seleniumWebElementExamples;
+package io.github.logeshlodi.selenium.classic.webelements;
 
 import java.time.Duration;
 
@@ -7,7 +7,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * Radio buttons: click one, read which of a group is selected ({@code isSelected}), and click by
@@ -23,7 +23,7 @@ import com.lodi.selenium.classic.Classic;
  * {@code www.selenium.dev/selenium/web/web-form.html} ({@code -Dclassic.live=true}), or its local
  * copy {@code site/classic/seleniumdev/web-form.html} (the default).
  */
-public class radioButtonExampes {
+public class RadioButtonExample {
 
     public static void main(String[] args) {
         WebDriver driver = new ChromeDriver(Classic.chromeOptions());

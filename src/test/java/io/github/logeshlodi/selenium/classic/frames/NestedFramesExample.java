@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.framesHandlingExamples;
+package io.github.logeshlodi.selenium.classic.frames;
 
 import java.util.List;
 
@@ -7,7 +7,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * Frames and nested frames on LetCode: count the iframes, switch into a frame by name, into an
@@ -16,7 +16,7 @@ import com.lodi.selenium.classic.Classic;
  *
  * <p>The comment from the laptop still holds: after {@code defaultContent()} the elements found
  * inside the frame are stale; {@code parentFrame()} only steps out one level. The names typed in
- * are sample values. {@code t06_frames/FramesTest} also switches with a wait
+ * are sample values. {@code lesson06_frames/FramesTest} also switches with a wait
  * ({@code frameToBeAvailableAndSwitchToIt}). Each value typed is read back and checked.
  * Runs on a local copy of the page by default ({@code site/classic/letcode}); {@code -Dclassic.live=true}
  * opens letcode.in.
@@ -25,7 +25,7 @@ import com.lodi.selenium.classic.Classic;
  * found. The program now switches with {@code frame(WebElement)}; the local copy keeps a frame
  * before the inner one to show why an index is fragile.
  */
-public class handlingIFrames_LetCode {
+public class NestedFramesExample {
 
     public static void main(String[] args) {
         WebDriver driver = new ChromeDriver(Classic.chromeOptions());

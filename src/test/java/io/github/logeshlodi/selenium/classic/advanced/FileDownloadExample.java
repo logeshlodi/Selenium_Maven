@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.advanceSeleniumExamples;
+package io.github.logeshlodi.selenium.classic.advanced;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -14,7 +14,7 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.support.ui.FluentWait;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * Download files and check that a file arrived in the download folder. Topic 13 (files).
@@ -22,7 +22,7 @@ import com.lodi.selenium.classic.Classic;
  * <p>Changed: the laptop version looked in {@code C:\Users\<user>\Downloads} after a fixed
  * 3-second sleep. Now Chrome's {@code download.default_directory} preference sends downloads to
  * {@code target/classic/downloads}, and a {@code FluentWait} polls that folder until the file is
- * there; "File is Not Present" now stops the program. {@code t13_files/FileUploadDownloadTest}
+ * there; "File is Not Present" now stops the program. {@code lesson13_files/FileUploadDownloadTest}
  * does the same against the local practice site and also shows Selenium 4's managed downloads
  * ({@code HasDownloads}), which work on a Grid too.
  *
@@ -32,7 +32,7 @@ import com.lodi.selenium.classic.Classic;
  * ({@code -Dclassic.live=true}), or from its local copy ({@code site/classic/seleniumdev}, with the
  * files in {@code site/classic/downloads}), and checks that both arrived.
  */
-public class fileDownloadExamples {
+public class FileDownloadExample {
 
     public static void main(String[] args) throws IOException {
         Path downloads = Classic.outputDir("downloads").toAbsolutePath();

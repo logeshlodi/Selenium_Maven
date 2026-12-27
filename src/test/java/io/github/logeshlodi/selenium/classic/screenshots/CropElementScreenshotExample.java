@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.takesScreenShotExamples;
+package io.github.logeshlodi.selenium.classic.screenshots;
 
 import java.awt.image.BufferedImage;
 import java.io.File;
@@ -17,14 +17,14 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * Element screenshot, the Selenium 3 way: take a screenshot of the window, then cut the
  * element's rectangle out of it with {@code BufferedImage.getSubimage}. Topic 14 (screenshots).
  *
  * <p>Since Selenium 4, {@code element.getScreenshotAs(...)} does this in one call (see
- * {@link takesparticularElementScreenShot} and {@code t14_screenshots/ScreenshotsTest}). Cropping by
+ * {@link ElementScreenshotExample} and {@code lesson14_screenshots/ScreenshotsTest}). Cropping by
  * hand also goes wrong on high-DPI screens, where the picture has more pixels than the page has
  * CSS pixels. As on the laptop, {@code FileUtils} from commons-io copies the file (commons-io is a
  * separate dependency; {@code java.nio.file.Files.copy} does the same without one). The picture goes
@@ -37,7 +37,7 @@ import com.lodi.selenium.classic.Classic;
  * {@code root}, so the laptop XPath {@code //*[@id='app']/header/a/img} found nothing. The
  * program now uses {@code //header/a/img}, which does not depend on that id.
  */
-public class cropParticularElement {
+public class CropElementScreenshotExample {
 
     public static void main(String[] args) throws IOException {
         WebDriver driver = new ChromeDriver(Classic.chromeOptions());
@@ -48,8 +48,8 @@ public class cropParticularElement {
             // The element to cut out
             WebElement logo = driver.findElement(By.xpath("//header/a/img"));
             // The live logo is a picture that loads after the page: wait until it has a size
-            new WebDriverWait(driver, Duration.ofSeconds(15)).until(d -> logo.getSize().getWidth() > 0
-                    && Boolean.TRUE.equals(((JavascriptExecutor) d).executeScript(
+            new WebDriverWait(driver, Duration.ofSeconds(15)).until(webDriver -> logo.getSize().getWidth() > 0
+                    && Boolean.TRUE.equals(((JavascriptExecutor) webDriver).executeScript(
                             "return arguments[0].complete && arguments[0].naturalWidth > 0", logo)));
 
             // Screenshot of the visible part of the page, as a BufferedImage

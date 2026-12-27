@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.dragAndDropExamples;
+package io.github.logeshlodi.selenium.classic.actions;
 
 import java.time.Duration;
 
@@ -8,11 +8,11 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.interactions.Actions;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * Hover over an element with {@code Actions.moveToElement} so a hidden part opens, then click a
- * link in it. Topic 5 (actions). {@code t05_actions/ActionsTest} hovers on the local practice site.
+ * link in it. Topic 5 (actions). {@code lesson05_actions/ActionsTest} hovers on the local practice site.
  *
  * <p>Checks that the caption shows only on hover and that its link led to its page.
  *
@@ -21,7 +21,7 @@ import com.lodi.selenium.classic.Classic;
  * ({@code -Dclassic.live=true}), whose caption and "View profile" link show only while the mouse
  * is over it, or on its local copy ({@code site/classic/theinternet}, the default).
  */
-public class Example_moveToElement {
+public class MoveToElementExample {
 
     public static void main(String[] args) {
         WebDriver driver = new ChromeDriver(Classic.chromeOptions());

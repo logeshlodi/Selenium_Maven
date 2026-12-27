@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.dragAndDropExamples;
+package io.github.logeshlodi.selenium.classic.actions;
 
 import java.time.Duration;
 
@@ -9,7 +9,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.interactions.Actions;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * Drag an element by an offset with {@code Actions.dragAndDropBy}, on jQuery UI's demo (which
@@ -23,7 +23,7 @@ import com.lodi.selenium.classic.Classic;
  * Runs on a local copy of the demo by default ({@code site/classic/jqueryui}, plain JavaScript in
  * an iframe like jQuery UI's); {@code -Dclassic.live=true} opens jqueryui.com.
  */
-public class draggableExample_dragAndDropBy {
+public class DragAndDropByOffsetExample {
 
     public static void main(String[] args) {
         WebDriver driver = new ChromeDriver(Classic.chromeOptions());
@@ -38,9 +38,9 @@ public class draggableExample_dragAndDropBy {
             new Actions(driver).dragAndDropBy(target, 100, 70).perform();
             Point after = target.getLocation();
             System.out.printf("After: x %d, y %d%n", after.getX(), after.getY());
-            int dx = after.getX() - before.getX();
-            int dy = after.getY() - before.getY();
-            Classic.check(Math.abs(dx - 100) <= 1 && Math.abs(dy - 70) <= 1, "the element moved by 100, 70 (moved " + dx + ", " + dy + ")");
+            int movedX = after.getX() - before.getX();
+            int movedY = after.getY() - before.getY();
+            Classic.check(Math.abs(movedX - 100) <= 1 && Math.abs(movedY - 70) <= 1, "the element moved by 100, 70 (moved " + movedX + ", " + movedY + ")");
         } finally {
             driver.quit();
         }

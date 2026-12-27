@@ -1,4 +1,4 @@
-package com.lodi.selenium.t18_bidi;
+package io.github.logeshlodi.selenium.lesson18_bidi;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -19,8 +19,8 @@ import org.openqa.selenium.chromium.ChromiumOptions;
 import org.openqa.selenium.firefox.FirefoxOptions;
 import org.openqa.selenium.remote.AbstractDriverOptions;
 
-import com.lodi.selenium.support.Browser;
-import com.lodi.selenium.support.PracticeSite;
+import io.github.logeshlodi.selenium.support.Browser;
+import io.github.logeshlodi.selenium.support.PracticeSite;
 
 /**
  * Topic 18: WebDriver BiDi, the new two-way protocol (Selenium 4.x). Classic WebDriver only

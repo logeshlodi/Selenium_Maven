@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.advanceSeleniumExamples;
+package io.github.logeshlodi.selenium.classic.advanced;
 
 import java.awt.Toolkit;
 import java.awt.datatransfer.Clipboard;
@@ -17,8 +17,8 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.FluentWait;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import com.lodi.selenium.classic.Classic;
-import com.lodi.selenium.classic.NeedsDesktop;
+import io.github.logeshlodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.NeedsDesktop;
 
 /**
  * Read what a page's "copy" button put on the system clipboard, then use it. Topic 9 (JavaScript,
@@ -29,7 +29,7 @@ import com.lodi.selenium.classic.NeedsDesktop;
  * text is passed to {@code window.open} as an argument instead of being pasted into the script, so
  * quotes in it cannot break the JavaScript. The program checks that the clipboard holds what the
  * button copied and that the new window opened that address.
- * {@code t07_windows/WindowsTest} opens a new window with {@code switchTo().newWindow}.
+ * {@code lesson07_windows/WindowsTest} opens a new window with {@code switchTo().newWindow}.
  *
  * <p>Runs on a local copy of a copy button by default ({@code site/classic/clipboardjs});
  * {@code -Dclassic.live=true} opens clipboardjs.com.
@@ -39,7 +39,7 @@ import com.lodi.selenium.classic.NeedsDesktop;
  * waits, with a {@code FluentWait} on the clipboard, until the clipboard holds something new.
  */
 @NeedsDesktop("reads the system clipboard")
-public class clipBoardCopyPasteExamples {
+public class ClipboardCopyPasteExample {
 
     public static void main(String[] args) throws UnsupportedFlavorException, IOException {
         if (!Classic.desktopForWholeProgram("the system clipboard")) {
@@ -60,27 +60,27 @@ public class clipBoardCopyPasteExamples {
                 new FluentWait<>(clipboard)
                         .withTimeout(Duration.ofSeconds(10))
                         .pollingEvery(Duration.ofMillis(200))
-                        .until(c -> {
-                            String now = clipboardText(c);
-                            return expected != null ? expected.equals(now) : now != null && !now.equals(before);
+                        .until(board -> {
+                            String clipboardNow = clipboardText(board);
+                            return expected != null ? expected.equals(clipboardNow) : clipboardNow != null && !clipboardNow.equals(before);
                         });
             } catch (TimeoutException e) {
                 System.out.println("The clipboard did not change within 10 seconds");
             }
-            Object data = clipboard.getData(DataFlavor.stringFlavor);
-            System.out.println(data);
+            Object clipboardData = clipboard.getData(DataFlavor.stringFlavor);
+            System.out.println(clipboardData);
             if (!Classic.live()) {
-                Classic.checkEquals(driver.findElement(By.id("foo")).getDomProperty("value"), data,
+                Classic.checkEquals(driver.findElement(By.id("foo")).getDomProperty("value"), clipboardData,
                         "the clipboard holds what the button copied");
             }
 
-            driver.executeScript("window.open(arguments[0])", data);
+            driver.executeScript("window.open(arguments[0])", clipboardData);
             new WebDriverWait(driver, Duration.ofSeconds(10)).until(ExpectedConditions.numberOfWindowsToBe(2));
             List<String> windows = new ArrayList<>(driver.getWindowHandles());
             windows.remove(driver.getWindowHandle());
             driver.switchTo().window(windows.get(0));
             System.out.println("New window: " + driver.getCurrentUrl());
-            Classic.check(driver.getCurrentUrl().equals(String.valueOf(data).strip()) || Classic.live(),
+            Classic.check(driver.getCurrentUrl().equals(String.valueOf(clipboardData).strip()) || Classic.live(),
                     "the new window opened the copied address");
         } finally {
             driver.quit();

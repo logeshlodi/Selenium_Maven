@@ -1,4 +1,4 @@
-package com.lodi.selenium.t16_data_driven;
+package io.github.logeshlodi.selenium.lesson16_data_driven;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -15,8 +15,8 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import com.lodi.selenium.support.BrowserTest;
-import com.lodi.selenium.support.PracticeSite;
+import io.github.logeshlodi.selenium.support.BrowserTest;
+import io.github.logeshlodi.selenium.support.PracticeSite;
 
 /**
  * Topic 16: data-driven testing. One test method, many rows of data, one report line per row.
@@ -71,8 +71,8 @@ class DataDrivenLoginTest {
         // A successful login moves to another page, so elements found a moment ago can go stale.
         return new WebDriverWait(driver, Duration.ofSeconds(5))
                 .ignoring(StaleElementReferenceException.class)
-                .until(d -> {
-                    for (WebElement message : d.findElements(By.cssSelector("#flash, #welcome"))) {
+                .until(webDriver -> {
+                    for (WebElement message : webDriver.findElements(By.cssSelector("#flash, #welcome"))) {
                         if (message.isDisplayed() && !message.getText().isBlank()) {
                             return message.getText();
                         }

@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic;
+package io.github.logeshlodi.selenium.classic;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -28,7 +28,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
 /**
- * Runs every classic {@code main()} program (package {@code com.lodi.selenium.classic}) the way
+ * Runs every classic {@code main()} program (package {@code io.github.logeshlodi.selenium.classic}) the way
  * {@code mvn exec:java} would, so CI proves each one works, not only that it compiles.
  *
  * <p>Each program opens its local practice page by default (see {@link Classic#page}) and stops
@@ -41,7 +41,7 @@ import org.junit.jupiter.params.provider.MethodSource;
  * <p>Settings (system properties):
  * <ul>
  *   <li>{@code -Dclassic.only=desktop} runs only the {@link NeedsDesktop} programs;
- *       {@code -Dclassic.only=handleSSLExamples,ImplicitWait} only the named ones.</li>
+ *       {@code -Dclassic.only=SafariCertificateWarningExample,ImplicitWaitExample} only the named ones.</li>
  *   <li>{@code -Dclassic.desktop=required} fails a Robot or clipboard step that finds no desktop
  *       instead of skipping it (the CI desktop job sets it, together with {@code -Dheadless=false}).</li>
  *   <li>{@code -Dclassic.live=true} runs the programs against their original live sites.</li>
@@ -66,7 +66,7 @@ class ClassicProgramsRunTest {
             Set<String> names = Arrays.stream(only.split(",")).map(String::strip).collect(Collectors.toSet());
             all = all.filter(program -> names.contains(program.getSimpleName()));
         }
-        // Shown as "waitConceptExamples.ImplicitWait" in the report
+        // Shown as "waits.ImplicitWaitExample" in the report
         return all.map(program -> Named.of(program.getName().substring(Classic.class.getPackageName().length() + 1), program));
     }
 
@@ -115,11 +115,11 @@ class ClassicProgramsRunTest {
         }
     }
 
-    /** Classes under com/lodi/selenium/classic that have {@code public static void main(String[])}. */
+    /** Classes under io/github/logeshlodi/selenium/classic that have {@code public static void main(String[])}. */
     static List<Class<?>> allPrograms() {
         try {
             Path root = Path.of(Classic.class.getProtectionDomain().getCodeSource().getLocation().toURI());
-            Path classic = root.resolve(Path.of("com", "lodi", "selenium", "classic"));
+            Path classic = root.resolve(Path.of("io", "github", "logeshlodi", "selenium", "classic"));
             try (Stream<Path> files = Files.walk(classic)) {
                 return files.filter(file -> file.toString().endsWith(".class") && !file.toString().contains("$"))
                         .map(file -> root.relativize(file).toString().replace(file.getFileSystem().getSeparator(), ".")

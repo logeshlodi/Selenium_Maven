@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.seleniumWebElementExamples;
+package io.github.logeshlodi.selenium.classic.webelements;
 
 import java.time.Duration;
 
@@ -12,12 +12,12 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * Tooltip, way 2: hover with {@code Actions.moveToElement} and wait for the tooltip element the
  * page adds. Topic 5 (actions) with a wait from topic 4. Way 1 is
- * {@link tooltipExample_usingTitleAttribute}. {@code driver.close()} became {@code quit()}.
+ * {@link TooltipTitleAttributeExample}. {@code driver.close()} became {@code quit()}.
  *
  * <p>The laptop's "Pass"/"Fail" print is now a check that stops the program on "Fail". Runs on a
  * local copy of demoqa's page by default ({@code site/classic/demoqa}); {@code -Dclassic.live=true}
@@ -28,7 +28,7 @@ import com.lodi.selenium.classic.Classic;
  * the field to the middle of the window first, waits for the tooltip with
  * {@code visibilityOfElementLocated}, and hovers once more if the first hover missed.
  */
-public class tooltipExample_usingActionClass {
+public class TooltipHoverExample {
 
     public static void main(String[] args) {
         WebDriver driver = new ChromeDriver(Classic.chromeOptions());

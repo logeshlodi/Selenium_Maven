@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.desiredCapabilitiesExamples;
+package io.github.logeshlodi.selenium.classic.capabilities;
 
 import java.time.Duration;
 import java.util.Map;
@@ -10,7 +10,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * Attach Selenium to a Chrome that is already running, through Chrome's debugging port, and
@@ -40,7 +40,7 @@ import com.lodi.selenium.classic.Classic;
  * {@code www.leafground.com/input.xhtml} ({@code -Dclassic.live=true}) or its local copy
  * {@code site/classic/leafground/input.html} (the default), finding each field from its heading.
  */
-public class runInExistingBrowserExamples {
+public class AttachToRunningBrowserExample {
 
     /** The first field after the {@code <h5>} heading that starts with the given words. */
     static By fieldAfter(String heading) {
@@ -53,9 +53,9 @@ public class runInExistingBrowserExamples {
         if (address == null || address.isBlank()) {
             // Stand-in for the Chrome you would have started yourself
             int port = Classic.freePort();
-            ChromeOptions first = Classic.chromeOptions();
-            first.addArguments("--remote-debugging-port=" + port);
-            running = new ChromeDriver(first);
+            ChromeOptions firstBrowserOptions = Classic.chromeOptions();
+            firstBrowserOptions.addArguments("--remote-debugging-port=" + port);
+            running = new ChromeDriver(firstBrowserOptions);
             address = "127.0.0.1:" + port;
             System.out.println("Started a Chrome with its debugging port at " + address);
         }
@@ -73,17 +73,17 @@ public class runInExistingBrowserExamples {
             driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
             driver.get(Classic.page("classic/leafground/input.html", "https://www.leafground.com/input.xhtml"));
 
-            // The same field tasks as editFieldsExamples, each field found from its heading
+            // The same field tasks as TextFieldExample, each field found from its heading
             WebElement email = driver.findElement(fieldAfter("Type email and Tab"));
             email.sendKeys("learner@example.com" + Keys.TAB);
             WebElement appendText = driver.findElement(fieldAfter("Append Country to this City"));
             appendText.sendKeys(" India" + Keys.TAB);
-            WebElement getText = driver.findElement(fieldAfter("Retrieve the typed text"));
-            System.out.println("Get the Text in Textbox : " + getText.getDomProperty("value"));
-            WebElement clearText = driver.findElement(fieldAfter("Clear the typed text"));
-            clearText.clear();
-            WebElement disabledText = driver.findElement(fieldAfter("Verify if text box is disabled"));
-            System.out.println("Text Disable is : " + disabledText.isEnabled());
+            WebElement retrieveTextField = driver.findElement(fieldAfter("Retrieve the typed text"));
+            System.out.println("Get the Text in Textbox : " + retrieveTextField.getDomProperty("value"));
+            WebElement clearTextField = driver.findElement(fieldAfter("Clear the typed text"));
+            clearTextField.clear();
+            WebElement disabledTextField = driver.findElement(fieldAfter("Verify if text box is disabled"));
+            System.out.println("Text Disable is : " + disabledTextField.isEnabled());
 
             if (running != null) {
                 String seenByFirst = running.findElement(fieldAfter("Type email and Tab")).getDomProperty("value");

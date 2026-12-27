@@ -1,4 +1,4 @@
-package com.lodi.selenium.support;
+package io.github.logeshlodi.selenium.support;
 
 /**
  * Reads a setting from a system property ({@code -Dbrowser=firefox}) first, then an

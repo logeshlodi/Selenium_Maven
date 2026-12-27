@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.waitConceptExamples;
+package io.github.logeshlodi.selenium.classic.waits;
 
 import java.time.Duration;
 import java.time.LocalTime;
@@ -8,7 +8,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * The three timeouts: implicit wait, page load timeout and script timeout. Topic 4 (waits).
@@ -22,7 +22,7 @@ import com.lodi.selenium.classic.Classic;
  *       {@code setScriptTimeout} is now {@code scriptTimeout}.</li>
  * </ul>
  * The program checks the timeouts it set and that {@code findElement} waited for an element that
- * came later. {@code t04_waits/WaitsTest} has the tested version.
+ * came later. {@code lesson04_waits/WaitsTest} has the tested version.
  *
  * <p>Dec 2026: redBus's search box changed (no {@code id="src"}). The program now uses
  * {@code the-internet.herokuapp.com/dynamic_loading/2} ({@code -Dclassic.live=true}): after
@@ -30,7 +30,7 @@ import com.lodi.selenium.classic.Classic;
  * finds it because the implicit wait keeps looking. The default is a local copy
  * ({@code site/classic/theinternet/dynamic_loading}).
  */
-public class ImplicitWait {
+public class ImplicitWaitExample {
 
     public static void main(String[] args) {
         WebDriver driver = new ChromeDriver(Classic.chromeOptions());

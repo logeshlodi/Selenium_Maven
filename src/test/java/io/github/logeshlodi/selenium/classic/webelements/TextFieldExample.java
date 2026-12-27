@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.seleniumWebElementExamples;
+package io.github.logeshlodi.selenium.classic.webelements;
 
 import java.time.Duration;
 
@@ -8,7 +8,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * Text fields: type, append and press Tab, read the current text, clear, and check whether a
@@ -27,7 +27,7 @@ import com.lodi.selenium.classic.Classic;
  * Runs on a local copy of that page by default ({@code site/classic/leafground/input.html});
  * {@code -Dclassic.live=true} opens www.leafground.com/input.xhtml.
  */
-public class editFieldsExamples {
+public class TextFieldExample {
 
     /** The first field after the {@code <h5>} heading that starts with the given words. */
     static By fieldAfter(String heading) {
@@ -52,17 +52,17 @@ public class editFieldsExamples {
             appendText.sendKeys(" India" + Keys.TAB);
             Classic.checkEquals("Chennai India", appendText.getDomProperty("value"), "the country was appended");
 
-            WebElement getText = driver.findElement(fieldAfter("Retrieve the typed text"));
-            System.out.println("Get the Text in Textbox : " + getText.getDomProperty("value"));
-            Classic.checkEquals("My learning is superb so far.", getText.getDomProperty("value"), "the default text");
+            WebElement retrieveTextField = driver.findElement(fieldAfter("Retrieve the typed text"));
+            System.out.println("Get the Text in Textbox : " + retrieveTextField.getDomProperty("value"));
+            Classic.checkEquals("My learning is superb so far.", retrieveTextField.getDomProperty("value"), "the default text");
 
-            WebElement clearText = driver.findElement(fieldAfter("Clear the typed text"));
-            clearText.clear();
-            Classic.checkEquals("", clearText.getDomProperty("value"), "the field was cleared");
+            WebElement clearTextField = driver.findElement(fieldAfter("Clear the typed text"));
+            clearTextField.clear();
+            Classic.checkEquals("", clearTextField.getDomProperty("value"), "the field was cleared");
 
-            WebElement disabledText = driver.findElement(fieldAfter("Verify if text box is disabled"));
-            System.out.println("Text Disable is : " + disabledText.isEnabled());
-            Classic.check(!disabledText.isEnabled(), "the field after 'Verify if text box is disabled' is disabled");
+            WebElement disabledTextField = driver.findElement(fieldAfter("Verify if text box is disabled"));
+            System.out.println("Text Disable is : " + disabledTextField.isEnabled());
+            Classic.check(!disabledTextField.isEnabled(), "the field after 'Verify if text box is disabled' is disabled");
         } finally {
             driver.quit();
         }

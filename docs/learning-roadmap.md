@@ -4,13 +4,13 @@ Work through the topics in order. For each one: read the package's Javadoc, read
 with the browser visible (`-Dheadless=false`), then change something and watch it fail. The practice
 page for every topic is in `src/test/resources/site`; open `index.html` from a running test or read the HTML.
 
-Run one topic: `./mvnw test -Dtest='com.lodi.selenium.t05_actions.**' -Dheadless=false`.
+Run one topic: `./mvnw test -Dtest='io.github.logeshlodi.selenium.lesson05_actions.**' -Dheadless=false`.
 
 ## Stage 1: first steps (day 1)
 
 | # | Topic | You can answer |
 | --- | --- | --- |
-| 1 | First script (`FirstScript`, then `FirstScriptTest`) | What does Selenium Manager do? Why `quit()` in `finally`? Why a test instead of `println("Passed")`? |
+| 1 | First script (`FirstScriptExample`, then `FirstScriptTest`) | What does Selenium Manager do? Why `quit()` in `finally`? Why a test instead of `println("Passed")`? |
 | 2 | Locators | Which locator do you choose first, and why not absolute XPath? What does `findElements` return when nothing matches? |
 | 3 | Element state | What is the difference between an attribute and a property? Why soft assertions? |
 | 4 | Waits | Why not `Thread.sleep`? Explicit versus implicit versus fluent waits. |
@@ -56,26 +56,26 @@ Java 25. They do the same topics another way, and many are interview questions (
 refresh", "enter text without sendKeys"). After a topic's test, run its classic programs and compare.
 They open local copies of the practice sites they were written for (the live sites with
 `-Dclassic.live=true`), check their result, and CI runs every one of them. Every program, with what
-changed and how CI runs it: [CLASSIC-EXAMPLES.md](CLASSIC-EXAMPLES.md).
+changed and how CI runs it: [classic-examples.md](classic-examples.md).
 
-| # | Topic | Classic programs (package `com.lodi.selenium.classic`) |
+| # | Topic | Classic programs (package `io.github.logeshlodi.selenium.classic`) |
 | --- | --- | --- |
-| 1 | First script, browser options | `differentWays_Maximize`, `differentWays_Refresh`, `desiredCapabilitiesExamples` (incognito in Chrome, Edge, Firefox, Opera; attach to a running Chrome), `handleUntrustedSSL_*`, extension examples |
-| 2 | Locators | `GetGoogleSuggestions`, `SearchResultLinks`, `activeElementExamples`, `NoSuchElementExample`, `hyperLinkExamples` |
-| 3 | Element state | `buttonExamples`, `editFieldsExamples`, `checkBoxExample`, `TextUnderlinedOrNot`, `tooltipExample_usingTitleAttribute`, exception examples |
-| 4 | Waits | `waitConceptExamples` (4 explicit waits, 3 fluent waits, implicit wait), `StaleElementReferenceExample` |
-| 5 | Actions | `dragAndDropExamples` (7 programs), `robotClassExamples.RobotMouseEvent`, `differentWays_GoogleSearch`, `tooltipExample_usingActionClass` |
-| 6 | Frames | `handlingIFrames_LetCode`, `handlingIFrames_TestLeaf`, `NoSuchFrameExceptionExample` |
-| 7 | Windows | `windowHandling_letCode`, `windowHandling_LearnAutomation`, `UST_AutomationQuestion` |
-| 8 | Alerts | `alertExamples`, `ExplicitWait_alertIsPresent`, `RightClick`, `UnhandledAlertExample` |
-| 9 | JavaScript | `scrollDownExamples`, `scrollDownExamples_usingRobot`, `HighLight`, `PrintTitle`, `inputWithoutSendKeysExample`, `handleSSLExamples` (Safari), `clipBoardCopyPasteExamples` |
-| 11 | Tables | `dynamicTable_TestLeaf`, `dynamicTable_letCode`, `ItemsPrice` |
-| 12 | Forms | `handleDropDown_TestLeaf`, `handleDropDown_letCode`, `calendarExamples` (4 date pickers), `radioButtonExampes`, `autoCompletionExamples` |
-| 13 | Files | `fileDownloadExamples`, `fileUploadExamples` (Robot and the OS dialog), `zipFileExamples` |
-| 14 | Screenshots | `takesScreenShotExamples` (window, element, cropped element, AShot full page, Robot with an alert), `SeleniumScreenShot` |
-| 15 | Cookies | `ReadCookieDetails` then `useStoredCookie` (save a session to a file and reuse it) |
-| 17 | Page objects | `activeElementExamples` (PageFactory) |
-| 19, 20 | Parallel, Grid | `NoSuchSessionExceptionExample`, `UnreachableBrowserExample` |
+| 1 | First script, browser options | `WaysToMaximizeExample`, `WaysToRefreshExample`, `capabilities` (incognito in Chrome, Edge, Firefox, Opera; attach to a running Chrome), `UntrustedCertificate*Example`, extension examples |
+| 2 | Locators | `SearchSuggestionsExample`, `SearchResultLinksExample`, `ActiveElementExample`, `NoSuchElementExample`, `HyperlinkExample` |
+| 3 | Element state | `ButtonExample`, `TextFieldExample`, `CheckBoxExample`, `TextUnderlinedExample`, `TooltipTitleAttributeExample`, exception examples |
+| 4 | Waits | `waits` (4 explicit waits, 3 fluent waits, implicit wait), `StaleElementReferenceExample` |
+| 5 | Actions | `actions` (7 programs), `robot.RobotMouseClickExample`, `WaysToPressEnterExample`, `TooltipHoverExample` |
+| 6 | Frames | `NestedFramesExample`, `FramesByIndexExample`, `NoSuchFrameExample` |
+| 7 | Windows | `SwitchWindowsByIndexExample`, `CloseChildWindowsExample`, `SwitchToNewWindowExample` |
+| 8 | Alerts | `AlertExample`, `ExplicitWaitAlertIsPresentExample`, `RightClickExample`, `UnhandledAlertExample` |
+| 9 | JavaScript | `ScrollWithJavaScriptExample`, `RobotScrollExample`, `HighlightElementExample`, `PrintTitleExample`, `InputWithoutSendKeysExample`, `SafariCertificateWarningExample` (Safari), `ClipboardCopyPasteExample` |
+| 11 | Tables | `WebTableExample`, `TableRowCheckboxExample`, `ItemsPriceTotalExample` |
+| 12 | Forms | `SelectDropDownExample`, `CustomDropDownExample`, `calendars` (4 date pickers), `RadioButtonExample`, `AutoCompleteExample` |
+| 13 | Files | `FileDownloadExample`, `FileUploadRobotExample` (Robot and the OS dialog), `ZipFileExample` |
+| 14 | Screenshots | `screenshots` (window, element, cropped element, AShot full page, Robot with an alert), `TimestampedScreenshotExample` |
+| 15 | Cookies | `SaveCookiesExample` then `UseStoredCookiesExample` (save a session to a file and reuse it) |
+| 17 | Page objects | `ActiveElementExample` (PageFactory) |
+| 19, 20 | Parallel, Grid | `NoSuchSessionExample`, `UnreachableBrowserExample` |
 
 ## Selenium 3 to Selenium 4
 
@@ -88,7 +88,7 @@ changed and how CI runs it: [CLASSIC-EXAMPLES.md](CLASSIC-EXAMPLES.md).
 | `implicitlyWait(10, TimeUnit.SECONDS)` | `implicitlyWait(Duration.ofSeconds(10))` | 4 |
 | JavaScript or Robot to open a tab | `driver.switchTo().newWindow(WindowType.TAB)` | 7 |
 | JavaScript to reach a shadow root | `element.getShadowRoot()` | 10 |
-| AShot for element screenshots | `element.getScreenshotAs(...)` (AShot kept in `classic.takesScreenShotExamples` for comparison) | 14 |
+| AShot for element screenshots | `element.getScreenshotAs(...)` (AShot kept in `classic.screenshots` for comparison) | 14 |
 | Chrome DevTools (CDP) for logs | WebDriver BiDi (`LogInspector`) | 18 |
 | `--headless` | `--headless=new` (Chrome and Edge) | support |
 | Selenium Grid 3 hub and node jars | Grid 4 in Docker (`selenium/hub`, `selenium/node-*`) | 20 |

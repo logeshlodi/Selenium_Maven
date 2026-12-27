@@ -1,4 +1,4 @@
-package com.lodi.selenium.classic.calendarExamples;
+package io.github.logeshlodi.selenium.classic.calendars;
 
 import java.time.Duration;
 import java.util.List;
@@ -8,14 +8,14 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.firefox.FirefoxDriver;
 
-import com.lodi.selenium.classic.Classic;
+import io.github.logeshlodi.selenium.classic.Classic;
 
 /**
  * Pick a date by reading every day cell into a {@code List} and clicking the one whose text is
  * "28". Topic 12 (forms, date fields). Runs on Firefox, as on the laptop; Selenium Manager finds
  * geckodriver, so the commented {@code webdriver.firefox.marionette} path is gone.
- * Compare {@link handleCalendar_usingXpath} (one XPath for the day) and
- * {@link handleCalendar_usingSendKeys} (type the date).
+ * Compare {@link DatePickerXpathExample} (one XPath for the day) and
+ * {@link DatePickerSendKeysExample} (type the date).
  *
  * <p>Checks that the field holds the 28th.
  *
@@ -25,7 +25,7 @@ import com.lodi.selenium.classic.Classic;
  * the same {@code #datepicker} and {@code table.ui-datepicker-calendar}, or its local copy
  * ({@code site/classic/jqueryui/datepicker-default.html}, the default).
  */
-public class handleCalendar_usingList {
+public class DatePickerListExample {
 
     public static void main(String[] args) {
         WebDriver driver = new FirefoxDriver(Classic.firefoxOptions());
@@ -41,9 +41,9 @@ public class handleCalendar_usingList {
             List<WebElement> allDates = driver.findElements(By.xpath("//table[@class='ui-datepicker-calendar']//td"));
 
             // Click the cell whose text is 28
-            for (WebElement ele : allDates) {
-                if (ele.getText().equalsIgnoreCase("28")) {
-                    ele.click();
+            for (WebElement dateCell : allDates) {
+                if (dateCell.getText().equalsIgnoreCase("28")) {
+                    dateCell.click();
                     break;
                 }
             }

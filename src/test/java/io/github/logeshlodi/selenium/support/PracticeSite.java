@@ -1,4 +1,4 @@
-package com.lodi.selenium.support;
+package io.github.logeshlodi.selenium.support;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -24,7 +24,7 @@ import com.sun.net.httpserver.HttpServer;
  * so the browser downloads them. A missing page gets a small "404 Not Found" page, as a real
  * server sends. {@code /basic_auth} asks for HTTP Basic Authentication (user {@code admin},
  * password {@code admin}, the public demo values of the-internet.herokuapp.com), for the classic
- * {@code httpWindowAuthenicationExamples}. Open {@code site.url("")} in a browser to see the
+ * {@code HttpBasicAuthenticationExample}. Open {@code site.url("")} in a browser to see the
  * list of practice pages.
  */
 public final class PracticeSite implements AutoCloseable {
