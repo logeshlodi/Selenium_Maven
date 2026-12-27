@@ -47,8 +47,8 @@ jobs:
         run: ./mvnw -B -ntp verify
       - name: Run the first script (topic 1) as a program
         run: ./mvnw -B -ntp -q exec:java -Dheadless=true
-      - name: Run a classic program as a program (exec:java, as docs/CLASSIC-EXAMPLES.md shows)
-        run: ./mvnw -B -ntp -q exec:java -Dheadless=true -Dexec.mainClass=com.lodi.selenium.classic.waitConceptExamples.ImplicitWait
+      - name: Run a classic program as a program (exec:java, as docs/classic-examples.md shows)
+        run: ./mvnw -B -ntp -q exec:java -Dheadless=true -Dexec.mainClass=io.github.logeshlodi.selenium.classic.waits.ImplicitWaitExample
       - name: List the classic programs that printed "Skipped"
         if: always()
         run: |
@@ -56,7 +56,7 @@ jobs:
             echo "### Classic programs: what was skipped in this job"
             echo
             echo "Robot and clipboard programs run in the 'classic desktop programs' job instead;"
-            echo "the others need a file or a browser that CI does not have (see docs/CLASSIC-EXAMPLES.md)."
+            echo "the others need a file or a browser that CI does not have (see docs/classic-examples.md)."
             echo
             cat target/classic/skipped.md 2>/dev/null || echo "- nothing"
           } | tee -a "$GITHUB_STEP_SUMMARY"
@@ -200,7 +200,7 @@ jobs:
           if-no-files-found: ignore
 
   classic-safari:
-    # handleSSLExamples drives Safari, which exists only on macOS. Not a gate: Safari's
+    # SafariCertificateWarningExample drives Safari, which exists only on macOS. Not a gate: Safari's
     # certificate warning page is not a documented interface, so the step may fail when Apple
     # changes it; the job shows the result in its log.
     # Weekly and by hand only: macOS runners can wait a long time for a free machine.
@@ -218,13 +218,13 @@ jobs:
           cache: maven
       - name: Allow Safari to be automated
         run: sudo safaridriver --enable
-      - name: Run handleSSLExamples on Safari
+      - name: Run SafariCertificateWarningExample on Safari
         id: safari
         continue-on-error: true
-        run: ./mvnw -B -ntp test -Dtest=ClassicProgramsRunTest -Dsurefire.failIfNoSpecifiedTests=false -Dclassic.only=handleSSLExamples
+        run: ./mvnw -B -ntp test -Dtest=ClassicProgramsRunTest -Dsurefire.failIfNoSpecifiedTests=false -Dclassic.only=SafariCertificateWarningExample
       - name: Result (this job does not block the PR)
         if: always()
-        run: echo "handleSSLExamples on Safari - ${{ steps.safari.outcome }}" | tee -a "$GITHUB_STEP_SUMMARY"
+        run: echo "SafariCertificateWarningExample on Safari - ${{ steps.safari.outcome }}" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Upload reports
         if: always()
         uses: actions/upload-artifact@v7

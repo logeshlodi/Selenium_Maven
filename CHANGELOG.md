@@ -1,5 +1,24 @@
 # Changelog
 
+## Unreleased
+
+- Renamed to the naming convention shared by all the learning repositories (nothing a program or test
+  does has changed; CI runs the same tests):
+  - base package `com.lodi.selenium` is now `io.github.logeshlodi.selenium`; Maven coordinates
+    `com.lodi:selenium-maven` are now `io.github.logeshlodi:learn-selenium-java`;
+  - topic packages `t01_first_script` … `t20_remote_grid` are now `lesson01_first_script` …
+    `lesson20_remote_grid`, and `FirstScript` is `FirstScriptExample`;
+  - the classic packages are short lowercase topics (`waitConceptExamples` is `waits`,
+    `seleniumWebElementExamples` is `webelements`, ...; `practiceSelenium` joined `screenshots`), and
+    the 61 classes with underscores or a lowercase first letter, plus the other classic programs, are
+    PascalCase names ending in `Example` (`ExplicitWait_alertIsPresent` is
+    `ExplicitWaitAlertIsPresentExample`; `UST_AutomationQuestion`, named after a company, is
+    `SwitchToNewWindowExample`). The full old-to-new list is at the end of `docs/classic-examples.md`;
+  - unclear variable names (`ele`, `s`, `s1`, `i1`, `ck`, `alt`, `list`, `filesrc`, lambda `d`...) say
+    what they hold;
+  - docs are lowercase kebab-case (`docs/CLASSIC-EXAMPLES.md` is `docs/classic-examples.md`, ...), and the
+    local practice pages for the window exercise moved from `site/classic/ust/` to `site/classic/autoparts/`.
+
 ## Classic programs on live sites again (December 2026)
 
 - The weekly live run had 40 of the 83 classic programs failing because their pages changed or went
