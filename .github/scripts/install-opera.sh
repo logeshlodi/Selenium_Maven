@@ -63,18 +63,13 @@ chmod +x "$HOME/operadriver/operadriver"
 
 binary="$(readlink -f "$(command -v opera)")"
 
-# Opera's sandbox helper must belong to root with the setuid bit, as Chrome's does; on the runner image
-# it can arrive without it, and Opera then exits at start. Ubuntu 24.04 also blocks unprivileged user
-# namespaces for programs without an AppArmor profile (Opera ships none); allow them again.
-for helper in "$(dirname "$binary")"/opera_sandbox "$(dirname "$binary")"/*sandbox*; do
-  if [ -f "$helper" ]; then sudo chown root:root "$helper" && sudo chmod 4755 "$helper" && ls -l "$helper"; fi
-done
+# Ubuntu 24.04 blocks unprivileged user namespaces for programs without an AppArmor profile, and
+# Opera ships none; allow them again (as the Edge step in ci.yml does), and make sure Opera's sandbox
+# helper keeps its root owner and setuid bit.
+helper="$(dirname "$binary")/opera_sandbox"
+if [ -f "$helper" ]; then sudo chown root:root "$helper" && sudo chmod 4755 "$helper"; fi
 sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 > /dev/null || true
 
-echo "::group::Opera smoke test (headless, prints the page title)"
-timeout 60 "$binary" --headless=new --no-first-run --disable-gpu --user-data-dir="$work/profile" \
-  --dump-dom "data:text/html,<title>opera-ok</title>" 2>&1 | tail -20 || true
-echo "::endgroup::"
 if [ -n "${GITHUB_ENV:-}" ]; then
   { echo "OPERA_BINARY=$binary"; echo "OPERA_DRIVER=$HOME/operadriver/operadriver"; } >> "$GITHUB_ENV"
 fi
