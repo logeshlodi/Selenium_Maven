@@ -39,6 +39,9 @@ public class operaIncognitoExamples {
         ChromeOptions options = Classic.chromeOptions();
         options.setBinary(opera.get().toFile());
         options.addArguments("--private");
+        // operadriver is an older chromedriver build: without this it answers in the old (pre-W3C)
+        // protocol and refuses the session with "Missing or invalid capabilities".
+        options.setExperimentalOption("w3c", true);
 
         // operadriver, when given; otherwise webdriver.chrome.driver or a chromedriver on the PATH.
         ChromeDriverService.Builder service = new ChromeDriverService.Builder();
