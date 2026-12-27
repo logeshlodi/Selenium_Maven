@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Practice Word Lookup</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Word lookup</h1>
+  <form id="lookup">
+    <input id="query-field" type="search" aria-label="Word to look up" placeholder="Type a word" autocomplete="off">
+    <button id="define-btn" type="submit">Define</button>
+  </form>
+  <p>Language: <span id="language"></span> (change it on the <a href="options.html">options page</a>)</p>
+  <div id="result" hidden>
+    <p class="headword"></p>
+    <p class="definition"></p>
+  </div>
+  <p id="message" role="status"></p>
+  <script src="data.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

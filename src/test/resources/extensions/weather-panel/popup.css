@@ -1,0 +1,6 @@
+body { font-family: system-ui, sans-serif; min-width: 280px; margin: 12px; }
+h1 { font-size: 1.2rem; margin: 0 0 8px; }
+#location { font-weight: bold; margin: 0; }
+#reading { font-size: 1.4rem; margin: 4px 0; }
+.note { color: #666; font-size: 0.8rem; }
+input { width: 100%; box-sizing: border-box; padding: 4px; margin-top: 8px; }

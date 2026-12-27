@@ -140,6 +140,45 @@ public final class Classic {
         return (ChromeOptions) Browser.CHROME.options(headless());
     }
 
+    /**
+     * {@code ChromeOptions} that let a program install a Chrome extension while it runs, with
+     * {@code driver.installWebExtension(path)}.
+     *
+     * <p>Dec 2026: Chrome 137 and later ignore {@code --load-extension}, and
+     * {@code addExtensions(crx)} relies on that switch, so the old way no longer loads anything in
+     * branded Chrome. What works now is WebDriver BiDi's {@code webExtension.install}: start the
+     * session with BiDi ({@code enableBiDi()}), let Chrome accept the command
+     * ({@code --enable-unsafe-extension-debugging}, over a pipe: {@code --remote-debugging-pipe}),
+     * then install the unpacked folder.
+     */
+    public static ChromeOptions chromeOptionsForExtensions() {
+        ChromeOptions options = chromeOptions();
+        options.enableBiDi();
+        options.addArguments("--enable-unsafe-extension-debugging", "--remote-debugging-pipe");
+        return options;
+    }
+
+    /**
+     * The folder of one of the practice extensions in {@code src/test/resources/extensions}
+     * ({@code weather-panel}, {@code word-lookup}): from the test classpath when the build copied it
+     * there, else straight from the source folder.
+     */
+    public static Path extensionFolder(String name) {
+        java.net.URL copied = Classic.class.getResource("/extensions/" + name + "/manifest.json");
+        Path folder;
+        try {
+            folder = copied != null && "file".equals(copied.getProtocol())
+                    ? Path.of(copied.toURI()).getParent()
+                    : Path.of("src", "test", "resources", "extensions", name);
+        } catch (java.net.URISyntaxException e) {
+            throw new IllegalStateException(e);
+        }
+        if (!Files.isRegularFile(folder.resolve("manifest.json"))) {
+            throw new IllegalStateException("No practice extension at " + folder.toAbsolutePath());
+        }
+        return folder.toAbsolutePath();
+    }
+
     /** {@code FirefoxOptions} with headless and the window size set. */
     public static FirefoxOptions firefoxOptions() {
         return (FirefoxOptions) Browser.FIREFOX.options(headless());
