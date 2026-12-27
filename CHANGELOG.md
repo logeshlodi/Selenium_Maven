@@ -11,6 +11,9 @@
   `classic Opera program`, and the weekly live job install Opera from Opera's apt repository with the matching
   operadriver (`.github/scripts/install-opera.sh`) and run it.
 - The live job now fails if any program other than the Safari one (which runs in the macOS job) is skipped.
+- `handleUntrustedSSL_Edge` sets a 30-second page-load timeout and tries once more in a new window, after one
+  live run hung on self-signed.badssl.com; `handleSSLExamples` waits and retries when safaridriver is still
+  closing the first session.
 
 ## Classic programs on live sites again (December 2026)
 

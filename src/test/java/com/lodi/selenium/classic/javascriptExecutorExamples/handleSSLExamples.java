@@ -6,6 +6,7 @@ import java.util.Locale;
 import org.openqa.selenium.JavascriptException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.SessionNotCreatedException;
 import org.openqa.selenium.safari.SafariDriver;
 import org.openqa.selenium.safari.SafariOptions;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -32,6 +33,11 @@ import com.lodi.selenium.classic.Classic;
  * page itself is shown; {@code -Dclassic.live=true} opens revoked.badssl.com. CI runs it on macOS
  * in a separate job that does not block the PR, because Safari's warning page is not a documented
  * interface and changes between versions.
+ *
+ * <p>Dec 2026: safaridriver allows one session at a time, and right after way 1's
+ * {@code quit()} it sometimes still holds the old one, so way 2's {@code new SafariDriver()} failed
+ * with "Driver server process died prematurely". {@link #startSafari} now waits a moment and tries
+ * again (three tries in all).
  */
 public class handleSSLExamples {
 
@@ -45,7 +51,7 @@ public class handleSSLExamples {
 
         // Way 1: the laptop's JavaScript on Safari's warning page
         boolean way1 = false;
-        WebDriver driver = new SafariDriver();
+        WebDriver driver = startSafari(new SafariOptions());
         try {
             driver.get(page);
             JavascriptExecutor js = (JavascriptExecutor) driver;
@@ -65,7 +71,7 @@ public class handleSSLExamples {
         // Way 2: Selenium 4's acceptInsecureCerts
         SafariOptions options = new SafariOptions();
         options.setAcceptInsecureCerts(true);
-        driver = new SafariDriver(options);
+        driver = startSafari(options);
         try {
             driver.get(page);
             boolean shown = waitForTitle(driver, expectedTitle);
@@ -73,6 +79,26 @@ public class handleSSLExamples {
             Classic.check(shown, "Safari shows the page with acceptInsecureCerts=true");
         } finally {
             driver.quit();
+        }
+    }
+
+    /** A new Safari session; tries again after a pause while safaridriver is still closing the last one. */
+    private static WebDriver startSafari(SafariOptions options) {
+        for (int attempt = 1; ; attempt++) {
+            try {
+                return new SafariDriver(options);
+            } catch (SessionNotCreatedException e) {
+                if (attempt == 3) {
+                    throw e;
+                }
+                System.out.println("Safari did not start (" + attempt + " of 3), trying again in 3 seconds");
+                try {
+                    Thread.sleep(3000);
+                } catch (InterruptedException interrupted) {
+                    Thread.currentThread().interrupt();
+                    throw e;
+                }
+            }
         }
     }
 
