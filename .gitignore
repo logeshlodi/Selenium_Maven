@@ -17,7 +17,7 @@ Thumbs.db
 # Run output
 *.log
 
-# Laptop-only files, never committed (see docs/CLASSIC-EXAMPLES.md):
+# Laptop-only files, never committed (see docs/classic-examples.md):
 # third-party browser extensions, saved session cookies, screenshots from runs, e-books, Copilot memory
 *.crx
 Cookies.data

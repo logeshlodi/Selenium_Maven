@@ -47,8 +47,8 @@ jobs:
         run: ./mvnw -B -ntp verify
       - name: Run the first script (topic 1) as a program
         run: ./mvnw -B -ntp -q exec:java -Dheadless=true
-      - name: Run a classic program as a program (exec:java, as docs/CLASSIC-EXAMPLES.md shows)
-        run: ./mvnw -B -ntp -q exec:java -Dheadless=true -Dexec.mainClass=com.lodi.selenium.classic.waitConceptExamples.ImplicitWait
+      - name: Run a classic program as a program (exec:java, as docs/classic-examples.md shows)
+        run: ./mvnw -B -ntp -q exec:java -Dheadless=true -Dexec.mainClass=io.github.logeshlodi.selenium.classic.waits.ImplicitWaitExample
       - name: List the classic programs that printed "Skipped"
         if: always()
         run: |
@@ -56,7 +56,7 @@ jobs:
             echo "### Classic programs: what was skipped in this job"
             echo
             echo "Robot and clipboard programs run in the 'classic desktop programs' job instead, the Opera"
-            echo "program in the 'classic Opera program' job and the Safari one in the macOS job (see docs/CLASSIC-EXAMPLES.md)."
+            echo "program in the 'classic Opera program' job and the Safari one in the macOS job (see docs/classic-examples.md)."
             echo
             cat target/classic/skipped.md 2>/dev/null || echo "- nothing"
           } | tee -a "$GITHUB_STEP_SUMMARY"
@@ -153,7 +153,7 @@ jobs:
           if-no-files-found: ignore
 
   classic-opera:
-    # operaIncognitoExamples drives Opera with operadriver. GitHub's runners have no Opera, so
+    # OperaPrivateExample drives Opera with operadriver. GitHub's runners have no Opera, so
     # this job installs it from Opera's apt repository with the operadriver made for that version
     # (.github/scripts/install-opera.sh), then runs the program on a virtual screen.
     name: classic Opera program (Opera + operadriver, xvfb)
@@ -179,14 +179,14 @@ jobs:
             fluxbox > /dev/null 2>&1 &
             sleep 2
             ./mvnw -B -ntp test -Dtest=ClassicProgramsRunTest -Dsurefire.failIfNoSpecifiedTests=false \
-              -Dclassic.only=operaIncognitoExamples -Dheadless=false \
+              -Dclassic.only=OperaPrivateExample -Dheadless=false \
               -Dopera.binary="$OPERA_BINARY" -Dopera.driver="$OPERA_DRIVER"'
       - name: Fail if the Opera program was skipped
         run: |
           if grep -q '<skipped' target/surefire-reports/TEST-*Classic*.xml; then
-            echo "operaIncognitoExamples was skipped although Opera is installed" && exit 1
+            echo "OperaPrivateExample was skipped although Opera is installed" && exit 1
           fi
-          echo "operaIncognitoExamples ran on $("$OPERA_BINARY" --version)" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "OperaPrivateExample ran on $("$OPERA_BINARY" --version)" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Upload reports
         if: always()
         uses: actions/upload-artifact@v7
@@ -217,7 +217,7 @@ jobs:
         # Ubuntu 24.04 blocks unprivileged user namespaces for programs without an AppArmor profile;
         # Chrome's package brings one, Edge's does not, so Edge exits at start. This allows them again.
         run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-      - name: Install Opera and its operadriver (for operaIncognitoExamples)
+      - name: Install Opera and its operadriver (for OperaPrivateExample)
         env:
           GH_TOKEN: ${{ github.token }}
         run: .github/scripts/install-opera.sh
@@ -234,7 +234,7 @@ jobs:
       - name: Fail if a program was skipped (only the Safari one may be; it runs in the macOS job)
         run: |
           echo "Skipped in this job:" && cat target/classic/skipped.md 2>/dev/null || echo "- nothing"
-          if grep -v 'handleSSLExamples' target/classic/skipped.md 2>/dev/null | grep -q .; then
+          if grep -v 'SafariCertificateWarningExample' target/classic/skipped.md 2>/dev/null | grep -q .; then
             echo "A classic program other than the Safari one was skipped" && exit 1
           fi
       - name: Summary of the live run
@@ -254,7 +254,7 @@ jobs:
           if-no-files-found: ignore
 
   classic-safari:
-    # handleSSLExamples drives Safari, which exists only on macOS. Not a gate: Safari's
+    # SafariCertificateWarningExample drives Safari, which exists only on macOS. Not a gate: Safari's
     # certificate warning page is not a documented interface, so the step may fail when Apple
     # changes it; the job shows the result in its log.
     # Weekly and by hand only: macOS runners can wait a long time for a free machine.
@@ -272,13 +272,13 @@ jobs:
           cache: maven
       - name: Allow Safari to be automated
         run: sudo safaridriver --enable
-      - name: Run handleSSLExamples on Safari
+      - name: Run SafariCertificateWarningExample on Safari
         id: safari
         continue-on-error: true
-        run: ./mvnw -B -ntp test -Dtest=ClassicProgramsRunTest -Dsurefire.failIfNoSpecifiedTests=false -Dclassic.only=handleSSLExamples
+        run: ./mvnw -B -ntp test -Dtest=ClassicProgramsRunTest -Dsurefire.failIfNoSpecifiedTests=false -Dclassic.only=SafariCertificateWarningExample
       - name: Result (this job does not block the PR)
         if: always()
-        run: echo "handleSSLExamples on Safari - ${{ steps.safari.outcome }}" | tee -a "$GITHUB_STEP_SUMMARY"
+        run: echo "SafariCertificateWarningExample on Safari - ${{ steps.safari.outcome }}" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Upload reports
         if: always()
         uses: actions/upload-artifact@v7

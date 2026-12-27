@@ -1,7 +1,7 @@
 # Practice Chrome extensions
 
 Two tiny Manifest V3 extensions written for this repository, so the extension lessons
-(`classic.advanceSeleniumExamples.AutomateWeatherApp` and `ChromeExtDictionary`) run anywhere,
+(`classic.advanced.WeatherExtensionExample` and `DictionaryExtensionExample`) run anywhere,
 CI included, without downloading other people's extensions from the Chrome Web Store.
 
 | Folder | Pages | What the program checks |

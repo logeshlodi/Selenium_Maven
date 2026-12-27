@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Installs Opera (stable) and the operadriver made for it, for the Opera lesson
-# (classic.desiredCapabilitiesExamples.operaIncognitoExamples) on Ubuntu CI runners.
+# (classic.capabilities.OperaPrivateExample) on Ubuntu CI runners.
 #
 # 1. Opera from Opera's own apt repository (deb.opera.com).
 # 2. operadriver from github.com/operasoftware/operachromiumdriver/releases: each release says

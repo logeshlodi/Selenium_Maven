@@ -1,6 +1,6 @@
 # Selenium with Maven: from the first script to an enterprise setup
 
-[![CI](https://github.com/logeshlodi/Selenium_Maven/actions/workflows/ci.yml/badge.svg)](https://github.com/logeshlodi/Selenium_Maven/actions/workflows/ci.yml)
+[![CI](https://github.com/logeshlodi/learn-selenium-java/actions/workflows/ci.yml/badge.svg)](https://github.com/logeshlodi/learn-selenium-java/actions/workflows/ci.yml)
 ![Java 25](https://img.shields.io/badge/Java-25-007396)
 ![Selenium 4.55](https://img.shields.io/badge/Selenium-4.55-43B02A)
 ![JUnit 6.1](https://img.shields.io/badge/JUnit-6.1-25A162)
@@ -13,7 +13,7 @@ Every example is a JUnit test that runs against practice pages shipped in the re
 so `./mvnw verify` proves the whole guide still works on Chrome, Firefox and Edge.
 Next to the tests, 83 earlier `main()` programs show **more ways** to do the same topics. They run in
 CI too, on local copies of the practice sites they were written for, and on the live sites with
-`-Dclassic.live=true` ([docs/CLASSIC-EXAMPLES.md](docs/CLASSIC-EXAMPLES.md)).
+`-Dclassic.live=true` ([docs/classic-examples.md](docs/classic-examples.md)).
 
 ## Learning objectives
 
@@ -35,24 +35,25 @@ CI too, on local copies of the practice sites they were written for, and on the 
 | AssertJ | 3.27.7 | fluent and soft assertions |
 | SLF4J | 2.0.20 | logging from tests and the extension |
 | Surefire, Surefire report | 3.7.0 | test runs and the HTML report |
-| AShot, commons-io | 1.5.4, 2.22.0 | only for two classic screenshot programs (`classic.takesScreenShotExamples`) |
+| AShot, commons-io | 1.5.4, 2.22.0 | only for two classic screenshot programs (`classic.screenshots`) |
 
 ## Architecture
 
 ```
-Selenium_Maven/
+learn-selenium-java/
 ├── pom.xml                      dependencies, plugins, profiles (smoke, no-browser)
 ├── mvnw, mvnw.cmd, .mvn/        Maven wrapper
 ├── docker-compose.yml           local Selenium Grid: hub, Chrome and Firefox nodes (topic 20)
 └── src/test
-    ├── java/com/lodi/selenium
-    │   ├── support/             Browser factory, Settings, BrowserExtension, @BrowserTest, PracticeSite
-    │   ├── t01_first_script/    the original script as a main() program and as a test
-    │   ├── t02_locators … t16_data_driven
-    │   ├── t17_page_objects/    pages/ (page objects), components/ (NavBar)
-    │   ├── t18_bidi … t19_parallel
-    │   ├── t20_remote_grid/     RemoteWebDriver on a Grid
-    │   └── classic/             earlier main() programs: more ways per topic (run by ClassicProgramsRunTest)
+    ├── java/io/github/logeshlodi/selenium
+    │   ├── support/                  Browser factory, Settings, BrowserExtension, @BrowserTest, PracticeSite
+    │   ├── lesson01_first_script/    the original script as a main() program and as a test
+    │   ├── lesson02_locators … lesson16_data_driven
+    │   ├── lesson17_page_objects/    pages/ (page objects), components/ (NavBar)
+    │   ├── lesson18_bidi … lesson19_parallel
+    │   ├── lesson20_remote_grid/     RemoteWebDriver on a Grid
+    │   └── classic/                  earlier main() programs, one topic package each (waits, frames...):
+    │                                 more ways per topic, run by ClassicProgramsRunTest
     └── resources
         ├── junit-platform.properties    parallel, timeout and temp dir settings
         ├── simplelogger.properties      log format
@@ -76,30 +77,30 @@ runs all of them; `-Dclassic.live=true` opens the public sites instead, which a 
 
 | # | Topic | Start with |
 | --- | --- | --- |
-| 1 | First script: open, read title, URL and source, quit | `t01_first_script/FirstScript` |
-| 2 | Locators, including relative locators | `t02_locators/LocatorsTest` |
-| 3 | Element state and assertions, soft assertions | `t03_elements` |
-| 4 | Waits: explicit, fluent, implicit | `t04_waits` |
-| 5 | Mouse and keyboard actions | `t05_actions` |
-| 6 | Frames | `t06_frames` |
-| 7 | Windows and tabs | `t07_windows` |
-| 8 | Alerts | `t08_alerts` |
-| 9 | JavaScript executor and scrolling | `t09_javascript` |
-| 10 | Shadow DOM | `t10_shadow_dom` |
-| 11 | Tables | `t11_tables` |
-| 12 | Forms and drop-downs | `t12_forms` |
-| 13 | File upload and download | `t13_files` |
-| 14 | Screenshots | `t14_screenshots` |
-| 15 | Cookies | `t15_cookies` |
-| 16 | Data-driven tests | `t16_data_driven` |
-| 17 | Page Object Model and components | `t17_page_objects/PageObjectsTest` |
-| 18 | WebDriver BiDi: console and JavaScript errors | `t18_bidi` |
-| 19 | Parallel execution | `t19_parallel` |
-| 20 | Selenium Grid and Docker | `t20_remote_grid` |
+| 1 | First script: open, read title, URL and source, quit | `lesson01_first_script/FirstScriptExample` |
+| 2 | Locators, including relative locators | `lesson02_locators/LocatorsTest` |
+| 3 | Element state and assertions, soft assertions | `lesson03_elements` |
+| 4 | Waits: explicit, fluent, implicit | `lesson04_waits` |
+| 5 | Mouse and keyboard actions | `lesson05_actions` |
+| 6 | Frames | `lesson06_frames` |
+| 7 | Windows and tabs | `lesson07_windows` |
+| 8 | Alerts | `lesson08_alerts` |
+| 9 | JavaScript executor and scrolling | `lesson09_javascript` |
+| 10 | Shadow DOM | `lesson10_shadow_dom` |
+| 11 | Tables | `lesson11_tables` |
+| 12 | Forms and drop-downs | `lesson12_forms` |
+| 13 | File upload and download | `lesson13_files` |
+| 14 | Screenshots | `lesson14_screenshots` |
+| 15 | Cookies | `lesson15_cookies` |
+| 16 | Data-driven tests | `lesson16_data_driven` |
+| 17 | Page Object Model and components | `lesson17_page_objects/PageObjectsTest` |
+| 18 | WebDriver BiDi: console and JavaScript errors | `lesson18_bidi` |
+| 19 | Parallel execution | `lesson19_parallel` |
+| 20 | Selenium Grid and Docker | `lesson20_remote_grid` |
 
-Details, the Selenium 3 to 4 table and what to learn next: [docs/LEARNING-ROADMAP.md](docs/LEARNING-ROADMAP.md).
+Details, the Selenium 3 to 4 table and what to learn next: [docs/learning-roadmap.md](docs/learning-roadmap.md).
 More ways for each topic, from the earlier `main()` programs (different ways to refresh, maximize,
-search, scroll, pick a date, take a screenshot, wait...): [docs/CLASSIC-EXAMPLES.md](docs/CLASSIC-EXAMPLES.md).
+search, scroll, pick a date, take a screenshot, wait...): [docs/classic-examples.md](docs/classic-examples.md).
 
 ## Prerequisites
 
@@ -109,16 +110,16 @@ search, scroll, pick a date, take a screenshot, wait...): [docs/CLASSIC-EXAMPLES
 
 ## Running
 
-All commands run in the `Selenium_Maven` folder. On Windows use `mvnw.cmd` instead of `./mvnw`.
+All commands run in the `learn-selenium-java` folder. On Windows use `mvnw.cmd` instead of `./mvnw`.
 
 | What | Command |
 | --- | --- |
 | The first script as a program, browser visible | `./mvnw -q test-compile exec:java -Dheadless=false` |
 | The first script on another page | `./mvnw -q test-compile exec:java -Dexec.args="https://www.selenium.dev/selenium/web/web-form.html 'Web form'"` |
-| A classic program | `./mvnw -q test-compile exec:java -Dexec.mainClass=com.lodi.selenium.classic.waitConceptExamples.ImplicitWait` |
+| A classic program | `./mvnw -q test-compile exec:java -Dexec.mainClass=io.github.logeshlodi.selenium.classic.waits.ImplicitWaitExample` |
 | Everything | `./mvnw verify` |
 | Compile and run only the tests that need no browser | `./mvnw verify -Pno-browser` |
-| One topic | `./mvnw test -Dtest='com.lodi.selenium.t04_waits.**'` |
+| One topic | `./mvnw test -Dtest='io.github.logeshlodi.selenium.lesson04_waits.**'` |
 | One class or method | `./mvnw test -Dtest=WaitsTest` or `-Dtest=WaitsTest#fluentWait` |
 | Smoke tests only | `./mvnw test -Psmoke` |
 | Firefox, visible | `./mvnw test -Dbrowser=firefox -Dheadless=false` |
@@ -151,12 +152,12 @@ No passwords or keys live in the code; a cloud Grid's key belongs in a CI secret
 
 - **IntelliJ IDEA**: File > Open > `pom.xml` > Open as Project. Set the project SDK to 25.
   Run any test with the green arrow; add `-Dheadless=false` in the run configuration to watch the browser.
-- **Eclipse**: File > Import > Maven > Existing Maven Projects > `Selenium_Maven`. Needs a JDK 25 under
+- **Eclipse**: File > Import > Maven > Existing Maven Projects > `learn-selenium-java`. Needs a JDK 25 under
   Preferences > Java > Installed JREs. Right-click a class > Run As > JUnit Test.
 - **VS Code**: install the "Extension Pack for Java" (recommended in `.vscode/extensions.json`), open the
-  `Selenium_Maven` folder, and use the Testing view.
+  `learn-selenium-java` folder, and use the Testing view.
 
-More, including common errors: [docs/SETUP-AND-TROUBLESHOOTING.md](docs/SETUP-AND-TROUBLESHOOTING.md).
+More, including common errors: [docs/setup-and-troubleshooting.md](docs/setup-and-troubleshooting.md).
 
 ## CI/CD
 
@@ -167,7 +168,7 @@ More, including common errors: [docs/SETUP-AND-TROUBLESHOOTING.md](docs/SETUP-AN
 - `remote tests`: a `selenium/standalone-chrome` container acts as the Grid, and the job fails if the Grid test was skipped.
 - `classic desktop programs` and `classic Opera program`: the Robot/clipboard programs on a virtual screen, and the
   Opera program on Opera with its operadriver (the job installs both). Weekly and by hand, two more jobs run all 83
-  classic programs on their live sites and the Safari one on macOS (see [docs/CLASSIC-EXAMPLES.md](docs/CLASSIC-EXAMPLES.md)).
+  classic programs on their live sites and the Safari one on macOS (see [docs/classic-examples.md](docs/classic-examples.md)).
 
 Dependabot proposes Maven and GitHub Actions updates weekly, grouped (Selenium, JUnit, test libraries, plugins).
 
@@ -183,14 +184,14 @@ Dependabot proposes Maven and GitHub Actions updates weekly, grouped (Selenium, 
 
 ## Interview preparation
 
-[docs/INTERVIEW-PREP.md](docs/INTERVIEW-PREP.md) has beginner, intermediate and advanced questions,
+[docs/interview-prep.md](docs/interview-prep.md) has beginner, intermediate and advanced questions,
 enterprise scenarios, common mistakes and trade-offs for every topic, each linked to the code that answers it.
-[docs/ENTERPRISE-NOTES.md](docs/ENTERPRISE-NOTES.md) explains why enterprises use each approach and when not to.
+[docs/enterprise-notes.md](docs/enterprise-notes.md) explains why enterprises use each approach and when not to.
 
 ## Modernization
 
 This repository started in 2021 as a Maven quickstart with one Selenium `main()` script.
-[docs/MODERNIZATION-REPORT.md](docs/MODERNIZATION-REPORT.md) is the validation report: scores,
+[docs/modernization-report.md](docs/modernization-report.md) is the validation report: scores,
 file-by-file changes, dependencies, compatibility, risks and future work. [CHANGELOG.md](CHANGELOG.md) lists the changes.
 
 ## Related repositories

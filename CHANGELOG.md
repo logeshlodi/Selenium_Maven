@@ -1,19 +1,40 @@
 # Changelog
 
+## Unreleased
+
+- Renamed to the naming convention shared by all the learning repositories (nothing a program or test
+  does has changed; CI runs the same tests):
+  - base package `com.lodi.selenium` is now `io.github.logeshlodi.selenium`; Maven coordinates
+    `com.lodi:selenium-maven` are now `io.github.logeshlodi:learn-selenium-java`;
+  - topic packages `t01_first_script` … `t20_remote_grid` are now `lesson01_first_script` …
+    `lesson20_remote_grid`, and `FirstScript` is `FirstScriptExample`;
+  - the classic packages are short lowercase topics (`waitConceptExamples` is `waits`,
+    `seleniumWebElementExamples` is `webelements`, ...; `practiceSelenium` joined `screenshots`), and
+    the 61 classes with underscores or a lowercase first letter, plus the other classic programs, are
+    PascalCase names ending in `Example` (`ExplicitWait_alertIsPresent` is
+    `ExplicitWaitAlertIsPresentExample`; `UST_AutomationQuestion`, named after a company, is
+    `SwitchToNewWindowExample`). The full old-to-new list is at the end of `docs/classic-examples.md`;
+  - unclear variable names (`ele`, `s`, `s1`, `i1`, `ck`, `alt`, `list`, `filesrc`, lambda `d`...) say
+    what they hold;
+  - docs are lowercase kebab-case (`docs/CLASSIC-EXAMPLES.md` is `docs/classic-examples.md`, ...), and the
+    local practice pages for the window exercise moved from `site/classic/ust/` to `site/classic/autoparts/`.
+
 ## Every classic program runs in CI (December 2026)
 
-- `AutomateWeatherApp` and `ChromeExtDictionary` were skipped everywhere: they needed third-party `.crx` files that
+- `advanced.WeatherExtensionExample` and `advanced.DictionaryExtensionExample` (were `AutomateWeatherApp` and `ChromeExtDictionary`) were skipped everywhere: they needed third-party `.crx` files that
   are not in the repository, and branded Chrome 137+ ignores `--load-extension` (which `addExtensions(crx)` uses).
   They now install two small Manifest V3 extensions written for this repository
   (`src/test/resources/extensions/weather-panel`, `word-lookup`) with `driver.installWebExtension(path)` over
   WebDriver BiDi (`Classic.chromeOptionsForExtensions()`), and run in `verify` on Ubuntu and Windows.
-- `operaIncognitoExamples` takes `-Dopera.driver=` (Opera's operadriver) and sends `w3c: true`. A new blocking job,
+- `capabilities.OperaPrivateExample` takes `-Dopera.driver=` (Opera's operadriver) and sends `w3c: true`. A new blocking job,
   `classic Opera program`, and the weekly live job install Opera from Opera's apt repository with the matching
   operadriver (`.github/scripts/install-opera.sh`) and run it.
 - The live job now fails if any program other than the Safari one (which runs in the macOS job) is skipped.
-- `handleUntrustedSSL_Edge` sets a 30-second page-load timeout and tries once more in a new window, after one
-  live run hung on self-signed.badssl.com; `handleSSLExamples` waits and retries when safaridriver is still
+- `advanced.UntrustedCertificateEdgeExample` sets a 30-second page-load timeout and tries once more in a new window, after one
+  live run hung on self-signed.badssl.com; `javascript.SafariCertificateWarningExample` waits and retries when safaridriver is still
   closing the first session.
+- `interview.SearchSuggestionsExample` waits for Wikipedia's page to load, waits 20 seconds for the suggestions
+  and types again once if none show.
 
 ## Classic programs on live sites again (December 2026)
 
