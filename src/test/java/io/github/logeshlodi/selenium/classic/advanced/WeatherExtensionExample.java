@@ -21,7 +21,7 @@ import io.github.logeshlodi.selenium.classic.Classic;
  *
  * <p>The {@code .crx} file is a third-party weather extension and is not in the repository.
  * Download it yourself and pass its path:
- * {@code -Dextension.weather=Extension/WeatherExtensionExample.crx}. Without it the program says so
+ * {@code -Dextension.weather=extensions/automate-weather-app.crx}. Without it the program says so
  * and stops. The extension id in the address belongs to that extension. Chrome loads extensions
  * only with a visible window (or {@code --headless=new}). The {@code Thread.sleep} calls became
  * explicit waits. Without the file the program prints "Skipped: needs ..." (CI has no such file),

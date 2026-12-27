@@ -19,7 +19,7 @@ import io.github.logeshlodi.selenium.classic.Classic;
  * the options page switches the language, and the lookup runs again. Topic 1 (browser options).
  *
  * <p>The {@code .crx} file is a third-party extension and is not in the repository. Pass its
- * path with {@code -Dextension.dictionary=Extension/DictionaryExtensionExample.crx}; without it the
+ * path with {@code -Dextension.dictionary=extensions/chrome-dictionary.crx}; without it the
  * program prints "Skipped: needs ..." and stops (CI has no such file). {@code Thread.sleep(5000)}
  * became an explicit wait, and each lookup is checked.
  */

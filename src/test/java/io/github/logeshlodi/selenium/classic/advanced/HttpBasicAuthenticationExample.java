@@ -20,7 +20,7 @@ import io.github.logeshlodi.selenium.classic.Classic;
  * <ol>
  *   <li>The laptop way: load a third-party "basic auth" Chrome extension, enter the URL, user
  *       name and password on the extension's page, then open the site. The {@code .crx} is not in
- *       the repository: pass {@code -Dextension.basicauth=Extension/httpWindowAuthenication.crx}.</li>
+ *       the repository: pass {@code -Dextension.basicauth=extensions/http-window-authentication.crx}.</li>
  *   <li>The Selenium 4 way, used when no extension is given (and in CI):
  *       {@code HasAuthentication.register} answers the pop-up for Chrome and Edge. No extension needed.</li>
  * </ol>
