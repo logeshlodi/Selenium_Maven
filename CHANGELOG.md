@@ -1,5 +1,17 @@
 # Changelog
 
+## Every classic program runs in CI (December 2026)
+
+- `AutomateWeatherApp` and `ChromeExtDictionary` were skipped everywhere: they needed third-party `.crx` files that
+  are not in the repository, and branded Chrome 137+ ignores `--load-extension` (which `addExtensions(crx)` uses).
+  They now install two small Manifest V3 extensions written for this repository
+  (`src/test/resources/extensions/weather-panel`, `word-lookup`) with `driver.installWebExtension(path)` over
+  WebDriver BiDi (`Classic.chromeOptionsForExtensions()`), and run in `verify` on Ubuntu and Windows.
+- `operaIncognitoExamples` takes `-Dopera.driver=` (Opera's operadriver) and sends `w3c: true`. A new blocking job,
+  `classic Opera program`, and the weekly live job install Opera from Opera's apt repository with the matching
+  operadriver (`.github/scripts/install-opera.sh`) and run it.
+- The live job now fails if any program other than the Safari one (which runs in the macOS job) is skipped.
+
 ## Classic programs on live sites again (December 2026)
 
 - The weekly live run had 40 of the 83 classic programs failing because their pages changed or went

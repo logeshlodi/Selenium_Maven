@@ -1,0 +1,23 @@
+name: probe opera (temporary)
+on:
+  push:
+    branches: [fix/run-every-program]
+    paths: ['.github/scripts/install-opera.sh', '.github/workflows/probe-opera.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo apt-get update -q && sudo apt-get install -y -q xvfb fluxbox
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: .github/scripts/install-opera.sh
+      - run: ls -l "$(dirname "$OPERA_BINARY")"
+      - name: Opera under xvfb, and operadriver verbose
+        run: |
+          xvfb-run -a bash -c 'timeout 40 "$OPERA_BINARY" --no-first-run --user-data-dir=/tmp/p2 --enable-logging=stderr --v=0 about:blank 2>&1 | tail -30' || true
+          "$OPERA_DRIVER" --port=9515 --verbose --log-path=/tmp/od.log & sleep 2
+          curl -s -X POST localhost:9515/session -H 'Content-Type: application/json' -d "{\"capabilities\":{\"alwaysMatch\":{\"goog:chromeOptions\":{\"binary\":\"$OPERA_BINARY\",\"w3c\":true,\"args\":[\"--headless=new\",\"--private\"]}}}}" | head -c 2000; echo
+          grep -iE "error|exit|launch|command line" /tmp/od.log | head -40
