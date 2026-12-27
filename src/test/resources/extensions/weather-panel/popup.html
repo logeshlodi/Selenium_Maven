@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Practice Weather Panel</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <h1>Weather</h1>
+  <p id="location">London, United Kingdom</p>
+  <p id="reading">12 °C, light rain</p>
+  <p class="note">Sample readings for practice, not live weather.</p>
+
+  <button id="search_popup_page" type="button">Change place</button>
+
+  <form id="search" hidden>
+    <input id="city" type="search" aria-label="Enter the city or ZIP code" placeholder="Enter the city or ZIP code" autocomplete="off">
+    <p id="message" role="status"></p>
+  </form>
+
+  <script src="data.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

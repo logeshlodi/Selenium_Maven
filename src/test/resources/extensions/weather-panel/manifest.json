@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Practice Weather Panel",
+  "version": "1.0.0",
+  "description": "A practice extension for Selenium lessons: a popup that shows a sample weather reading for a place you search.",
+  "action": {
+    "default_title": "Practice Weather Panel",
+    "default_popup": "popup.html"
+  }
+}

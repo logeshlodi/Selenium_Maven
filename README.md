@@ -166,6 +166,9 @@ More, including common errors: [docs/setup-and-troubleshooting.md](docs/setup-an
 - `verify` on Ubuntu and Windows: every test on headless Chrome, then the topic 1 program, reports uploaded.
 - `browser tests`: the ui tests again on Firefox (Ubuntu) and Edge (Windows).
 - `remote tests`: a `selenium/standalone-chrome` container acts as the Grid, and the job fails if the Grid test was skipped.
+- `classic desktop programs` and `classic Opera program`: the Robot/clipboard programs on a virtual screen, and the
+  Opera program on Opera with its operadriver (the job installs both). Weekly and by hand, two more jobs run all 83
+  classic programs on their live sites and the Safari one on macOS (see [docs/classic-examples.md](docs/classic-examples.md)).
 
 Dependabot proposes Maven and GitHub Actions updates weekly, grouped (Selenium, JUnit, test libraries, plugins).
 

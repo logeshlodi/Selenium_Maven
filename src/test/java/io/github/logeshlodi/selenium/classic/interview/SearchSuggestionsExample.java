@@ -4,6 +4,8 @@ import java.time.Duration;
 import java.util.List;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -26,6 +28,11 @@ import io.github.logeshlodi.selenium.classic.Classic;
  * ({@code -Dclassic.live=true}), or its local copy ({@code site/classic/wikipedia}, the default).
  * The programs that only open Google's home page still pass there and keep it.
  * Its suggestions are article titles, so the program clicks the first one with "season" in it.
+ *
+ * <p>Dec 2026 (later): in one live run of the same program in Selenium_WithoutMaven no
+ * suggestions appeared within 10 seconds (the page's script was not listening yet, or the request
+ * was slow). The program now waits for the page to finish loading before it types, waits up to
+ * 20 seconds, and if nothing shows, types the text again once.
  */
 public class SearchSuggestionsExample {
 
@@ -34,13 +41,23 @@ public class SearchSuggestionsExample {
         try {
             driver.manage().window().maximize();
             driver.get(Classic.page("classic/wikipedia/index.html", "https://www.wikipedia.org/"));
+            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
+            wait.until(webDriver -> "complete".equals(((JavascriptExecutor) webDriver).executeScript("return document.readyState")));
             WebElement searchBox = driver.findElement(By.name("search"));
             searchBox.sendKeys("Game of Thrones");
 
             // Wait until the suggestions are shown, instead of sleeping for a fixed 5 seconds.
             By suggestionsLocator = By.cssSelector(".suggestions-dropdown .suggestion-title");
-            List<WebElement> searchSuggestions = new WebDriverWait(driver, Duration.ofSeconds(10))
-                    .until(ExpectedConditions.visibilityOfAllElementsLocatedBy(suggestionsLocator));
+            List<WebElement> searchSuggestions;
+            try {
+                searchSuggestions = wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(suggestionsLocator));
+            } catch (TimeoutException e) {
+                // Type again: a new input event makes the page ask for suggestions once more.
+                System.out.println("No suggestions yet; typing the text again");
+                searchBox.clear();
+                searchBox.sendKeys("Game of Thrones");
+                searchSuggestions = wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(suggestionsLocator));
+            }
             Classic.check(!searchSuggestions.isEmpty(), "the search box shows suggestions while typing");
 
             String clicked = null;

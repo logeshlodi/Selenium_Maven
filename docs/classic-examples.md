@@ -117,7 +117,8 @@ On Windows use `mvnw.cmd`. To run all of them the way CI does:
 | --- | --- | --- |
 | `verify (ubuntu-latest)`, `verify (windows-latest)` | `ClassicProgramsRunTest` runs all 83 programs' `main()` headless on the local pages, inside `./mvnw verify`; it also fails if one of the 83 goes missing. One program also runs through `exec:java`. The job summary lists what was skipped. | yes |
 | `classic desktop programs (Robot, clipboard, xvfb)` | the 8 `@NeedsDesktop` programs, on a virtual screen (Xvfb + Fluxbox) with a visible browser and `-Dclassic.desktop=required`, so a missing desktop fails instead of skipping | yes |
-| `classic programs on live sites` | all 83 with `-Dclassic.live=true` on Xvfb, every Monday and by hand (Actions, CI, Run workflow) | no: the sites are not ours |
+| `classic Opera program (Opera + operadriver, xvfb)` | `capabilities.OperaPrivateExample`: installs Opera from Opera's apt repository and the operadriver made for it (`.github/scripts/install-opera.sh`), then runs the program; fails if it was skipped | yes |
+| `classic programs on live sites` | all 83 with `-Dclassic.live=true` on Xvfb (Opera installed as above), every Monday and by hand (Actions, CI, Run workflow); fails if any program but the Safari one is skipped | no: the sites are not ours |
 | `classic Safari program (macOS)` | `SafariCertificateWarningExample` on Safari, every Monday and by hand | no: Safari's warning page is not a documented interface, and macOS runners can queue for a long time |
 
 Programs that use `java.awt.Robot` or the system clipboard need a screen and a visible, focused
@@ -129,20 +130,31 @@ the desktop job runs them for real.
 
 | Program | Needs | Pass it with | In CI |
 | --- | --- | --- | --- |
-| `advanced.WeatherExtensionExample` | a weather Chrome extension (`.crx`) | `-Dextension.weather=<path>` | prints `Skipped: needs the weather extension (.crx)` |
-| `advanced.DictionaryExtensionExample` | a dictionary Chrome extension (`.crx`) | `-Dextension.dictionary=<path>` | prints `Skipped: needs the dictionary extension (.crx)` |
 | `advanced.HttpBasicAuthenticationExample` | optional: a basic-auth Chrome extension (`.crx`); without it Selenium 4's `HasAuthentication` is used | `-Dextension.basicauth=<path>` | runs the `HasAuthentication` way |
-| `capabilities.OperaPrivateExample` | Opera installed | `-Dopera.binary=<path to opera.exe>` | prints `Skipped: needs Opera's program file` |
+| `capabilities.OperaPrivateExample` | Opera installed, and Opera's operadriver for that version (github.com/operasoftware/operachromiumdriver/releases) | `-Dopera.binary=<path to opera.exe> -Dopera.driver=<path to operadriver>` | `Skipped: needs Opera's program file` in `verify`; runs in the Opera job and the live job, which install both |
 | `javascript.SafariCertificateWarningExample` | Safari (macOS only) | run on a Mac | `Skipped: needs Safari` on Ubuntu and Windows; runs in the macOS job |
 | `capabilities.AttachToRunningBrowserExample` | optional: your own Chrome started with `--remote-debugging-port` | `-Ddebugger.address=localhost:9222` | starts its own Chrome with a debugging port and attaches to it |
 | `advanced.ZipFileExample` | optional: your own `.zip` to unzip | `-Dzip.file=<path>` | zips and unzips a folder it makes |
 | `advanced.FileUploadRobotExample` | optional: the file to upload | `-Dupload.file=<path>` | uploads a file it writes (desktop job) |
 | `cookies.UseStoredCookiesExample` | the file `SaveCookiesExample` writes | runs `SaveCookiesExample` first when the file is missing | runs |
 
-Chrome extensions are other people's software, so they are not committed. Download the extension
-from the Chrome Web Store with a `.crx` downloader, or pack an installed one (`chrome://extensions`,
-Developer mode, "Pack extension"), keep it outside the repository (`*.crx` is ignored by git) and pass
-its path. Without the file, the program prints what it needs and stops.
+### Chrome extensions (December 2026)
+
+`advanced.WeatherExtensionExample` and `advanced.DictionaryExtensionExample` (laptop names
+`AutomateWeatherApp` and `ChromeExtDictionary`) used to load third-party extensions from `.crx` files
+that were never in the repository, so they were skipped everywhere but the laptop. They could not
+have run on current Chrome anyway: branded Chrome 137 and later ignore `--load-extension`, which
+`ChromeOptions.addExtensions(crx)` relies on, and the dictionary extension was Manifest V2, which
+Chrome no longer runs.
+
+They now load two tiny Manifest V3 extensions written for this repository, in
+`src/test/resources/extensions/` (`weather-panel`: a place, a sample reading and a search box;
+`word-lookup`: a popup that defines a word and an options page that picks the language). The
+programs install them with `driver.installWebExtension(path)` over WebDriver BiDi
+(`Classic.chromeOptionsForExtensions()`: `enableBiDi()`, `--enable-unsafe-extension-debugging`,
+`--remote-debugging-pipe`), read the extension's id from the answer and open its pages. They run in
+every job, headless too, on Linux and Windows. Each program's Javadoc keeps the old `.crx` way.
+`*.crx` stays ignored by git.
 
 ## By topic
 
@@ -198,8 +210,8 @@ branch; the new one is `src/test/java/io/github/logeshlodi/selenium/classic/<pac
 
 | Program | Topic | Local page (default) / live site | What it shows | Changed for Selenium 4 / Java 25 | In CI |
 | --- | --- | --- | --- | --- | --- |
-| `WeatherExtensionExample` | 1 | a Chrome extension (no local copy) | Load a `.crx` and test its popup page | needs `-Dextension.weather=`; sleeps became waits | skipped: needs the file |
-| `DictionaryExtensionExample` | 1 | a Chrome extension (no local copy) | Test an extension's popup and options pages | needs `-Dextension.dictionary=`; sleep became a wait | skipped: needs the file |
+| `WeatherExtensionExample` | 1 | the `weather-panel` practice extension (no site) | Load an extension and test its popup page | sleeps became waits; Dec 2026: our own Manifest V3 extension, installed over BiDi (Chrome 137+ ignores `.crx` loading) | verify |
+| `DictionaryExtensionExample` | 1 | the `word-lookup` practice extension (no site) | Test an extension's popup and options pages | sleep became a wait; Dec 2026: our own Manifest V3 extension, installed over BiDi; checks the second lookup is in Hindi | verify |
 | `ClipboardCopyPasteExample` | 9 | `clipboardjs/index.html` / clipboardjs.com | Read the system clipboard after a copy button | copied text passed to `window.open` as an argument | desktop job |
 | `FileDownloadExample` | 13 | `seleniumdev/download.html` / selenium.dev downloads | Download and check the file arrived | download folder set to `target/classic/downloads` with a Chrome preference; `C:\Users\...` and the sleep replaced by a `FluentWait`; Dec 2026: moved from LeafGround (page gone) | verify |
 | `FileUploadRobotExample` | 13 | `theinternet/upload.html` / the-internet | Choose a file through the OS dialog with Robot | file written under `target/classic/upload` (or `-Dupload.file=`); Dec 2026: moved from LeafGround; chooses the file but does not upload it | desktop job |
@@ -232,7 +244,7 @@ branch; the new one is `src/test/java/io/github/logeshlodi/selenium/classic/<pac
 | `ChromeIncognitoExample` | 1 | `index.html` / chercher.tech | Chrome `--incognito` | quit added | verify |
 | `EdgeInPrivateExample` | 1 | `index.html` / chercher.tech | Edge InPrivate | `InPrivate` became `--inprivate` | verify |
 | `FirefoxPrivateExample` | 1 | `index.html` / chercher.tech | Firefox private browsing | `-private-window` became `-private`; profile way explained | verify |
-| `OperaPrivateExample` | 1 | `index.html` / chercher.tech | Opera private mode | was fully commented out (OperaDriver is gone); now `ChromeOptions` with Opera's binary from `-Dopera.binary=` | skipped: needs the file |
+| `OperaPrivateExample` | 1 | `index.html` / chercher.tech | Opera private mode | was fully commented out (OperaDriver is gone); now `ChromeOptions` with Opera's binary from `-Dopera.binary=`; Dec 2026: operadriver from `-Dopera.driver=`, `w3c: true` | Opera job, live job |
 | `AttachToRunningBrowserExample` | 1, 3 | `leafground/input.html` / LeafGround input.xhtml | Attach to a running Chrome (`debuggerAddress`) and read capabilities | options now passed to the driver; e-mail is an example address; Dec 2026: LeafGround's new input page, fields found from their headings | verify |
 
 ### Mouse and keyboard actions: `actions`

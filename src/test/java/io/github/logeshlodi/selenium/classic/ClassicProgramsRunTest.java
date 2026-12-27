@@ -33,7 +33,7 @@ import org.junit.jupiter.params.provider.MethodSource;
  *
  * <p>Each program opens its local practice page by default (see {@link Classic#page}) and stops
  * with an {@link AssertionError} when its check fails, which fails its test here. A program that
- * needs something that is not on the machine (a Chrome extension file, Opera, Safari) prints
+ * needs something that is not on the machine (Opera, Safari) prints
  * {@code Skipped: needs ...} and shows as skipped, with that reason, in the test report; every skip
  * (a whole program, or one Robot part of a program) is also listed in
  * {@code target/classic/skipped.md}, which CI adds to the job summary.

@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Practice Word Lookup",
+  "version": "1.0.0",
+  "description": "A practice extension for Selenium lessons: a popup that defines a word, and an options page that picks the language.",
+  "permissions": ["storage"],
+  "action": {
+    "default_title": "Practice Word Lookup",
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html"
+}

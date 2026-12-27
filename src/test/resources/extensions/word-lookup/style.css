@@ -1,0 +1,5 @@
+body { font-family: system-ui, sans-serif; min-width: 300px; margin: 12px; }
+h1 { font-size: 1.2rem; margin: 0 0 8px; }
+.headword { font-weight: bold; font-size: 1.2rem; margin: 8px 0 0; }
+.definition { margin: 4px 0; }
+#message, #status { color: #555; }
