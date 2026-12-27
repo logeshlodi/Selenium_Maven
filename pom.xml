@@ -13,7 +13,7 @@
         Learning repository: Selenium WebDriver from the first script to an enterprise setup,
         built and run with Maven and JUnit.
     </description>
-    <url>https://github.com/logeshlodi/Selenium_Maven</url>
+    <url>https://github.com/logeshlodi/learn-selenium-java</url>
 
     <properties>
         <!-- One Java version for compiler, enforcer and CI (see .github/workflows/ci.yml). -->

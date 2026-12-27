@@ -1,6 +1,6 @@
 # Selenium with Maven: from the first script to an enterprise setup
 
-[![CI](https://github.com/logeshlodi/Selenium_Maven/actions/workflows/ci.yml/badge.svg)](https://github.com/logeshlodi/Selenium_Maven/actions/workflows/ci.yml)
+[![CI](https://github.com/logeshlodi/learn-selenium-java/actions/workflows/ci.yml/badge.svg)](https://github.com/logeshlodi/learn-selenium-java/actions/workflows/ci.yml)
 ![Java 25](https://img.shields.io/badge/Java-25-007396)
 ![Selenium 4.55](https://img.shields.io/badge/Selenium-4.55-43B02A)
 ![JUnit 6.1](https://img.shields.io/badge/JUnit-6.1-25A162)
@@ -40,7 +40,7 @@ CI too, on local copies of the practice sites they were written for, and on the 
 ## Architecture
 
 ```
-Selenium_Maven/
+learn-selenium-java/
 ├── pom.xml                      dependencies, plugins, profiles (smoke, no-browser)
 ├── mvnw, mvnw.cmd, .mvn/        Maven wrapper
 ├── docker-compose.yml           local Selenium Grid: hub, Chrome and Firefox nodes (topic 20)
@@ -110,7 +110,7 @@ search, scroll, pick a date, take a screenshot, wait...): [docs/classic-examples
 
 ## Running
 
-All commands run in the `Selenium_Maven` folder. On Windows use `mvnw.cmd` instead of `./mvnw`.
+All commands run in the `learn-selenium-java` folder. On Windows use `mvnw.cmd` instead of `./mvnw`.
 
 | What | Command |
 | --- | --- |
@@ -152,10 +152,10 @@ No passwords or keys live in the code; a cloud Grid's key belongs in a CI secret
 
 - **IntelliJ IDEA**: File > Open > `pom.xml` > Open as Project. Set the project SDK to 25.
   Run any test with the green arrow; add `-Dheadless=false` in the run configuration to watch the browser.
-- **Eclipse**: File > Import > Maven > Existing Maven Projects > `Selenium_Maven`. Needs a JDK 25 under
+- **Eclipse**: File > Import > Maven > Existing Maven Projects > `learn-selenium-java`. Needs a JDK 25 under
   Preferences > Java > Installed JREs. Right-click a class > Run As > JUnit Test.
 - **VS Code**: install the "Extension Pack for Java" (recommended in `.vscode/extensions.json`), open the
-  `Selenium_Maven` folder, and use the Testing view.
+  `learn-selenium-java` folder, and use the Testing view.
 
 More, including common errors: [docs/setup-and-troubleshooting.md](docs/setup-and-troubleshooting.md).
 

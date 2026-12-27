@@ -5,7 +5,7 @@
 1. Install a **JDK 25** (Eclipse Temurin is a good default) and check `java -version`.
 2. Install **Chrome** (or Firefox or Edge). Nothing else: Selenium Manager downloads the matching driver
    the first time a test starts a browser, and caches it in `~/.cache/selenium`.
-3. Clone the repository and open a terminal in the `Selenium_Maven` folder.
+3. Clone the repository and open a terminal in the `learn-selenium-java` folder.
 4. Run `./mvnw verify` (Windows: `mvnw.cmd verify`). The first run downloads Maven and the libraries.
 
 ## Commands
@@ -28,7 +28,7 @@
 3. Run a test with the green arrow. To watch the browser, edit the run configuration and add `-Dheadless=false` to VM options.
 
 **Eclipse**
-1. File > Import > Maven > Existing Maven Projects > choose `Selenium_Maven`.
+1. File > Import > Maven > Existing Maven Projects > choose `learn-selenium-java`.
 2. Window > Preferences > Java > Installed JREs: add a JDK 25 and tick it.
 3. Right-click a test class > Run As > JUnit Test. Add `-Dheadless=false` under Run Configurations > Arguments > VM arguments.
 
@@ -36,7 +36,7 @@ The old `.project`, `.classpath` and `.settings` files are no longer committed: 
 
 **VS Code**
 1. Install the recommended extensions (VS Code offers them from `.vscode/extensions.json`).
-2. Open the `Selenium_Maven` folder; run tests from the Testing view.
+2. Open the `learn-selenium-java` folder; run tests from the Testing view.
 
 ## CI execution
 
