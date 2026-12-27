@@ -22,8 +22,10 @@ echo "deb [signed-by=/usr/share/keyrings/opera-browser.gpg] https://deb.opera.co
   | sudo tee /etc/apt/sources.list.d/opera-stable.list > /dev/null
 # The package asks whether to add its own repository entry; we already did.
 echo "opera-stable opera-stable/add-deb-source boolean false" | sudo debconf-set-selections
-sudo apt-get update -q -o Dir::Etc::sourcelist=sources.list.d/opera-stable.list -o Dir::Etc::sourceparts=- -o APT::Get::List-Cleanup=0
-sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q opera-stable
+sudo apt-get update -q
+# gsettings-desktop-schemas: Opera reads GNOME's wallpaper setting at start and aborts
+# ("Settings schema 'org.gnome.desktop.background' is not installed") on a server without it.
+sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q opera-stable gsettings-desktop-schemas
 echo "::endgroup::"
 
 opera_major() { opera --version 2>/dev/null | grep -oE '[0-9]+' | head -1; }
