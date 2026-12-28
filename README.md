@@ -109,6 +109,7 @@ runs all of them; `-Dclassic.live=true` opens the public sites instead, which a 
 | 22 | Responsive layout at three widths, mobile emulation | `lesson22_responsive/ResponsiveLayoutTest` |
 | 23 | Visual checks against a baseline | `lesson23_visual/VisualCheckTest` |
 | 24 | Browser features: print to PDF, offline, passkeys | `lesson24_browser_features/BrowserFeaturesTest` |
+| 25 | XPath and CSS in depth: axes, functions, indexes, dynamic ids, `:has()`, a cell by its column header | `lesson25_xpath_css/XPathAndCssTest` |
 
 Details, the Selenium 3 to 4 table and what to learn next: [docs/learning-roadmap.md](docs/learning-roadmap.md).
 More ways for each topic, from the earlier `main()` programs (different ways to refresh, maximize,

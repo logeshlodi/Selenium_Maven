@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>XPath and CSS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>XPath and CSS practice</h1>
+  <p>A transactions grid with the things that make locators hard: ids that change on every load,
+     text with extra spaces, repeated buttons, and rows that differ only by their content.</p>
+
+  <table id="transactions" aria-label="Transactions">
+    <thead>
+      <tr><th>Reference</th><th>Merchant</th><th>Amount</th><th>Status</th><th>Action</th></tr>
+    </thead>
+    <tbody>
+      <tr data-status="approved"><td>T-1001</td><td>Corner Grocer</td><td class="amount">12.50</td>
+        <td><span class="badge badge-ok">Approved</span></td><td><button class="btn">Refund</button></td></tr>
+      <tr data-status="declined"><td>T-1002</td><td>Metro Fuel</td><td class="amount">40.00</td>
+        <td><span class="badge badge-error">Declined</span></td><td><button class="btn" disabled>Refund</button></td></tr>
+      <tr data-status="approved"><td>T-1003</td><td>  Pixel   Electronics </td><td class="amount">899.99</td>
+        <td><span class="badge badge-ok">Approved</span></td><td><button class="btn">Refund</button></td></tr>
+      <tr data-status="reversed"><td>T-1004</td><td>Blue Plate Diner</td><td class="amount">-12.50</td>
+        <td><span class="badge badge-warn">Reversed</span></td><td><button class="btn" disabled>Refund</button></td></tr>
+    </tbody>
+  </table>
+
+  <form id="filters" aria-label="Filters">
+    <label for="from-date">From</label>
+    <input type="date" name="from" class="field">
+    <label for="merchant-search">Merchant</label>
+    <input type="search" name="merchant" class="field field-search" placeholder="Search merchants">
+    <input type="checkbox" name="only-approved" value="yes"> <span>Approved only</span>
+    <button type="submit" class="btn btn-primary">Apply filters</button>
+    <button type="reset" class="btn">Clear</button>
+  </form>
+
+  <section id="cards">
+    <article class="card" data-card="debit"><h2>Debit card</h2><p>Ends in <b>4242</b></p><a href="#">Details</a></article>
+    <article class="card card-blocked" data-card="credit"><h2>Credit card</h2><p>Ends in <b>1881</b></p><a href="#">Details</a></article>
+  </section>
+
+  <p id="message"></p>
+
+  <script>
+    // Ids that change on every page load, as many frameworks generate them.
+    const suffix = Math.random().toString(36).slice(2, 8);
+    document.querySelector('input[name="from"]').id = 'from-date-' + suffix;
+    document.querySelector('input[name="merchant"]').id = 'merchant-search-' + suffix;
+    document.querySelectorAll('#transactions tbody .btn').forEach((button) => {
+      button.addEventListener('click', () => {
+        const ref = button.closest('tr').cells[0].textContent;
+        document.getElementById('message').textContent = 'Refund started for ' + ref;
+      });
+    });
+  </script>
+</body>
+</html>
