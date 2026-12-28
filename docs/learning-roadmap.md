@@ -54,6 +54,7 @@ Run one topic: `./mvnw test -Dtest='io.github.logeshlodi.selenium.lesson05_actio
 | 22 | Responsive layout | Why check `innerWidth` after `setSize`? How do you test "no sideways scrolling" and column counts without screenshots? Window size versus mobile emulation. |
 | 23 | Visual checks | Why compare an element and not the page? How do you stop a clock or an advert from failing the check? Why one baseline folder per browser and system? |
 | 24 | Browser features | How do you check that a page prints? How do you test the offline path? What does a virtual authenticator replace? |
+| 25 | XPath and CSS in depth | How do you find a button in the row that holds some text? What does `(//a)[2]` mean next to `//a[2]`? How do you locate an element whose id changes on every load? |
 
 Where the ideas for topics 21 to 24 came from (each written fresh for this repository, nothing copied):
 [SeleniumBase](https://github.com/seleniumbase/SeleniumBase) (MIT) for accessibility, visual and

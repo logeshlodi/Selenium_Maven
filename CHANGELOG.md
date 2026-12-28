@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- New topic 25 `lesson25_xpath_css` with the practice page `xpath.html`: XPath axes (following and preceding
+  sibling, parent, ancestor, descendant, following), functions (`normalize-space`, `starts-with`, `contains`,
+  `count`, `number`, `position`, `last`), indexes with and without brackets, ids that change on every load, a cell
+  found by its column header, and the CSS that does the same (`^=`, `$=`, `*=`, `:nth-child`, `:not`, `:has`).
+  Topic from the bookmarked LetXPath and Selenium tutorials, written fresh.
 - New topics 21 to 24, UI and UX quality and Selenium 4 browser features, with their own practice pages:
   - 21 `lesson21_accessibility`: an axe-core scan (WebJar `org.webjars.npm:axe-core` 4.14.0, injected with
     `executeScript`) that finds five mistakes on `a11y-broken.html` and none on `a11y-fixed.html`, plus keyboard
