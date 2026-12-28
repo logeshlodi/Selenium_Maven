@@ -15,6 +15,8 @@
     (DataTables' demo), `SortableTableExample`, `DoubleClickExample` (selenium.dev), `KeyPressesExample`,
     `InfiniteScrollExample`, `DisappearingElementsExample`, `WebStorageExample`, `BrokenLinksImagesExample`,
     `GeolocationExample`, `NotificationsExample`. `ClassicProgramsRunTest` now expects 98 programs.
+- `docs/selenium-mcp.md`: let an AI assistant drive Selenium through MCP, how to review what it writes, and how to stay
+  safe. Topic from the bookmarked angiejones/mcp-selenium, written fresh.
 - New topic 25 `lesson25_xpath_css` with the practice page `xpath.html`: XPath axes (following and preceding
   sibling, parent, ancestor, descendant, following), functions (`normalize-space`, `starts-with`, `contains`,
   `count`, `number`, `position`, `last`), indexes with and without brackets, ids that change on every load, a cell

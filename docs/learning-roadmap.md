@@ -122,6 +122,7 @@ changed and how CI runs it: [classic-examples.md](classic-examples.md).
 - **API testing**: REST Assured, so UI tests can set up data through the API.
 - **Reporting**: Allure or ExtentReports.
 - **Playwright**: a newer browser tool worth comparing (auto-waiting, tracing).
+- **AI assistants**: [selenium-mcp.md](selenium-mcp.md), Selenium as a tool for an assistant.
 - **Cloud Grids**: BrowserStack, Sauce Labs or LambdaTest, with keys from CI secrets.
 
 ## Official documentation
