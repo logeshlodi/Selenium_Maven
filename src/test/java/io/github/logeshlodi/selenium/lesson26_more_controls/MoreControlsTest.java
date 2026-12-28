@@ -155,8 +155,10 @@ class MoreControlsTest {
         assertThat(driver.findElements(items)).hasSize(10);
 
         // Scroll the list itself (not the window) with the wheel, from its own middle. The wheel
-        // starts where the list is, so bring the list into the window first (Firefox insists).
-        new Actions(driver).scrollToElement(feed).perform();
+        // starts where the list is, so bring the list to the middle of the window first: Firefox's
+        // scrollToElement only scrolls until the list's top edge shows, which can leave its middle
+        // below the window and make the wheel's start point "out of bounds".
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", feed);
         new Actions(driver).scrollFromOrigin(WheelInput.ScrollOrigin.fromElement(feed), 0, 2000).perform();
         wait.until(ExpectedConditions.numberOfElementsToBe(items, 20));
 
