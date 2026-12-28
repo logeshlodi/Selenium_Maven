@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Address form</title>
+  <link rel="stylesheet" href="style.css">
+  <style> body { margin: .5rem; } label { margin-top: .3rem; } </style>
+</head>
+<body>
+  <!-- Shown inside an iframe of more-controls.html (topic 26): a whole form inside a frame. -->
+  <form id="address-form">
+    <label>Street <input id="street" required></label>
+    <label>Pin code <input id="pin" required pattern="[0-9]{6}"></label>
+    <button type="submit" id="save-address">Save address</button>
+  </form>
+  <p id="address-result" hidden></p>
+  <script>
+    document.getElementById("address-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const result = document.getElementById("address-result");
+      result.textContent = "Saved: " + document.getElementById("street").value + ", " + document.getElementById("pin").value;
+      result.hidden = false;
+    });
+  </script>
+</body>
+</html>

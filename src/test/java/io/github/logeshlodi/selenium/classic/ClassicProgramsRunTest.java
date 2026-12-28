@@ -55,11 +55,13 @@ import org.junit.jupiter.params.provider.MethodSource;
 class ClassicProgramsRunTest {
 
     /**
-     * Every program: the 83 from the laptop and the one restored from the old version
-     * ({@code calendars.FlightSearchDatePickerExample}); a lost or extra program fails
-     * {@link #everyProgramIsFound()}.
+     * Every program: the 83 from the laptop, the one restored from the old version
+     * ({@code calendars.FlightSearchDatePickerExample}) and the 14 added in December 2026 for the
+     * controls no program covered (slider, text area, React drop-down, Shadow DOM, paging, sorting,
+     * double-click, keys, infinite scroll, disappearing elements, web storage, broken links and
+     * images, location, notifications); a lost or extra program fails {@link #everyProgramIsFound()}.
      */
-    private static final int PROGRAMS = 84;
+    private static final int PROGRAMS = 98;
 
     static Stream<Named<Class<?>>> programs() {
         String only = System.getProperty("classic.only", "").strip();
@@ -80,7 +82,7 @@ class ClassicProgramsRunTest {
     }
 
     @Test
-    @DisplayName("all 84 classic programs (83 from the laptop, 1 restored) are found")
+    @DisplayName("all 98 classic programs (83 from the laptop, 1 restored, 14 for more controls) are found")
     void everyProgramIsFound() {
         assertThat(allPrograms()).hasSize(PROGRAMS);
     }

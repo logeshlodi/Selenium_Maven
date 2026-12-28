@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>The Internet</title>
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <!-- Local stand-in for the-internet.herokuapp.com/shadowdom (classic ShadowRootExample): two
+       my-paragraph components built from a template; the page fills their "my-text" slot. -->
+  <div id="content">
+    <h1>Simple template</h1>
+    <template id="my-paragraph">
+      <style> p { color: white; background-color: #666; padding: 5px; } </style>
+      <p><slot name="my-text">My default text</slot></p>
+    </template>
+    <script>
+      customElements.define('my-paragraph', class extends HTMLElement {
+        constructor() {
+          super();
+          const template = document.getElementById('my-paragraph');
+          this.attachShadow({mode: 'open'}).appendChild(template.content.cloneNode(true));
+        }
+      });
+    </script>
+    <my-paragraph>
+      <span slot="my-text">Let's have some different text!</span>
+    </my-paragraph>
+    <my-paragraph>
+      <ul slot="my-text">
+        <li>Let's have some different text!</li>
+        <li>In a list!</li>
+      </ul>
+    </my-paragraph>
+  </div>
+</body>
+</html>

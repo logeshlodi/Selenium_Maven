@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>The Internet</title>
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <!-- Local stand-in for the-internet.herokuapp.com/infinite_scroll (classic
+       InfiniteScrollExample): a new .jscroll-added paragraph each time the window nears the bottom. -->
+  <div class="example">
+    <h3>Infinite Scroll (local practice copy)</h3>
+    <div class="scroll"><div class="jscroll-inner"></div></div>
+  </div>
+  <script>
+    const inner = document.querySelector(".jscroll-inner");
+    let loading = false, count = 0;
+    function addBlock() {
+      count++;
+      const block = document.createElement("div");
+      block.className = "jscroll-added";
+      block.innerHTML = "<br>Paragraph " + count + ". " + "Practice text that fills the window so there is something to scroll past. ".repeat(25);
+      inner.appendChild(block);
+    }
+    addBlock();
+    addBlock();
+    window.addEventListener("scroll", () => {
+      if (loading || window.innerHeight + window.scrollY < document.body.scrollHeight - 200) { return; }
+      loading = true;
+      setTimeout(() => { addBlock(); loading = false; }, 300);
+    });
+  </script>
+</body>
+</html>

@@ -7,12 +7,14 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 A learning repository for **Selenium WebDriver** in Java, built and run with **Maven**.
-It walks through **24 numbered topics**, from a first `main()` script to locators, waits, frames,
+It walks through **26 numbered topics**, from a first `main()` script to locators, waits, frames,
 Shadow DOM, page objects, WebDriver BiDi, parallel runs, a Selenium Grid in Docker, and UI/UX quality:
-accessibility, responsive layouts, visual checks and Selenium 4 browser features.
+accessibility, responsive layouts, visual checks and Selenium 4 browser features, and the
+less common controls (custom drop-downs, sliders, date pickers, modals, paging, web storage, location).
 Every example is a JUnit test that runs against practice pages shipped in the repository,
 so `./mvnw verify` proves the whole guide still works on Chrome, Firefox and Edge.
-Next to the tests, 84 earlier `main()` programs (83 from the laptop copy, one flow restored from the old version) show **more ways** to do the same topics. They run in
+Next to the tests, 98 `main()` programs (83 from the laptop copy, one flow restored from the old version, 14 added for
+the controls they did not cover) show **more ways** to do the same topics. They run in
 CI too, on local copies of the practice sites they were written for, and on the live sites with
 `-Dclassic.live=true` ([docs/classic-examples.md](docs/classic-examples.md)).
 
@@ -60,6 +62,9 @@ learn-selenium-java/
     │   ├── lesson22_responsive/      layouts at phone, tablet and desktop widths, mobile emulation
     │   ├── lesson23_visual/          ImageDiff and VisualBaseline: screenshots against a baseline
     │   ├── lesson24_browser_features/ print to PDF, offline network, passkeys
+    │   ├── lesson25_xpath_css/       XPath axes and functions, CSS in depth
+    │   ├── lesson26_more_controls/   custom drop-down, slider, date picker, tooltip, modal, paging, storage,
+    │   │                             HTTP login, location, notifications
     │   └── classic/                  earlier main() programs, one topic package each (waits, frames...):
     │                                 more ways per topic, run by ClassicProgramsRunTest
     └── resources
@@ -110,6 +115,7 @@ runs all of them; `-Dclassic.live=true` opens the public sites instead, which a 
 | 23 | Visual checks against a baseline | `lesson23_visual/VisualCheckTest` |
 | 24 | Browser features: print to PDF, offline, passkeys | `lesson24_browser_features/BrowserFeaturesTest` |
 | 25 | XPath and CSS in depth: axes, functions, indexes, dynamic ids, `:has()`, a cell by its column header | `lesson25_xpath_css/XPathAndCssTest` |
+| 26 | More controls: custom drop-down, slider, date picker, tooltip, modal, a message that disappears, infinite list, table in pages, form in a frame, broken images and links, web storage, HTTP login (BiDi), location, notifications | `lesson26_more_controls/MoreControlsTest`, `BrowserPermissionsTest` |
 
 Details, the Selenium 3 to 4 table and what to learn next: [docs/learning-roadmap.md](docs/learning-roadmap.md).
 More ways for each topic, from the earlier `main()` programs (different ways to refresh, maximize,
@@ -180,7 +186,7 @@ More, including common errors: [docs/setup-and-troubleshooting.md](docs/setup-an
 - `browser tests`: the ui tests again on Firefox (Ubuntu) and Edge (Windows).
 - `remote tests`: a `selenium/standalone-chrome` container acts as the Grid, and the job fails if the Grid test was skipped.
 - `classic desktop programs` and `classic Opera program`: the Robot/clipboard programs on a virtual screen, and the
-  Opera program on Opera with its operadriver (the job installs both). Weekly and by hand, two more jobs run all 84
+  Opera program on Opera with its operadriver (the job installs both). Weekly and by hand, two more jobs run all 98
   classic programs on their live sites and the Safari one on macOS (see [docs/classic-examples.md](docs/classic-examples.md)).
 
 Dependabot proposes Maven and GitHub Actions updates weekly, grouped (Selenium, JUnit, test libraries, plugins).

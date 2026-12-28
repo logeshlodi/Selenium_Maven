@@ -38,5 +38,27 @@
     </tbody>
   </table>
   </div>
+  <script>
+    // Sorting, as on the live page (where the tablesorter plugin does it): a click on a header sorts
+    // its column A to Z (numbers for money), a second click Z to A. Added for classic SortableTableExample.
+    document.querySelectorAll("table").forEach(table => {
+      table.querySelectorAll("thead th").forEach((th, column) => {
+        let ascending = false;
+        th.style.cursor = "pointer";
+        th.addEventListener("click", () => {
+          ascending = !ascending;
+          const body = table.querySelector("tbody");
+          const value = row => row.cells[column].textContent.trim();
+          const money = text => /^\$[\d.,]+$/.test(text) ? parseFloat(text.replace(/[$,]/g, "")) : null;
+          const rows = Array.from(body.rows).sort((a, b) => {
+            const x = value(a), y = value(b), mx = money(x), my = money(y);
+            const result = mx !== null && my !== null ? mx - my : x.localeCompare(y);
+            return ascending ? result : -result;
+          });
+          rows.forEach(row => body.appendChild(row));
+        });
+      });
+    });
+  </script>
 </body>
 </html>

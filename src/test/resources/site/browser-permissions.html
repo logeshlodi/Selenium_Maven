@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Browser permissions</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Topic 26: questions the browser asks, not the page: "Know your location?" and "Show notifications?".
+       Selenium cannot click those prompts, so the tests answer them in the browser's options. -->
+  <h1>Browser permissions</h1>
+  <button type="button" id="where">Where am I?</button>
+  <p>Latitude <output id="latitude"></output>, longitude <output id="longitude"></output></p>
+  <p id="location-error" hidden></p>
+  <p>Notifications: <output id="notifications"></output></p>
+  <p>Login page that asks for a user name and password (HTTP Basic): <a id="basic-auth" href="basic_auth">basic_auth</a></p>
+  <script>
+    document.getElementById("where").addEventListener("click", () => {
+      navigator.geolocation.getCurrentPosition(position => {
+        document.getElementById("latitude").textContent = position.coords.latitude;
+        document.getElementById("longitude").textContent = position.coords.longitude;
+      }, error => {
+        const shown = document.getElementById("location-error");
+        shown.textContent = "Error " + error.code + ": " + error.message;
+        shown.hidden = false;
+      });
+    });
+    document.getElementById("notifications").textContent = window.Notification ? Notification.permission : "not supported";
+  </script>
+</body>
+</html>

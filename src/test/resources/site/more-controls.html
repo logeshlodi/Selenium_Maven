@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>More controls</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    section { border-top: 1px solid #ccc; margin-top: 1.5rem; }
+    .combo { position: relative; display: inline-block; }
+    [role=listbox] { position: absolute; list-style: none; margin: 0; padding: 0; border: 1px solid #999; background: #fff; width: 12rem; z-index: 3; }
+    [role=option] { padding: .3rem .6rem; cursor: pointer; } [role=option][aria-selected=true], [role=option].active { background: #deebff; }
+    #calendar { position: absolute; background: #fff; border: 1px solid #999; padding: .5rem; z-index: 3; }
+    #calendar table { margin: 0; } #calendar td button { margin: 0; padding: .2rem .4rem; }
+    .tooltip-host { position: relative; display: inline-block; }
+    [role=tooltip] { position: absolute; left: 0; top: 2.6rem; background: #333; color: #fff; padding: .3rem .6rem; border-radius: 4px; white-space: nowrap; }
+    #toast { position: fixed; right: 1rem; bottom: 1rem; background: #14532d; color: #fff; padding: .6rem 1rem; border-radius: 4px; }
+    #feed { height: 150px; overflow-y: auto; border: 1px solid #999; margin-top: .5rem; }
+    #feed li { height: 40px; }
+    input[type=range] { width: 16rem; }
+  </style>
+</head>
+<body>
+  <h1>More controls</h1>
+  <p>Practice page for topic 26: the controls the other topics do not cover.</p>
+
+  <section>
+    <h2>Custom drop-down</h2>
+    <!-- Not a <select>: a button and a list, the way React, Angular and Vue component libraries draw one. -->
+    <div class="combo">
+      <button type="button" id="city-button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="city-list">Choose a city</button>
+      <ul id="city-list" role="listbox" hidden>
+        <li role="option" id="city-chennai">Chennai</li>
+        <li role="option" id="city-bengaluru">Bengaluru</li>
+        <li role="option" id="city-mumbai">Mumbai</li>
+        <li role="option" id="city-pune">Pune</li>
+      </ul>
+    </div>
+    <p>City: <output id="city-result">none</output></p>
+  </section>
+
+  <section>
+    <h2>Slider</h2>
+    <label for="volume">Volume</label>
+    <input type="range" id="volume" min="0" max="10" step="1" value="0">
+    <output id="volume-result">0</output>
+  </section>
+
+  <section>
+    <h2>Date picker</h2>
+    <label for="travel-date">Travel date</label>
+    <div class="combo">
+      <input id="travel-date" readonly placeholder="yyyy-mm-dd">
+      <div id="calendar" hidden>
+        <button type="button" id="previous-month" aria-label="Previous month">&lt;</button>
+        <strong id="month-title"></strong>
+        <button type="button" id="next-month" aria-label="Next month">&gt;</button>
+        <table><tbody id="days"></tbody></table>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Tooltip</h2>
+    <span class="tooltip-host">
+      <button type="button" id="help" aria-describedby="help-tip">What is a PNR?</button>
+      <span role="tooltip" id="help-tip" hidden>Passenger Name Record: your booking reference</span>
+    </span>
+  </section>
+
+  <section>
+    <h2>Modal dialog</h2>
+    <button type="button" id="open-terms">Read the terms</button>
+    <dialog id="terms">
+      <h3>Terms</h3>
+      <p>Practice terms. Nothing is agreed to.</p>
+      <button type="button" id="accept-terms">Accept</button>
+      <button type="button" id="close-terms">Close</button>
+    </dialog>
+    <p>Terms: <output id="terms-result">not read</output></p>
+  </section>
+
+  <section>
+    <h2>A message that disappears</h2>
+    <button type="button" id="save">Save</button>
+    <div id="toast" role="status" hidden>Saved</div>
+  </section>
+
+  <section>
+    <h2>Infinite list</h2>
+    <p>Ten more items load each time the list is scrolled to its end, up to 50.</p>
+    <ul id="feed"></ul>
+  </section>
+
+  <section>
+    <h2>Orders, five per page</h2>
+    <table id="orders">
+      <thead><tr><th>Order</th><th><button type="button" id="sort-amount">Amount</button></th><th>Status</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p><button type="button" id="previous-page">Previous</button>
+      <span id="page-info"></span>
+      <button type="button" id="next-page">Next</button></p>
+  </section>
+
+  <section>
+    <h2>A form in a frame</h2>
+    <iframe id="address-frame" src="more-controls-frame.html" title="Address form" width="560" height="200"></iframe>
+  </section>
+
+  <section>
+    <h2>Pictures and links</h2>
+    <div id="pictures">
+      <img src="api/logo.svg" alt="Practice logo" width="60" height="60">
+      <img src="api/missing-banner.png" alt="A banner that is not there" width="60" height="60">
+    </div>
+    <ul id="links">
+      <li><a href="tables.html">Tables</a></li>
+      <li><a href="login.html">Login</a></li>
+      <li><a href="old-page.html">An old page</a></li>
+    </ul>
+  </section>
+
+  <script>
+    // Custom drop-down: click to open, click an option; or the keyboard: arrow keys and Enter
+    const cityButton = document.getElementById("city-button"), cityList = document.getElementById("city-list");
+    const cityOptions = [...cityList.querySelectorAll("[role=option]")];
+    let active = -1;
+    function openCities(open) { cityList.hidden = !open; cityButton.setAttribute("aria-expanded", open); }
+    function chooseCity(option) {
+      cityOptions.forEach(o => o.setAttribute("aria-selected", o === option));
+      cityButton.textContent = option.textContent;
+      document.getElementById("city-result").textContent = option.textContent;
+      openCities(false);
+    }
+    cityButton.addEventListener("click", () => openCities(cityList.hidden));
+    cityOptions.forEach(o => o.addEventListener("click", () => chooseCity(o)));
+    cityButton.addEventListener("keydown", e => {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        openCities(true);
+        active = Math.max(0, Math.min(cityOptions.length - 1, active + (e.key === "ArrowDown" ? 1 : -1)));
+        cityOptions.forEach((o, i) => o.classList.toggle("active", i === active));
+      } else if (e.key === "Enter" && active >= 0 && !cityList.hidden) {
+        e.preventDefault();
+        chooseCity(cityOptions[active]);
+      }
+    });
+
+    // Slider
+    const volume = document.getElementById("volume");
+    volume.addEventListener("input", () => document.getElementById("volume-result").textContent = volume.value);
+
+    // Date picker: a calendar that opens under the field
+    const dateField = document.getElementById("travel-date"), calendar = document.getElementById("calendar");
+    let shown = new Date(); shown.setDate(1);
+    const pad = n => String(n).padStart(2, "0");
+    function drawMonth() {
+      document.getElementById("month-title").textContent =
+        shown.toLocaleString("en-US", { month: "long" }) + " " + shown.getFullYear();
+      const days = new Date(shown.getFullYear(), shown.getMonth() + 1, 0).getDate();
+      let html = "<tr>";
+      for (let d = 1; d <= days; d++) {
+        html += '<td><button type="button" data-day="' + d + '">' + d + "</button></td>" + (d % 7 === 0 ? "</tr><tr>" : "");
+      }
+      document.getElementById("days").innerHTML = html + "</tr>";
+    }
+    dateField.addEventListener("click", () => { calendar.hidden = false; drawMonth(); });
+    document.getElementById("next-month").addEventListener("click", () => { shown.setMonth(shown.getMonth() + 1); drawMonth(); });
+    document.getElementById("previous-month").addEventListener("click", () => { shown.setMonth(shown.getMonth() - 1); drawMonth(); });
+    document.getElementById("days").addEventListener("click", e => {
+      const day = e.target.dataset.day;
+      if (!day) { return; }
+      dateField.value = shown.getFullYear() + "-" + pad(shown.getMonth() + 1) + "-" + pad(day);
+      calendar.hidden = true;
+    });
+
+    // Tooltip: shown while the mouse is over the button or the button has the focus
+    const help = document.getElementById("help"), tip = document.getElementById("help-tip");
+    ["mouseenter", "focus"].forEach(type => help.addEventListener(type, () => tip.hidden = false));
+    ["mouseleave", "blur"].forEach(type => help.addEventListener(type, () => tip.hidden = true));
+
+    // Modal dialog
+    const terms = document.getElementById("terms");
+    document.getElementById("open-terms").addEventListener("click", () => terms.showModal());
+    document.getElementById("accept-terms").addEventListener("click", () => { document.getElementById("terms-result").textContent = "accepted"; terms.close(); });
+    document.getElementById("close-terms").addEventListener("click", () => terms.close());
+
+    // A toast that goes away by itself after 1.5 seconds
+    document.getElementById("save").addEventListener("click", () => {
+      const toast = document.getElementById("toast");
+      setTimeout(() => toast.hidden = false, 300);
+      setTimeout(() => toast.hidden = true, 1800);
+    });
+
+    // Infinite list
+    const feed = document.getElementById("feed");
+    function moreItems() {
+      const start = feed.children.length;
+      for (let i = start + 1; i <= Math.min(start + 10, 50); i++) {
+        feed.insertAdjacentHTML("beforeend", "<li>Item " + i + "</li>");
+      }
+    }
+    moreItems();
+    let loading = false;
+    feed.addEventListener("scroll", () => {
+      if (loading || feed.scrollTop + feed.clientHeight < feed.scrollHeight - 5) { return; }
+      loading = true;
+      setTimeout(() => { moreItems(); loading = false; }, 200);
+    });
+
+    // Orders: 23 rows, five per page, sortable by amount
+    const orders = [];
+    for (let i = 1; i <= 23; i++) {
+      orders.push({ id: "ORD-" + String(1000 + i), amount: (i * 37) % 101 + 5, status: ["Paid", "Shipped", "Refunded"][i % 3] });
+    }
+    let page = 0, ascending = null;
+    const pages = Math.ceil(orders.length / 5);
+    function drawOrders() {
+      const rows = ascending === null ? orders : [...orders].sort((a, b) => ascending ? a.amount - b.amount : b.amount - a.amount);
+      document.querySelector("#orders tbody").innerHTML = rows.slice(page * 5, page * 5 + 5)
+        .map(o => "<tr><td>" + o.id + "</td><td>" + o.amount + "</td><td>" + o.status + "</td></tr>").join("");
+      document.getElementById("page-info").textContent = "Page " + (page + 1) + " of " + pages;
+      document.getElementById("previous-page").disabled = page === 0;
+      document.getElementById("next-page").disabled = page === pages - 1;
+    }
+    document.getElementById("next-page").addEventListener("click", () => { page++; drawOrders(); });
+    document.getElementById("previous-page").addEventListener("click", () => { page--; drawOrders(); });
+    document.getElementById("sort-amount").addEventListener("click", () => { ascending = !ascending; page = 0; drawOrders(); });
+    drawOrders();
+  </script>
+</body>
+</html>

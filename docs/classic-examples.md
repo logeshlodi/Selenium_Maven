@@ -8,8 +8,9 @@ classes were renamed to the shared naming convention (a lowercase topic package,
 name ending in `Example`); the [old names](#old-and-new-names) are listed at the end of this page.
 
 One more program, `calendars.FlightSearchDatePickerExample`, was restored from the old version in
-December 2026 (see [Restored from the old version](#restored-from-the-old-version)), so the package
-now holds 84.
+December 2026 (see [Restored from the old version](#restored-from-the-old-version)), and 14 more were
+written in December 2026 for the common controls none of them covered (see
+[Added for every common control](#added-for-every-common-control-december-2026)), so the package now holds 98.
 
 They are a **second way** next to the numbered topics: the topic packages (`lesson01` to `lesson20`) are
 JUnit tests, while these are plain programs the way they were first written, against the public
@@ -109,20 +110,20 @@ from the tested version of the same topic.
 On Windows use `mvnw.cmd`. To run all of them the way CI does:
 
 ```
-./mvnw test -Dtest=ClassicProgramsRunTest                       # all 84, local pages
+./mvnw test -Dtest=ClassicProgramsRunTest                       # all 98, local pages
 ./mvnw test -Dtest=ClassicProgramsRunTest -Dclassic.only=desktop -Dheadless=false   # only the Robot/clipboard ones
 ./mvnw test -Dtest=ClassicProgramsRunTest -Dclassic.only=ItemsPriceTotalExample,ImplicitWaitExample     # some by name
-./mvnw test -Dtest=ClassicProgramsRunTest -Dclassic.live=true    # all 84 on the live sites
+./mvnw test -Dtest=ClassicProgramsRunTest -Dclassic.live=true    # all 98 on the live sites
 ```
 
 ## How CI runs them
 
 | Job | What runs | Blocks the PR? |
 | --- | --- | --- |
-| `verify (ubuntu-latest)`, `verify (windows-latest)` | `ClassicProgramsRunTest` runs all 84 programs' `main()` headless on the local pages, inside `./mvnw verify`; it also fails if one of the 84 goes missing. One program also runs through `exec:java`. The job summary lists what was skipped. | yes |
+| `verify (ubuntu-latest)`, `verify (windows-latest)` | `ClassicProgramsRunTest` runs all 98 programs' `main()` headless on the local pages, inside `./mvnw verify`; it also fails if one of the 98 goes missing. One program also runs through `exec:java`. The job summary lists what was skipped. | yes |
 | `classic desktop programs (Robot, clipboard, xvfb)` | the 8 `@NeedsDesktop` programs, on a virtual screen (Xvfb + Fluxbox) with a visible browser and `-Dclassic.desktop=required`, so a missing desktop fails instead of skipping | yes |
 | `classic Opera program (Opera + operadriver, xvfb)` | `capabilities.OperaPrivateExample`: installs Opera from Opera's apt repository and the operadriver made for it (`.github/scripts/install-opera.sh`), then runs the program; fails if it was skipped | yes |
-| `classic programs on live sites` | all 84 with `-Dclassic.live=true` on Xvfb (Opera installed as above), every Monday and by hand (Actions, CI, Run workflow); fails if any program but the Safari one is skipped | no: the sites are not ours |
+| `classic programs on live sites` | all 98 with `-Dclassic.live=true` on Xvfb (Opera installed as above), every Monday and by hand (Actions, CI, Run workflow); fails if any program but the Safari one is skipped | no: the sites are not ours |
 | `classic Safari program (macOS)` | `SafariCertificateWarningExample` on Safari, every Monday and by hand | no: Safari's warning page is not a documented interface, and macOS runners can queue for a long time |
 
 Programs that use `java.awt.Robot` or the system clipboard need a screen and a visible, focused
@@ -185,8 +186,46 @@ Each topic's tested version first, then the classic programs that show another w
 | 20 | `lesson20_remote_grid` | `exceptions.UnreachableBrowserExample` |
 
 
-Topics 10 (Shadow DOM), 16 (data-driven), 18 (BiDi) have no classic program: they are new in the
-modernized path.
+Topics 16 (data-driven) and 18 (BiDi) have no classic program: they are new in the modernized path.
+Topic 10 (Shadow DOM) got one in December 2026, `shadowdom.ShadowRootExample`; the other programs added
+then are listed in the next section.
+
+## Added for every common control (December 2026)
+
+An audit of the 84 programs against a list of the controls a tester meets (text areas, sliders, React
+drop-downs, Shadow DOM, tables in pages, sorting, double-click, keys, infinite scroll, elements that
+come and go, web storage, broken images and links, location, notifications) found 14 with no program.
+Each now has one, written in the same style: a `main()` program that opens a public practice site with
+`-Dclassic.live=true` (the default is a local copy with the same ids, under `site/classic/`), checks what
+it teaches with `Classic.check`, and runs in every job above. Sites the repository already used come
+first (the-internet, Selenium's own test pages, demoqa); DataTables' own demo page was added because none
+of them has a table in pages. The tested versions of the same controls are in topic 26
+(`lesson26_more_controls`).
+
+| Program | Topic | Local page (default) / live site | What it shows |
+| --- | --- | --- | --- |
+| `webelements.TextAreaExample` | 12 | `seleniumdev/web-form.html` / [selenium.dev web form](https://www.selenium.dev/selenium/web/web-form.html) | Several lines with `Keys.ENTER`, `value` versus `getText()`, empty with `Control+A` and with `clear()` |
+| `webelements.SliderExample` | 5, 12 | `theinternet/horizontal_slider.html` / [the-internet](https://the-internet.herokuapp.com/horizontal_slider) | A range slider moved with arrow keys, by dragging, and with JavaScript plus its `change` event |
+| `webelements.ReactSelectExample` | 12 | `demoqa/select-menu.html` / [demoqa](https://demoqa.com/select-menu) | A react-select drop-down, single and multiple: type, wait for the option, Enter; remove a chip |
+| `shadowdom.ShadowRootExample` | 10 | `seleniumdev/shadowRootPage.html`, `theinternet/shadowdom.html` / [selenium.dev](https://www.selenium.dev/selenium/web/shadowRootPage.html), [the-internet](https://the-internet.herokuapp.com/shadowdom) | `getShadowRoot()`, a check box only the shadow root has (a search from the page finds nothing), a slot's text |
+| `tables.PaginatedTableExample` | 11 | `datatables/zero_configuration.html` / [DataTables demo](https://datatables.net/examples/core/basic_init/zero_configuration.html) | Walk every page with Next, check the total, sort by a column, search, change the page size |
+| `tables.SortableTableExample` | 11 | `theinternet/tables.html` / [the-internet](https://the-internet.herokuapp.com/tables) | Click a header to sort A to Z and back; compare money as numbers, not text |
+| `actions.DoubleClickExample` | 5 | `seleniumdev/mouse_interaction.html` / [selenium.dev mouse page](https://www.selenium.dev/selenium/web/mouse_interaction.html) | `doubleClick`, `contextClick`, `moveToElement` and `dragAndDrop`, each answered in a status line |
+| `actions.KeyPressesExample` | 5 | `theinternet/key_presses.html` / [the-internet](https://the-internet.herokuapp.com/key_presses) | Special keys one by one, `Keys.chord` for select-all, Shift held with `keyDown`/`keyUp` |
+| `javascript.InfiniteScrollExample` | 9 | `theinternet/infinite_scroll.html` / [the-internet](https://the-internet.herokuapp.com/infinite_scroll) | Scroll to the end and wait for the count of blocks to grow, with JavaScript and the Actions wheel |
+| `waits.DisappearingElementsExample` | 4 | `theinternet/disappearing_elements.html` / [the-internet](https://the-internet.herokuapp.com/disappearing_elements) | An item that is there on some loads only: `findElements(...).isEmpty()` instead of a caught exception |
+| `advanced.WebStorageExample` | 15 | `theinternet/login.html` / [the-internet](https://the-internet.herokuapp.com/login) | Local and session storage with JavaScript: after a reload, in a new tab, `clear()` |
+| `advanced.BrokenLinksImagesExample` | 9, 13 | `theinternet/broken_images.html`, `status_codes.html` / [the-internet](https://the-internet.herokuapp.com/broken_images) | Broken pictures (`naturalWidth` 0) and link status codes (200, 301, 404, 500) with `HttpClient` |
+| `advanced.GeolocationExample` | 1 | `theinternet/geolocation.html` / [the-internet](https://the-internet.herokuapp.com/geolocation) | A made-up location (Chennai) through `executeCdpCommand`: `Browser.grantPermissions`, `Emulation.setGeolocationOverride` |
+| `advanced.NotificationsExample` | 1 | `theinternet/login.html` / [the-internet](https://the-internet.herokuapp.com/login) | Allow or block the notification question with a Chrome preference; `Notification.permission` |
+
+Already covered before this audit, so no new program: alerts, confirm and prompt (`AlertExample`), frames
+with a form (`NestedFramesExample`), new windows and tabs, drag and drop, hover menus, right-click,
+tooltips, a modal window (`AlertExample`, the-internet's `entry_ad`), date pickers, file upload and
+download, HTTP Basic login, cookies, screenshots and dynamic loading. For the local copies, `PracticeSite`
+now answers `classic/theinternet/status_codes/<code>` with that status code, the local copy of
+the-internet's tables sorts on a header click like the live page, and the local web form got the live
+page's text area.
 
 ## By package
 

@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+- Every common control now has an example (December 2026 coverage audit):
+  - new topic 26 `lesson26_more_controls` with the practice pages `more-controls.html`,
+    `more-controls-frame.html` and `browser-permissions.html`: a custom drop-down (mouse and keyboard), a
+    slider, a date picker, a tooltip, a modal dialog, a message that disappears, an infinite list, a table in
+    pages with sorting, a whole form in a frame, broken images and links, local and session storage, and the
+    browser's own questions: HTTP Basic login answered through WebDriver BiDi's network module (Chrome, Edge,
+    Firefox), a made-up location (DevTools in Chrome and Edge, preferences in Firefox) and notifications allowed
+    or blocked;
+  - 14 new classic programs on public practice sites (local copies by default): `TextAreaExample`,
+    `SliderExample`, `ReactSelectExample` (demoqa), `shadowdom.ShadowRootExample`, `PaginatedTableExample`
+    (DataTables' demo), `SortableTableExample`, `DoubleClickExample` (selenium.dev), `KeyPressesExample`,
+    `InfiniteScrollExample`, `DisappearingElementsExample`, `WebStorageExample`, `BrokenLinksImagesExample`,
+    `GeolocationExample`, `NotificationsExample`. `ClassicProgramsRunTest` now expects 98 programs.
 - `docs/selenium-mcp.md`: let an AI assistant drive Selenium through MCP, how to review what it writes, and how to stay
   safe. Topic from the bookmarked angiejones/mcp-selenium, written fresh.
 - New topic 25 `lesson25_xpath_css` with the practice page `xpath.html`: XPath axes (following and preceding
