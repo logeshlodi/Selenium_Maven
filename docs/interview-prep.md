@@ -118,6 +118,16 @@ an explicit wait for the element the next step needs.
 - **A: Why is the Grid test skipped locally instead of failing?** An assumption: a missing environment is not a product bug, and the build stays green on laptops.
 - **A: How do you run Selenium tests in Jenkins/GitHub Actions/Azure?** `./mvnw -B verify`, publish `target/surefire-reports`, upload screenshots, cache `~/.m2`; Grid as a service container.
 
+## 10. UI and UX quality (topics 21 to 24)
+
+- **B: How do you test accessibility with Selenium?** Inject axe-core and run it in the page; fail on WCAG A and AA violations. [`Axe`, `AccessibilityTest`]
+- **I: What can an automated scan not find?** Whether Tab order makes sense, whether focus is visible, whether an error takes you to the field and says why. Test those with the keyboard. [`AccessibilityTest#keyboardOrder`]
+- **I: How do you test a responsive page?** Resize the window, read `window.innerWidth`, and check numbers: page scroll width, column count from element rectangles, tap targets of at least 44 px. [`ResponsiveLayoutTest`]
+- **I: Window size or mobile emulation?** Window size works in every browser and tests the CSS breakpoints; Chrome's mobile emulation adds touch, pixel ratio and a phone user agent.
+- **A: How do you keep visual tests from being flaky?** Element screenshots, mask dynamic parts, a colour tolerance and an allowed share of pixels, baselines per browser and system, a diff picture on failure. [`VisualBaseline`]
+- **I: How do you test the offline path?** `HasNetworkConditions` with `offline=true` (Chrome, Edge), then check the page's message. [`BrowserFeaturesTest`]
+- **A: How do you test a passkey sign-up?** A virtual authenticator (`HasVirtualAuthenticator`) answers WebAuthn; open the page by host name, since WebAuthn refuses IP addresses.
+
 ## Frequently asked comparisons
 
 | Question | Short answer |
@@ -138,3 +148,4 @@ an explicit wait for the element the next step needs.
 - Configuration and secrets from the environment.
 - Tests independent and parallel-safe; tags for smoke and regression.
 - UI tests for journeys; set up data through APIs.
+- Accessibility, responsive and visual checks in the same suite, not after release.

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<!-- Topic 21: the same sign-up form as a11y-fixed.html, with the mistakes accessibility checks find.
+     There is no lang attribute, the logo has no alt text, the fields have no labels, the icon
+     button has no name, and the hint is light grey on white. -->
+<head>
+    <meta charset="utf-8">
+    <title>Sign up (broken)</title>
+    <style>
+        body { font-family: sans-serif; margin: 2rem; }
+        .hint { color: #c8c8c8; }
+        .icon-button { width: 2rem; height: 2rem; }
+    </style>
+</head>
+<body>
+<img src="api/logo.svg" width="48" height="48">
+<h1>Create your account</h1>
+<form>
+    Name <input id="name" type="text">
+    Email <input id="email" type="email">
+    <p class="hint">We never share your email.</p>
+    <button type="button" class="icon-button"><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6"/></svg></button>
+    <button type="submit">Sign up</button>
+</form>
+</body>
+</html>

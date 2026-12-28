@@ -46,6 +46,22 @@ Run one topic: `./mvnw test -Dtest='io.github.logeshlodi.selenium.lesson05_actio
 | 19 | Parallel | What must be true before tests can run in parallel? |
 | 20 | Grid | Hub and nodes; why the test is skipped without `SELENIUM_REMOTE_URL`; what a cloud Grid needs. |
 
+## Stage 5: UI and UX quality (day 6)
+
+| # | Topic | You can answer |
+| --- | --- | --- |
+| 21 | Accessibility | What does an axe scan find, and what can it not find? Why test Tab order and focus by hand? What is `aria-describedby` for? |
+| 22 | Responsive layout | Why check `innerWidth` after `setSize`? How do you test "no sideways scrolling" and column counts without screenshots? Window size versus mobile emulation. |
+| 23 | Visual checks | Why compare an element and not the page? How do you stop a clock or an advert from failing the check? Why one baseline folder per browser and system? |
+| 24 | Browser features | How do you check that a page prints? How do you test the offline path? What does a virtual authenticator replace? |
+
+Where the ideas for topics 21 to 24 came from (each written fresh for this repository, nothing copied):
+[SeleniumBase](https://github.com/seleniumbase/SeleniumBase) (MIT) for accessibility, visual and
+mobile checks, [Selenium's own repository and docs](https://github.com/SeleniumHQ/selenium)
+(Apache 2.0) for printing, network conditions and the virtual authenticator, and
+[WebDriverManager's examples](https://github.com/bonigarcia/webdrivermanager-examples) (Apache 2.0)
+for window sizes and headless runs. The accessibility rules are [axe-core](https://github.com/dequelabs/axe-core) (MPL 2.0).
+
 Then read `support/`: the browser factory, the settings order, and the extension that ties it together.
 That is a complete, small enterprise framework. Compare it with a "BaseTest" class you may have used.
 

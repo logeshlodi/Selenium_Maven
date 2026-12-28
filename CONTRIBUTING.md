@@ -4,7 +4,7 @@ Thank you for helping improve this learning repository. Every example is a test 
 
 ## Ground rules
 
-- **Put a test in the package for its topic** (`lesson01_first_script` … `lesson20_remote_grid`), and explain the
+- **Put a test in the package for its topic** (`lesson01_first_script` … `lesson24_browser_features`), and explain the
   idea in its Javadoc: what it shows and why.
 - **One idea per test class.** Keep examples small; do not add a framework to show a single method.
 - **Tests must pass on Chrome, Firefox and Edge.** CI runs all three.

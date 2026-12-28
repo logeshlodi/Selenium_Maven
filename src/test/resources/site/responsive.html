@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Topic 22: one page, three layouts. Under 640 px wide the menu folds into a button and the
+     cards stack in one column; from 640 px there are two columns, from 1024 px three. -->
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Responsive shop</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: sans-serif; font-size: 16px; }
+        header { display: flex; justify-content: space-between; align-items: center; padding: .5rem 1rem; background: #0050b3; color: #fff; }
+        header a { color: #fff; }
+        #menu-button { display: none; min-width: 44px; min-height: 44px; }
+        #menu { display: flex; gap: 1rem; list-style: none; margin: 0; padding: 0; }
+        #menu a { display: inline-block; padding: .75rem .5rem; min-height: 44px; }
+        .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding: 1rem; }
+        .card { border: 1px solid #ccc; padding: 1rem; }
+        .card img { max-width: 100%; height: auto; display: block; }
+        .card button { min-height: 44px; width: 100%; }
+        @media (max-width: 1023px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 639px) {
+            #menu-button { display: inline-block; }
+            #menu { display: none; flex-direction: column; }
+            #menu.open { display: flex; }
+            .cards { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <strong>Practice Shop</strong>
+    <button id="menu-button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav aria-label="Main">
+        <ul id="menu">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Deals</a></li>
+            <li><a href="#">Account</a></li>
+        </ul>
+    </nav>
+</header>
+<main class="cards">
+    <section class="card"><img src="api/wide-banner.svg" alt="Coffee beans"><h2>Coffee</h2><button>Add to cart</button></section>
+    <section class="card"><img src="api/wide-banner.svg" alt="Tea leaves"><h2>Tea</h2><button>Add to cart</button></section>
+    <section class="card"><img src="api/wide-banner.svg" alt="Cocoa"><h2>Cocoa</h2><button>Add to cart</button></section>
+</main>
+<script>
+    const button = document.getElementById('menu-button');
+    button.addEventListener('click', () => {
+        const open = document.getElementById('menu').classList.toggle('open');
+        button.setAttribute('aria-expanded', String(open));
+    });
+</script>
+</body>
+</html>

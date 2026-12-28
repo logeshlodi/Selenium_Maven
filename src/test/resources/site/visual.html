@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Topic 23: a price card to compare against a baseline picture. The clock changes every second,
+     so a visual check has to hide it first; "Change the theme" is the kind of CSS change a visual
+     check exists to catch. -->
+<head>
+    <meta charset="utf-8">
+    <title>Visual checks</title>
+    <style>
+        body { font-family: sans-serif; margin: 2rem; }
+        #card { width: 320px; padding: 1rem; border: 2px solid #0050b3; border-radius: 8px; background: #fff; }
+        #card h2 { margin: 0 0 .5rem; color: #0050b3; }
+        #card .price { font-size: 2rem; font-weight: bold; }
+        #card button { margin-top: 1rem; padding: .5rem 1rem; background: #0050b3; color: #fff; border: 0; }
+        #card.sale button { background: #c00000; }
+        #clock { color: #555; }
+    </style>
+</head>
+<body>
+<div id="card">
+    <h2>Monthly plan</h2>
+    <div class="price">$9.99</div>
+    <div id="clock"></div>
+    <button type="button">Subscribe</button>
+</div>
+<p><button type="button" id="theme" onclick="document.getElementById('card').classList.toggle('sale')">Change the theme</button></p>
+<script>
+    const clock = document.getElementById('clock');
+    const tick = () => { clock.textContent = 'Updated ' + new Date().toISOString(); };
+    tick();
+    setInterval(tick, 1000);
+</script>
+</body>
+</html>

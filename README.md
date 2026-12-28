@@ -7,8 +7,9 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 A learning repository for **Selenium WebDriver** in Java, built and run with **Maven**.
-It walks through **20 numbered topics**, from a first `main()` script to locators, waits, frames,
-Shadow DOM, page objects, WebDriver BiDi, parallel runs and a Selenium Grid in Docker.
+It walks through **24 numbered topics**, from a first `main()` script to locators, waits, frames,
+Shadow DOM, page objects, WebDriver BiDi, parallel runs, a Selenium Grid in Docker, and UI/UX quality:
+accessibility, responsive layouts, visual checks and Selenium 4 browser features.
 Every example is a JUnit test that runs against practice pages shipped in the repository,
 so `./mvnw verify` proves the whole guide still works on Chrome, Firefox and Edge.
 Next to the tests, 84 earlier `main()` programs (83 from the laptop copy, one flow restored from the old version) show **more ways** to do the same topics. They run in
@@ -22,6 +23,8 @@ CI too, on local copies of the practice sites they were written for, and on the 
 - Write stable tests: explicit waits instead of sleeps, one browser per test, screenshots on failure.
 - Handle the hard parts: actions, frames, windows, alerts, JavaScript, Shadow DOM, tables, forms, files, cookies.
 - Structure a framework: data-driven tests, Page Objects and Page Components, configuration, parallel runs.
+- Check UI and UX quality: accessibility (axe-core and the keyboard), responsive layouts, visual baselines.
+- Use Selenium 4 browser features: print to PDF, offline network conditions, passkeys with a virtual authenticator.
 - Run on a Selenium Grid or in CI, and answer the Selenium questions asked in QA and SDET interviews.
 
 ## Technology stack
@@ -33,6 +36,7 @@ CI too, on local copies of the practice sites they were written for, and on the 
 | Selenium | 4.55.0 | WebDriver, BiDi, relative locators; Selenium Manager finds the drivers |
 | JUnit | 6.1.3 (Jupiter) | runs the examples as tests; parameterized and parallel tests |
 | AssertJ | 3.27.7 | fluent and soft assertions |
+| axe-core (WebJar) | 4.14.0 | accessibility rules injected into the page (topic 21) |
 | SLF4J | 2.0.20 | logging from tests and the extension |
 | Surefire, Surefire report | 3.7.0 | test runs and the HTML report |
 | AShot, commons-io | 1.5.4, 2.22.0 | only for two classic screenshot programs (`classic.screenshots`) |
@@ -52,6 +56,10 @@ learn-selenium-java/
     │   ├── lesson17_page_objects/    pages/ (page objects), components/ (NavBar)
     │   ├── lesson18_bidi … lesson19_parallel
     │   ├── lesson20_remote_grid/     RemoteWebDriver on a Grid
+    │   ├── lesson21_accessibility/   axe-core scan, keyboard order, focus, form errors
+    │   ├── lesson22_responsive/      layouts at phone, tablet and desktop widths, mobile emulation
+    │   ├── lesson23_visual/          ImageDiff and VisualBaseline: screenshots against a baseline
+    │   ├── lesson24_browser_features/ print to PDF, offline network, passkeys
     │   └── classic/                  earlier main() programs, one topic package each (waits, frames...):
     │                                 more ways per topic, run by ClassicProgramsRunTest
     └── resources
@@ -97,6 +105,10 @@ runs all of them; `-Dclassic.live=true` opens the public sites instead, which a 
 | 18 | WebDriver BiDi: console and JavaScript errors | `lesson18_bidi` |
 | 19 | Parallel execution | `lesson19_parallel` |
 | 20 | Selenium Grid and Docker | `lesson20_remote_grid` |
+| 21 | Accessibility: axe-core, keyboard, focus, form errors | `lesson21_accessibility/AccessibilityTest` |
+| 22 | Responsive layout at three widths, mobile emulation | `lesson22_responsive/ResponsiveLayoutTest` |
+| 23 | Visual checks against a baseline | `lesson23_visual/VisualCheckTest` |
+| 24 | Browser features: print to PDF, offline, passkeys | `lesson24_browser_features/BrowserFeaturesTest` |
 
 Details, the Selenium 3 to 4 table and what to learn next: [docs/learning-roadmap.md](docs/learning-roadmap.md).
 More ways for each topic, from the earlier `main()` programs (different ways to refresh, maximize,
@@ -206,7 +218,6 @@ file-by-file changes, dependencies, compatibility, risks and future work. [CHANG
 - Allure reports with screenshots attached to the failed step.
 - Network interception and mocking with WebDriver BiDi (`Network` module) once the API is stable in every browser.
 - A cloud Grid example (BrowserStack, Sauce Labs or LambdaTest) driven only by CI secrets.
-- Visual comparison of screenshots, and accessibility checks with axe-core.
 
 ## Contributing
 

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Topic 21: a sign-up form that passes the axe checks and works with the keyboard alone.
+     Submitting it empty marks the empty fields invalid, links each one to its error message and
+     moves the focus to the first one, which is what a screen reader user needs. -->
+<head>
+    <meta charset="utf-8">
+    <title>Sign up</title>
+    <style>
+        body { font-family: sans-serif; margin: 2rem; color: #1a1a1a; }
+        .skip { position: absolute; left: -999px; }
+        .skip:focus { left: 1rem; top: 1rem; }
+        label { display: block; margin-top: 1rem; }
+        input { font-size: 1rem; padding: .4rem; }
+        .hint { color: #555; }
+        .error { color: #a00000; }
+        :focus-visible { outline: 3px solid #0050b3; outline-offset: 2px; }
+        .icon-button { width: 2.75rem; height: 2.75rem; }
+    </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the form</a>
+<header>
+    <img src="api/logo.svg" width="48" height="48" alt="Practice Shop">
+    <nav aria-label="Main"><a href="index.html">Home</a></nav>
+</header>
+<main id="main">
+    <h1>Create your account</h1>
+    <form id="signup" novalidate>
+        <label for="name">Name</label>
+        <input id="name" type="text" autocomplete="name" required aria-describedby="name-error">
+        <p id="name-error" class="error" hidden>Enter your name.</p>
+
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="email" required aria-describedby="email-hint email-error">
+        <p id="email-hint" class="hint">We never share your email.</p>
+        <p id="email-error" class="error" hidden>Enter your email.</p>
+
+        <button type="button" class="icon-button" aria-label="Show help">?</button>
+        <button type="submit" id="submit">Sign up</button>
+        <p id="result" role="status"></p>
+    </form>
+</main>
+<script>
+    document.getElementById('signup').addEventListener('submit', event => {
+        event.preventDefault();
+        let firstInvalid = null;
+        for (const id of ['name', 'email']) {
+            const field = document.getElementById(id);
+            const empty = field.value.trim() === '';
+            field.setAttribute('aria-invalid', String(empty));
+            document.getElementById(id + '-error').hidden = !empty;
+            if (empty && !firstInvalid) {
+                firstInvalid = field;
+            }
+        }
+        if (firstInvalid) {
+            firstInvalid.focus();
+        } else {
+            document.getElementById('result').textContent = 'Account created';
+        }
+    });
+</script>
+</body>
+</html>

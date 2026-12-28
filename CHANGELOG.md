@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+- New topics 21 to 24, UI and UX quality and Selenium 4 browser features, with their own practice pages:
+  - 21 `lesson21_accessibility`: an axe-core scan (WebJar `org.webjars.npm:axe-core` 4.14.0, injected with
+    `executeScript`) that finds five mistakes on `a11y-broken.html` and none on `a11y-fixed.html`, plus keyboard
+    order, a visible focus ring and form errors linked with `aria-describedby`;
+  - 22 `lesson22_responsive`: phone, tablet and desktop widths (no sideways scrolling, column count, folding menu,
+    44 px tap targets, images that keep their shape) and Chrome/Edge mobile emulation;
+  - 23 `lesson23_visual`: `ImageDiff` and `VisualBaseline`, element screenshots against a baseline, masking the
+    clock, and a diff picture when a CSS change is caught;
+  - 24 `lesson24_browser_features`: print to PDF, offline network conditions (Chrome, Edge) and a passkey sign-up
+    through a virtual authenticator; a browser without the feature skips the test.
+  `PracticeSite` serves `.json` and gives `localhostUrl()` for WebAuthn. Ideas from SeleniumBase, SeleniumHQ/selenium
+  and WebDriverManager's examples, credited in `docs/learning-roadmap.md`.
 - Restored from the old version (December 2026 audit of the laptop programs and the first script
   against `main`): `calendars.FlightSearchDatePickerExample`, the whole flight-search flow of the laptop's
   `handleCalendar_clickDatePicker` (type From and To, pick the date, press "Find Flights" with JavaScript,
