@@ -55,6 +55,7 @@ Run one topic: `./mvnw test -Dtest='io.github.logeshlodi.selenium.lesson05_actio
 | 23 | Visual checks | Why compare an element and not the page? How do you stop a clock or an advert from failing the check? Why one baseline folder per browser and system? |
 | 24 | Browser features | How do you check that a page prints? How do you test the offline path? What does a virtual authenticator replace? |
 | 25 | XPath and CSS in depth | How do you find a button in the row that holds some text? What does `(//a)[2]` mean next to `//a[2]`? How do you locate an element whose id changes on every load? |
+| 26 | More controls | Why can `Select` not drive a React drop-down? How do you read every row of a table in pages? Which browser questions can Selenium not click, and how do you answer them before they are asked? |
 
 Where the ideas for topics 21 to 24 came from (each written fresh for this repository, nothing copied):
 [SeleniumBase](https://github.com/seleniumbase/SeleniumBase) (MIT) for accessibility, visual and
@@ -68,7 +69,8 @@ That is a complete, small enterprise framework. Compare it with a "BaseTest" cla
 
 ## More ways: your earlier examples
 
-The `classic` package holds 84 earlier `main()` programs (83 from the laptop copy, one flow restored from the old version), updated for Selenium 4 and
+The `classic` package holds 98 `main()` programs (83 from the laptop copy, one flow restored from the old version, 14
+added in December 2026 for the controls they did not cover), updated for Selenium 4 and
 Java 25. They do the same topics another way, and many are interview questions ("different ways to
 refresh", "enter text without sendKeys"). After a topic's test, run its classic programs and compare.
 They open local copies of the practice sites they were written for (the live sites with
@@ -80,17 +82,19 @@ changed and how CI runs it: [classic-examples.md](classic-examples.md).
 | 1 | First script, browser options | `WaysToMaximizeExample`, `WaysToRefreshExample`, `capabilities` (incognito in Chrome, Edge, Firefox, Opera; attach to a running Chrome), `UntrustedCertificate*Example`, extension examples |
 | 2 | Locators | `SearchSuggestionsExample`, `SearchResultLinksExample`, `ActiveElementExample`, `NoSuchElementExample`, `HyperlinkExample` |
 | 3 | Element state | `ButtonExample`, `TextFieldExample`, `CheckBoxExample`, `TextUnderlinedExample`, `TooltipTitleAttributeExample`, exception examples |
-| 4 | Waits | `waits` (4 explicit waits, 3 fluent waits, implicit wait), `StaleElementReferenceExample` |
-| 5 | Actions | `actions` (7 programs), `robot.RobotMouseClickExample`, `WaysToPressEnterExample`, `TooltipHoverExample` |
+| 4 | Waits | `waits` (4 explicit waits, 3 fluent waits, implicit wait, `DisappearingElementsExample`), `StaleElementReferenceExample` |
+| 5 | Actions | `actions` (9 programs, with `DoubleClickExample` and `KeyPressesExample`), `robot.RobotMouseClickExample`, `WaysToPressEnterExample`, `TooltipHoverExample`, `SliderExample` |
 | 6 | Frames | `NestedFramesExample`, `FramesByIndexExample`, `NoSuchFrameExample` |
 | 7 | Windows | `SwitchWindowsByIndexExample`, `CloseChildWindowsExample`, `SwitchToNewWindowExample` |
 | 8 | Alerts | `AlertExample`, `ExplicitWaitAlertIsPresentExample`, `RightClickExample`, `UnhandledAlertExample` |
-| 9 | JavaScript | `ScrollWithJavaScriptExample`, `RobotScrollExample`, `HighlightElementExample`, `PrintTitleExample`, `InputWithoutSendKeysExample`, `SafariCertificateWarningExample` (Safari), `ClipboardCopyPasteExample` |
-| 11 | Tables | `WebTableExample`, `TableRowCheckboxExample`, `ItemsPriceTotalExample` |
-| 12 | Forms | `SelectDropDownExample`, `CustomDropDownExample`, `calendars` (4 date pickers), `RadioButtonExample`, `AutoCompleteExample` |
+| 9 | JavaScript | `ScrollWithJavaScriptExample`, `RobotScrollExample`, `HighlightElementExample`, `PrintTitleExample`, `InputWithoutSendKeysExample`, `SafariCertificateWarningExample` (Safari), `ClipboardCopyPasteExample`, `InfiniteScrollExample`, `BrokenLinksImagesExample` |
+| 10 | Shadow DOM | `shadowdom.ShadowRootExample` |
+| 11 | Tables | `WebTableExample`, `TableRowCheckboxExample`, `ItemsPriceTotalExample`, `SortableTableExample`, `PaginatedTableExample` |
+| 12 | Forms | `SelectDropDownExample`, `CustomDropDownExample`, `calendars` (4 date pickers), `RadioButtonExample`, `AutoCompleteExample`, `TextAreaExample`, `ReactSelectExample`, `SliderExample` |
 | 13 | Files | `FileDownloadExample`, `FileUploadRobotExample` (Robot and the OS dialog), `ZipFileExample` |
 | 14 | Screenshots | `screenshots` (window, element, cropped element, AShot full page, Robot with an alert), `TimestampedScreenshotExample` |
-| 15 | Cookies | `SaveCookiesExample` then `UseStoredCookiesExample` (save a session to a file and reuse it) |
+| 15 | Cookies | `SaveCookiesExample` then `UseStoredCookiesExample` (save a session to a file and reuse it), `WebStorageExample` (local and session storage) |
+| 26 | More controls | `GeolocationExample`, `NotificationsExample`, and the programs above for each control |
 | 17 | Page objects | `ActiveElementExample` (PageFactory) |
 | 19, 20 | Parallel, Grid | `NoSuchSessionExample`, `UnreachableBrowserExample` |
 

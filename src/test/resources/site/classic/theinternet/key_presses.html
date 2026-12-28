@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>The Internet</title>
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <!-- Local stand-in for the-internet.herokuapp.com/key_presses (classic KeyPressesExample): the
+       name of the last key pressed in the field, as Selenium's Keys enum names it. -->
+  <div class="example">
+    <h3>Key Presses (local practice copy)</h3>
+    <p>Key presses are often used to interact with a website (e.g., tab order, enter, escape, etc.). Press a key and see what you inputted.</p>
+    <form><input id="target" type="text"></form>
+    <p id="result"></p>
+  </div>
+  <script>
+    const names = { 8: "BACK_SPACE", 9: "TAB", 13: "ENTER", 16: "SHIFT", 17: "CONTROL", 18: "ALT", 27: "ESCAPE",
+      32: "SPACE", 37: "LEFT", 38: "UP", 39: "RIGHT", 40: "DOWN", 46: "DELETE" };
+    document.getElementById("target").addEventListener("keyup", e => {
+      const name = names[e.keyCode] || String.fromCharCode(e.keyCode);
+      document.getElementById("result").textContent = "You entered: " + name;
+    });
+    document.querySelector("form").addEventListener("submit", e => e.preventDefault());
+  </script>
+</body>
+</html>

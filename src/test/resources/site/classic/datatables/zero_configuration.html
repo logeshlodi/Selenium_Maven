@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>DataTables example - Zero configuration</title>
+  <link rel="stylesheet" href="../../style.css">
+  <style>
+    table { border-collapse: collapse; width: 100%; } td, th { border: 1px solid #999; padding: .3rem .6rem; text-align: left; }
+    th { cursor: pointer; } .dt-paging-button.current { font-weight: bold; } .dt-paging-button.disabled { color: #999; }
+    .dt-layout-row { display: flex; justify-content: space-between; margin: .5rem 0; }
+  </style>
+</head>
+<body>
+  <!-- Local stand-in for DataTables' "zero configuration" demo
+       (datatables.net/examples/core/basic_init/zero_configuration.html, classic PaginatedTableExample):
+       57 made-up rows, 10 per page, with the same ids and classes as DataTables 3 for the page size
+       (select.dt-input), the search (input.dt-input), the info text (#example_info), the paging
+       buttons (button.dt-paging-button) and sorting by a header click (aria-sort). Plain JavaScript,
+       not the DataTables library. -->
+  <h1>Zero configuration (local practice copy)</h1>
+  <div id="example_wrapper" class="dt-container">
+    <div class="dt-layout-row">
+      <div class="dt-length"><select aria-controls="example" class="dt-input" id="dt-length-0">
+        <option value="10">10</option><option value="25">25</option><option value="50">50</option><option value="100">100</option>
+      </select><label for="dt-length-0"> entries per page</label></div>
+      <div class="dt-search"><label for="dt-search-0">Search:</label><input type="search" class="dt-input" id="dt-search-0" aria-controls="example"></div>
+    </div>
+    <table id="example" class="display dataTable">
+      <thead><tr>
+        <th data-dt-column="0" aria-sort="ascending"><div class="dt-column-header"><div class="dt-column-title">Name</div></div></th>
+        <th data-dt-column="1"><div class="dt-column-header"><div class="dt-column-title">Position</div></div></th>
+        <th data-dt-column="2"><div class="dt-column-header"><div class="dt-column-title">Office</div></div></th>
+        <th data-dt-column="3"><div class="dt-column-header"><div class="dt-column-title">Age</div></div></th>
+        <th data-dt-column="4"><div class="dt-column-header"><div class="dt-column-title">Start date</div></div></th>
+        <th data-dt-column="5"><div class="dt-column-header"><div class="dt-column-title">Salary</div></div></th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+    <div class="dt-layout-row">
+      <div class="dt-info" aria-live="polite" id="example_info" role="status"></div>
+      <div class="dt-paging"><nav aria-label="pagination"></nav></div>
+    </div>
+  </div>
+  <script>
+    const offices = ["Edinburgh", "Tokyo", "San Francisco", "New York", "London", "Sydney", "Singapore"];
+    const positions = ["Test Engineer", "Developer", "Accountant", "Support Lead", "Designer", "Sales Assistant"];
+    const rows = [];
+    for (let i = 1; i <= 57; i++) {
+      const n = String(i).padStart(2, "0");
+      rows.push(["Practice Person " + n, positions[i % positions.length], offices[(i * 3) % offices.length],
+        20 + (i * 7) % 46, "2026-01-" + String(1 + i % 28).padStart(2, "0"), "$" + (40000 + i * 1371).toLocaleString("en-US")]);
+    }
+    let order = { column: 0, dir: "asc" }, page = 0, size = 10, term = "";
+    const body = document.querySelector("#example tbody");
+    function visible() {
+      const words = term.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      const found = rows.filter(row => words.every(word => row.join(" ").toLowerCase().includes(word)));
+      return found.sort((a, b) => {
+        const x = a[order.column], y = b[order.column];
+        const result = typeof x === "number" ? x - y : String(x).localeCompare(String(y));
+        return order.dir === "asc" ? result : -result;
+      });
+    }
+    function draw() {
+      const found = visible();
+      const pages = Math.max(1, Math.ceil(found.length / size));
+      page = Math.min(page, pages - 1);
+      const shown = found.slice(page * size, page * size + size);
+      body.innerHTML = shown.map(row => "<tr>" + row.map(cell => "<td>" + cell + "</td>").join("") + "</tr>").join("");
+      const from = found.length === 0 ? 0 : page * size + 1;
+      document.getElementById("example_info").textContent = "Showing " + from + " to " + (page * size + shown.length)
+        + " of " + found.length + " entries" + (found.length < rows.length ? " (filtered from " + rows.length + " total entries)" : "");
+      const button = (label, idx, disabled, current) => '<button type="button" role="link" aria-controls="example" data-dt-idx="' + idx
+        + '" class="dt-paging-button' + (disabled ? " disabled" : "") + (current ? " current" : "") + (typeof idx === "string" ? " " + idx : "") + '">' + label + "</button>";
+      let html = button("«", "first", page === 0) + button("‹", "previous", page === 0);
+      for (let p = 0; p < pages; p++) { html += button(p + 1, p, false, p === page); }
+      html += button("›", "next", page >= pages - 1) + button("»", "last", page >= pages - 1);
+      document.querySelector(".dt-paging nav").innerHTML = html;
+    }
+    document.querySelector(".dt-paging nav").addEventListener("click", e => {
+      const b = e.target.closest("button");
+      if (!b || b.classList.contains("disabled")) { return; }
+      const idx = b.dataset.dtIdx, pages = Math.ceil(visible().length / size);
+      page = idx === "first" ? 0 : idx === "previous" ? page - 1 : idx === "next" ? page + 1 : idx === "last" ? pages - 1 : Number(idx);
+      draw();
+    });
+    document.querySelectorAll("#example th").forEach(th => th.addEventListener("click", () => {
+      const column = Number(th.dataset.dtColumn);
+      order = { column, dir: order.column === column && order.dir === "asc" ? "desc" : "asc" };
+      document.querySelectorAll("#example th").forEach(other => other.removeAttribute("aria-sort"));
+      th.setAttribute("aria-sort", order.dir === "asc" ? "ascending" : "descending");
+      page = 0;
+      draw();
+    }));
+    document.getElementById("dt-search-0").addEventListener("input", e => { term = e.target.value; page = 0; draw(); });
+    document.getElementById("dt-length-0").addEventListener("change", e => { size = Number(e.target.value); page = 0; draw(); });
+    draw();
+  </script>
+</body>
+</html>

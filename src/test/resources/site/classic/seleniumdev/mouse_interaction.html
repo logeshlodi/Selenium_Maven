@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>BasicMouseInterfaceTest</title>
+  <style>
+    #draggable { width: 60px; height: 60px; padding: .5em; margin: 10px; border: 1px solid #999; position: relative; left: 0; top: 0; cursor: move; z-index: 2; background: #f6f6f6; }
+    #droppable { width: 75px; height: 75px; padding: .5em; margin: 10px; border: 1px solid #999; }
+  </style>
+</head>
+<body>
+  <!-- Local stand-in for www.selenium.dev/selenium/web/mouse_interaction.html, the page Selenium's
+       documentation uses for mouse actions (classic DoubleClickExample). Each action writes its
+       status: "double-clicked", "context-clicked", "hovered", "dropped". The drag is plain
+       JavaScript (mouse events) instead of jQuery UI. -->
+  <h2>Mouse Clicks</h2>
+  <div>
+    <input type="text" id="clickable" placeholder="Clickable"
+           ondblclick="clickStatus('double-clicked')" oncontextmenu="clickStatus('context-clicked'); return false;"
+           onmousedown="clickStatus('focused')">
+    <strong id="click-status">&nbsp;</strong>
+  </div>
+  <h2>Drag &amp; Drop</h2>
+  <strong id="drop-status">&nbsp;</strong>
+  <div id="draggable">Draggable</div>
+  <div id="droppable">Droppable</div>
+  <h2>Mouse Position</h2>
+  <div>
+    <input type="button" id="hover" value="Hoverable" onmouseover="moveStatus('hovered')">
+    <strong id="move-status">&nbsp;</strong>
+  </div>
+  <script>
+    function clickStatus(message) { document.getElementById('click-status').textContent = message; }
+    function moveStatus(message) { document.getElementById('move-status').textContent = message; }
+    const box = document.getElementById('draggable');
+    const target = document.getElementById('droppable');
+    let start = null;
+    box.addEventListener('mousedown', e => {
+      start = { x: e.clientX, y: e.clientY, left: parseInt(box.style.left || 0), top: parseInt(box.style.top || 0) };
+      e.preventDefault();
+    });
+    document.addEventListener('mousemove', e => {
+      if (start) {
+        box.style.left = (start.left + e.clientX - start.x) + 'px';
+        box.style.top = (start.top + e.clientY - start.y) + 'px';
+      }
+    });
+    document.addEventListener('mouseup', e => {
+      if (!start) { return; }
+      start = null;
+      const r = target.getBoundingClientRect();
+      if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) {
+        document.getElementById('drop-status').textContent = 'dropped';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -24,7 +24,9 @@ import com.sun.net.httpserver.HttpServer;
  * so the browser downloads them. A missing page gets a small "404 Not Found" page, as a real
  * server sends. {@code /basic_auth} asks for HTTP Basic Authentication (user {@code admin},
  * password {@code admin}, the public demo values of the-internet.herokuapp.com), for the classic
- * {@code HttpBasicAuthenticationExample}. Open {@code site.url("")} in a browser to see the
+ * {@code HttpBasicAuthenticationExample}. {@code /classic/theinternet/status_codes/<code>} answers
+ * with that status code (200, 301, 404, 500), like the-internet's page of the same name, for the
+ * classic {@code BrokenLinksImagesExample}. Open {@code site.url("")} in a browser to see the
  * list of practice pages.
  */
 public final class PracticeSite implements AutoCloseable {
@@ -56,6 +58,7 @@ public final class PracticeSite implements AutoCloseable {
             HttpServer server = HttpServer.create(new InetSocketAddress(InetAddress.getLoopbackAddress(), 0), 0);
             server.createContext("/", PracticeSite::serve);
             server.createContext("/basic_auth", PracticeSite::basicAuth);
+            server.createContext("/classic/theinternet/status_codes/", PracticeSite::statusCode);
             server.setExecutor(Executors.newVirtualThreadPerTaskExecutor());
             server.start();
             return new PracticeSite(server);
@@ -120,6 +123,28 @@ public final class PracticeSite implements AutoCloseable {
                 send(exchange, 401, "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\">"
                         + "<title>401 Unauthorized</title></head><body><p>Not authorized</p></body></html>");
             }
+        }
+    }
+
+    /** {@code .../status_codes/301} answers 301 (a redirect back to the list), any other number with that status. */
+    private static void statusCode(HttpExchange exchange) throws IOException {
+        try (exchange) {
+            String path = exchange.getRequestURI().getPath();
+            int status;
+            try {
+                status = Integer.parseInt(path.substring(path.lastIndexOf('/') + 1));
+            } catch (NumberFormatException e) {
+                status = 404;
+            }
+            if (status < 200 || status > 599) {
+                status = 404;
+            }
+            if (status >= 300 && status < 400) {
+                exchange.getResponseHeaders().set("Location", "/classic/theinternet/status_codes.html");
+            }
+            send(exchange, status, "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\">"
+                    + "<title>Status Codes</title></head><body><p>This page returned a " + status
+                    + " status code.</p></body></html>");
         }
     }
 

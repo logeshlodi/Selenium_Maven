@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>DEMOQA</title>
+  <link rel="stylesheet" href="../../style.css">
+  <style>
+    .select { position: relative; width: 320px; border: 1px solid #999; padding: 4px; margin-bottom: 1rem; display: flex; flex-wrap: wrap; gap: 4px; }
+    .select input { border: 0; outline: 0; flex: 1; min-width: 60px; }
+    .css-menu { position: absolute; top: 100%; left: 0; right: 0; background: #fff; border: 1px solid #999; z-index: 5; }
+    .css-menu div { padding: 4px; } .css-menu div:first-child { background: #deebff; }
+    .css-multiValue { display: flex; background: #e6e6e6; } .css-multiValue > div { padding: 0 4px; }
+    .css-multiValueRemove { cursor: pointer; }
+  </style>
+</head>
+<body>
+  <!-- Local stand-in for demoqa.com/select-menu (classic ReactSelectExample): two drop-downs that
+       work like react-select, the React component demoqa uses. Same input ids
+       (react-select-2-input, react-select-4-input), option ids (react-select-N-option-M) and
+       readable ends of the class names (singleValue, multiValue). Type to filter, Enter picks the
+       first option shown. Plain JavaScript, not React. -->
+  <h1>Select Menu (local practice copy)</h1>
+  <div>Select Value</div>
+  <div class="select" id="withOptGroup" data-n="2" data-multi="false"><input id="react-select-2-input" type="text" role="combobox" autocomplete="off"></div>
+  <div>Old Style Select Menu</div>
+  <select id="oldSelectMenu"><option value="red">Red</option><option value="1">Blue</option><option value="2">Green</option></select>
+  <p><b>Multiselect drop down</b></p>
+  <div class="select" data-n="4" data-multi="true"><input id="react-select-4-input" type="text" role="combobox" autocomplete="off"></div>
+  <script>
+    const choices = {
+      2: ["Group 1, option 1", "Group 1, option 2", "Group 2, option 1", "Group 2, option 2", "A root option", "Another root option"],
+      4: ["Green", "Blue", "Black", "Red"]
+    };
+    document.querySelectorAll(".select").forEach(box => {
+      const n = box.dataset.n, multi = box.dataset.multi === "true", input = box.querySelector("input");
+      const picked = [];
+      let menu = null;
+      function closeMenu() { if (menu) { menu.remove(); menu = null; } }
+      function render() {
+        box.querySelectorAll(".css-singleValue, .css-multiValue").forEach(el => el.remove());
+        picked.forEach(value => {
+          let el;
+          if (multi) {
+            el = document.createElement("div");
+            el.className = "css-multiValue";
+            el.innerHTML = "<div class='css-multiValueLabel'></div><div class='css-multiValueRemove' role='button'>&#x2715;</div>";
+            el.firstChild.textContent = value;
+            el.lastChild.setAttribute("aria-label", "Remove " + value);
+            el.lastChild.addEventListener("click", () => { picked.splice(picked.indexOf(value), 1); render(); });
+          } else {
+            el = document.createElement("div");
+            el.className = "css-singleValue";
+            el.textContent = value;
+          }
+          box.insertBefore(el, input);
+        });
+      }
+      function options() {
+        const term = input.value.trim().toLowerCase();
+        return choices[n].filter(c => !picked.includes(c) && c.toLowerCase().includes(term));
+      }
+      input.addEventListener("input", () => {
+        closeMenu();
+        menu = document.createElement("div");
+        menu.className = "css-menu";
+        options().forEach((c, i) => {
+          const option = document.createElement("div");
+          option.id = "react-select-" + n + "-option-" + i;
+          option.textContent = c;
+          menu.appendChild(option);
+        });
+        box.appendChild(menu);
+      });
+      input.addEventListener("keydown", e => {
+        if (e.key !== "Enter") { return; }
+        e.preventDefault();
+        const first = options()[0];
+        if (!first) { return; }
+        if (multi) { picked.push(first); } else { picked.splice(0, picked.length, first); }
+        input.value = "";
+        closeMenu();
+        render();
+      });
+    });
+  </script>
+</body>
+</html>

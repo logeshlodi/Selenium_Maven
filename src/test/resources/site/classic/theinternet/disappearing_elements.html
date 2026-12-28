@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>The Internet</title>
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <!-- Local stand-in for the-internet.herokuapp.com/disappearing_elements (classic
+       DisappearingElementsExample): the "Gallery" item is in the menu on about half of the loads. -->
+  <div class="example">
+    <h3>Disappearing Elements (local practice copy)</h3>
+    <p>This example demonstrates when elements on a page change by disappearing/reappearing on each page load.</p>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact-us">Contact Us</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+    </ul>
+  </div>
+  <script>
+    if (Math.random() < 0.5) {
+      document.querySelector(".example ul").insertAdjacentHTML("beforeend", '<li><a href="#gallery">Gallery</a></li>');
+    }
+  </script>
+</body>
+</html>
