@@ -15,6 +15,7 @@ import org.openqa.selenium.UnsupportedCommandException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebDriverException;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chromium.ChromiumDriver;
 import org.openqa.selenium.chromium.ChromiumNetworkConditions;
 import org.openqa.selenium.chromium.HasNetworkConditions;
 import org.openqa.selenium.print.PrintOptions;
@@ -36,8 +37,8 @@ import io.github.logeshlodi.selenium.support.PracticeSite;
  *       prints, without a printer.</li>
  *   <li><b>Network conditions</b> ({@link HasNetworkConditions}, Chrome and Edge): switch the
  *       network off and check the page's offline message, the error path users meet on a train.</li>
- *   <li><b>Virtual authenticator</b> ({@link HasVirtualAuthenticator}): a pretend security key, so
- *       a test can sign up with a passkey (WebAuthn) without a fingerprint or a phone.</li>
+ *   <li><b>Virtual authenticator</b> ({@link HasVirtualAuthenticator}, Chrome and Edge): a pretend
+ *       security key, so a test can sign up with a passkey (WebAuthn) without a fingerprint or a phone.</li>
  * </ul>
  * A feature the browser does not offer skips the test (an "aborted" test in the report) instead of
  * failing it, so the same suite runs on every browser.
@@ -90,7 +91,8 @@ class BrowserFeaturesTest {
     @Test
     @DisplayName("sign up with a passkey through a virtual authenticator")
     void passkeySignUp(WebDriver driver, PracticeSite site) {
-        assumeTrue(driver instanceof HasVirtualAuthenticator, "this browser has no virtual authenticator");
+        // Firefox accepts the command, but its WebAuthn prompt never answers from a virtual authenticator yet.
+        assumeTrue(driver instanceof ChromiumDriver, "the virtual authenticator answers WebAuthn in Chrome and Edge");
         VirtualAuthenticator authenticator;
         try {
             authenticator = ((HasVirtualAuthenticator) driver).addVirtualAuthenticator(new VirtualAuthenticatorOptions()
