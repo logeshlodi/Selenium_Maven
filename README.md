@@ -11,7 +11,7 @@ It walks through **20 numbered topics**, from a first `main()` script to locator
 Shadow DOM, page objects, WebDriver BiDi, parallel runs and a Selenium Grid in Docker.
 Every example is a JUnit test that runs against practice pages shipped in the repository,
 so `./mvnw verify` proves the whole guide still works on Chrome, Firefox and Edge.
-Next to the tests, 83 earlier `main()` programs show **more ways** to do the same topics. They run in
+Next to the tests, 84 earlier `main()` programs (83 from the laptop copy, one flow restored from the old version) show **more ways** to do the same topics. They run in
 CI too, on local copies of the practice sites they were written for, and on the live sites with
 `-Dclassic.live=true` ([docs/classic-examples.md](docs/classic-examples.md)).
 
@@ -167,7 +167,7 @@ More, including common errors: [docs/setup-and-troubleshooting.md](docs/setup-an
 - `browser tests`: the ui tests again on Firefox (Ubuntu) and Edge (Windows).
 - `remote tests`: a `selenium/standalone-chrome` container acts as the Grid, and the job fails if the Grid test was skipped.
 - `classic desktop programs` and `classic Opera program`: the Robot/clipboard programs on a virtual screen, and the
-  Opera program on Opera with its operadriver (the job installs both). Weekly and by hand, two more jobs run all 83
+  Opera program on Opera with its operadriver (the job installs both). Weekly and by hand, two more jobs run all 84
   classic programs on their live sites and the Safari one on macOS (see [docs/classic-examples.md](docs/classic-examples.md)).
 
 Dependabot proposes Maven and GitHub Actions updates weekly, grouped (Selenium, JUnit, test libraries, plugins).

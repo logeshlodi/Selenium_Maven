@@ -54,8 +54,12 @@ import org.junit.jupiter.params.provider.MethodSource;
 @DisplayName("Classic programs run")
 class ClassicProgramsRunTest {
 
-    /** Every program from the laptop; a lost or extra program fails {@link #everyProgramIsFound()}. */
-    private static final int PROGRAMS = 83;
+    /**
+     * Every program: the 83 from the laptop and the one restored from the old version
+     * ({@code calendars.FlightSearchDatePickerExample}); a lost or extra program fails
+     * {@link #everyProgramIsFound()}.
+     */
+    private static final int PROGRAMS = 84;
 
     static Stream<Named<Class<?>>> programs() {
         String only = System.getProperty("classic.only", "").strip();
@@ -76,7 +80,7 @@ class ClassicProgramsRunTest {
     }
 
     @Test
-    @DisplayName("all 83 programs from the laptop are found")
+    @DisplayName("all 84 classic programs (83 from the laptop, 1 restored) are found")
     void everyProgramIsFound() {
         assertThat(allPrograms()).hasSize(PROGRAMS);
     }

@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Restored from the old version (December 2026 audit of the laptop programs and the first script
+  against `main`): `calendars.FlightSearchDatePickerExample`, the whole flight-search flow of the laptop's
+  `handleCalendar_clickDatePicker` (type From and To, pick the date, press "Find Flights" with JavaScript,
+  check the flights table), on a local page with the laptop's ids (`site/classic/spicejet/flight-search.html`).
+  `DatePickerClickExample` had kept only the picker part. `ClassicProgramsRunTest` now expects 84 programs.
+  What was deliberately not restored, and why, is in `docs/classic-examples.md` ("Restored from the old version").
 - Renamed to the naming convention shared by all the learning repositories (nothing a program or test
   does has changed; CI runs the same tests):
   - base package `com.lodi.selenium` is now `io.github.logeshlodi.selenium`; Maven coordinates

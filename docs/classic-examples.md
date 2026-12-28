@@ -7,6 +7,10 @@ folder). They are now part of the learning path, in
 classes were renamed to the shared naming convention (a lowercase topic package, a PascalCase class
 name ending in `Example`); the [old names](#old-and-new-names) are listed at the end of this page.
 
+One more program, `calendars.FlightSearchDatePickerExample`, was restored from the old version in
+December 2026 (see [Restored from the old version](#restored-from-the-old-version)), so the package
+now holds 84.
+
 They are a **second way** next to the numbered topics: the topic packages (`lesson01` to `lesson20`) are
 JUnit tests, while these are plain programs the way they were first written, against the public
 practice sites of the time (LetCode, LeafGround, demoqa, jQuery UI, Guru99 and others). Many are
@@ -105,20 +109,20 @@ from the tested version of the same topic.
 On Windows use `mvnw.cmd`. To run all of them the way CI does:
 
 ```
-./mvnw test -Dtest=ClassicProgramsRunTest                       # all 83, local pages
+./mvnw test -Dtest=ClassicProgramsRunTest                       # all 84, local pages
 ./mvnw test -Dtest=ClassicProgramsRunTest -Dclassic.only=desktop -Dheadless=false   # only the Robot/clipboard ones
 ./mvnw test -Dtest=ClassicProgramsRunTest -Dclassic.only=ItemsPriceTotalExample,ImplicitWaitExample     # some by name
-./mvnw test -Dtest=ClassicProgramsRunTest -Dclassic.live=true    # all 83 on the live sites
+./mvnw test -Dtest=ClassicProgramsRunTest -Dclassic.live=true    # all 84 on the live sites
 ```
 
 ## How CI runs them
 
 | Job | What runs | Blocks the PR? |
 | --- | --- | --- |
-| `verify (ubuntu-latest)`, `verify (windows-latest)` | `ClassicProgramsRunTest` runs all 83 programs' `main()` headless on the local pages, inside `./mvnw verify`; it also fails if one of the 83 goes missing. One program also runs through `exec:java`. The job summary lists what was skipped. | yes |
+| `verify (ubuntu-latest)`, `verify (windows-latest)` | `ClassicProgramsRunTest` runs all 84 programs' `main()` headless on the local pages, inside `./mvnw verify`; it also fails if one of the 84 goes missing. One program also runs through `exec:java`. The job summary lists what was skipped. | yes |
 | `classic desktop programs (Robot, clipboard, xvfb)` | the 8 `@NeedsDesktop` programs, on a virtual screen (Xvfb + Fluxbox) with a visible browser and `-Dclassic.desktop=required`, so a missing desktop fails instead of skipping | yes |
 | `classic Opera program (Opera + operadriver, xvfb)` | `capabilities.OperaPrivateExample`: installs Opera from Opera's apt repository and the operadriver made for it (`.github/scripts/install-opera.sh`), then runs the program; fails if it was skipped | yes |
-| `classic programs on live sites` | all 83 with `-Dclassic.live=true` on Xvfb (Opera installed as above), every Monday and by hand (Actions, CI, Run workflow); fails if any program but the Safari one is skipped | no: the sites are not ours |
+| `classic programs on live sites` | all 84 with `-Dclassic.live=true` on Xvfb (Opera installed as above), every Monday and by hand (Actions, CI, Run workflow); fails if any program but the Safari one is skipped | no: the sites are not ours |
 | `classic Safari program (macOS)` | `SafariCertificateWarningExample` on Safari, every Monday and by hand | no: Safari's warning page is not a documented interface, and macOS runners can queue for a long time |
 
 Programs that use `java.awt.Robot` or the system clipboard need a screen and a visible, focused
@@ -172,7 +176,7 @@ Each topic's tested version first, then the classic programs that show another w
 | 8 | `lesson08_alerts` | `advanced.HttpBasicAuthenticationExample`, `actions.RightClickExample`, `exceptions.UnhandledAlertExample`, `webelements.AlertExample`, `screenshots.AlertScreenshotRobotExample`, `waits.ExplicitWaitAlertIsPresentExample` |
 | 9 | `lesson09_javascript` | `interview.HighlightElementExample`, `interview.PrintTitleExample`, `interview.WaysToRefreshExample`, `interview.InputWithoutSendKeysExample`, `advanced.ClipboardCopyPasteExample`, `javascript.SafariCertificateWarningExample`, `javascript.ScrollWithJavaScriptExample`, `robot.RobotScrollExample` |
 | 11 | `lesson11_tables` | `interview.ItemsPriceTotalExample`, `tables.WebTableExample`, `tables.TableRowCheckboxExample` |
-| 12 | `lesson12_forms` | `interview.WaysToPressEnterExample`, `calendars.DatePickerClickExample`, `calendars.DatePickerListExample`, `calendars.DatePickerSendKeysExample`, `calendars.DatePickerXpathExample`, `webelements.AutoCompleteExample`, `webelements.CheckBoxExample`, `webelements.TextFieldExample`, `webelements.SelectDropDownExample`, `webelements.CustomDropDownExample`, `webelements.RadioButtonExample` |
+| 12 | `lesson12_forms` | `interview.WaysToPressEnterExample`, `calendars.DatePickerClickExample`, `calendars.FlightSearchDatePickerExample`, `calendars.DatePickerListExample`, `calendars.DatePickerSendKeysExample`, `calendars.DatePickerXpathExample`, `webelements.AutoCompleteExample`, `webelements.CheckBoxExample`, `webelements.TextFieldExample`, `webelements.SelectDropDownExample`, `webelements.CustomDropDownExample`, `webelements.RadioButtonExample` |
 | 13 | `lesson13_files` | `advanced.FileDownloadExample`, `advanced.FileUploadRobotExample`, `advanced.ZipFileExample` |
 | 14 | `lesson14_screenshots` | `screenshots.TimestampedScreenshotExample`, `screenshots.CropElementScreenshotExample`, `screenshots.FullPageAShotExample`, `screenshots.WindowScreenshotExample`, `screenshots.AlertScreenshotRobotExample`, `screenshots.ElementScreenshotExample` |
 | 15 | `lesson15_cookies` | `cookies.SaveCookiesExample`, `cookies.UseStoredCookiesExample` |
@@ -226,6 +230,7 @@ branch; the new one is `src/test/java/io/github/logeshlodi/selenium/classic/<pac
 | Program | Topic | Local page (default) / live site | What it shows | Changed for Selenium 4 / Java 25 | In CI |
 | --- | --- | --- | --- | --- | --- |
 | `DatePickerClickExample` | 12 | `jqueryui/datepicker-multiple.html` / jQuery UI demo | Click through a three-month picker to a date | date is two months ahead instead of 2019; recursion became a loop of at most 12 months; sleeps became waits; Dec 2026: moved from SpiceJet (picker gone); date four months ahead | verify |
+| `FlightSearchDatePickerExample` | 12, 9 | `spicejet/flight-search.html` / local page only (SpiceJet's old form is gone) | The laptop's whole flow: type From and To, pick the date in a two-month picker, press Search with JavaScript, check the flights table | restored from the old version in December 2026 (the picker-only `DatePickerClickExample` had dropped the rest); date three months ahead; sleeps became waits | verify |
 | `DatePickerListExample` | 12 | `jqueryui/datepicker-default.html` / jQuery UI demo | Pick a day from a list of cells (Firefox) | quit in finally; Dec 2026: moved from the blog to the jQuery UI demo it showed | verify |
 | `DatePickerSendKeysExample` | 12 | `guru99/test.html` / Guru99 | Type the date and time | quit in finally | verify |
 | `DatePickerXpathExample` | 12 | `jqueryui/datepicker-default.html` / jQuery UI demo | Pick a day with one XPath (Firefox) | quit in finally; Dec 2026: moved from the blog to the jQuery UI demo it showed | verify |
@@ -359,6 +364,22 @@ branch; the new one is `src/test/java/io/github/logeshlodi/selenium/classic/<pac
   are back, in test scope, at their current versions. WebDriverManager and TestNG from the laptop pom
   are not: Selenium Manager replaces WebDriverManager, and this repository runs on JUnit.
 
+## Restored from the old version
+
+In December 2026 every laptop program and the first script were compared, step by step, with what is
+on `main` now. One flow had been lost:
+
+| Old program | What was missing | Restored as |
+| --- | --- | --- |
+| `calendarExamples.handleCalendar_clickDatePicker` | the flight search around the date picker: type the departure and arrival cities, press "Find Flights" with JavaScript, check that `availabilityTable0` shows. Only the picker part had moved to `DatePickerClickExample`, because SpiceJet's form is gone. | `calendars.FlightSearchDatePickerExample` on a local page with the laptop's ids, `site/classic/spicejet/flight-search.html`, run by `ClassicProgramsRunTest` like the others |
+
+Not restored, on purpose: the book PDF and `Books.zip` (a third-party book), the `.crx` extension
+files (third-party extensions; Chrome 137+ cannot load them, and `WeatherExtensionExample` and
+`DictionaryExtensionExample` use the repository's own extensions instead), the 2021 screenshots,
+`snaps/` and `Cookies.data` (run output), the laptop `pom.xml`'s TestNG dependency and its
+`testng.xml` entry (no TestNG test or `testng.xml` file existed on the laptop; this repository uses
+JUnit 5), and the Maven archetype's `App`/`AppTest` stubs.
+
 ## Old and new names
 
 In December 2026 the packages and classes were renamed to the naming convention shared by all the
@@ -386,7 +407,7 @@ pages, locators and checks. `Selenium_WithoutMaven` uses the same package and cl
 | `advanceSeleniumExamples.handleUntrustedSSL_Firefox` | `advanced.UntrustedCertificateFirefoxExample` |
 | `advanceSeleniumExamples.AutomateWeatherApp` | `advanced.WeatherExtensionExample` |
 | `advanceSeleniumExamples.zipFileExamples` | `advanced.ZipFileExample` |
-| `calendarExamples.handleCalendar_clickDatePicker` | `calendars.DatePickerClickExample` |
+| `calendarExamples.handleCalendar_clickDatePicker` | `calendars.DatePickerClickExample` (the picker) and `calendars.FlightSearchDatePickerExample` (the whole flight-search flow, restored) |
 | `calendarExamples.handleCalendar_usingList` | `calendars.DatePickerListExample` |
 | `calendarExamples.handleCalendar_usingSendKeys` | `calendars.DatePickerSendKeysExample` |
 | `calendarExamples.handleCalendar_usingXpath` | `calendars.DatePickerXpathExample` |
