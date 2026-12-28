@@ -43,7 +43,7 @@ jobs:
         # Chrome's package brings one, Edge's does not, so Edge exits at start. This allows them again.
         if: runner.os == 'Linux'
         run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-      - name: Build and run every test (the 83 classic programs too, on the local practice pages)
+      - name: Build and run every test (the 84 classic programs too, on the local practice pages)
         run: ./mvnw -B -ntp verify
       - name: Run the first script (topic 1) as a program
         run: ./mvnw -B -ntp -q exec:java -Dheadless=true

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Flight search practice page</title>
+  <link rel="stylesheet" href="../../style.css">
+  <style>
+    .ui-datepicker-group { display: inline-block; vertical-align: top; margin-right: 1rem; }
+    #ui-datepicker-div { border: 1px solid #999; padding: .5rem; background: #fff; }
+  </style>
+</head>
+<body>
+  <!-- Local practice page for classic calendars.FlightSearchDatePickerExample: the laptop's
+       handleCalendar_clickDatePicker searched flights on SpiceJet's old booking form, which is gone.
+       This page keeps the ids and names the laptop's locators were written for
+       (ctl00_mainContent_ddl_originStation1_CTXT, ctl00_mainContent_ddl_destinationStation1_CTXT,
+       ctl00$mainContent$btn_FindFlights, availabilityTable0) and the two-month jQuery UI picker
+       markup (#ui-datepicker-div, .ui-datepicker-group, .ui-datepicker-title, a[title=Next], td > a).
+       As on the old site, the picker opens by itself once the arrival city is typed. Plain
+       JavaScript, no jQuery; nothing is booked and no data leaves the page. -->
+  <h1>Search flights</h1>
+  <label for="ctl00_mainContent_ddl_originStation1_CTXT">Departure city</label>
+  <input type="text" id="ctl00_mainContent_ddl_originStation1_CTXT" value="Bengaluru (BLR)">
+  <label for="ctl00_mainContent_ddl_destinationStation1_CTXT">Arrival city</label>
+  <input type="text" id="ctl00_mainContent_ddl_destinationStation1_CTXT" value="Select arrival city">
+  <label for="ctl00_mainContent_view_date1">Depart date</label>
+  <input type="text" id="ctl00_mainContent_view_date1" readonly>
+  <div id="ui-datepicker-div" class="ui-datepicker ui-widget" style="display: none;"></div>
+  <p><input type="submit" name="ctl00$mainContent$btn_FindFlights" id="ctl00_mainContent_btn_FindFlights" value="Search"></p>
+  <p id="search-message" class="flash error" hidden></p>
+  <table id="availabilityTable0" hidden>
+    <caption id="availability-caption"></caption>
+    <thead><tr><th>Flight</th><th>Departs</th><th>Arrives</th><th>Fare</th></tr></thead>
+    <tbody>
+      <tr><td>SG 8151</td><td>06:10</td><td>08:45</td><td>4,299</td></tr>
+      <tr><td>SG 3103</td><td>13:25</td><td>15:55</td><td>5,120</td></tr>
+      <tr><td>SG 8723</td><td>20:40</td><td>23:10</td><td>3,875</td></tr>
+    </tbody>
+  </table>
+  <script>
+    const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    const picker = document.getElementById("ui-datepicker-div");
+    const origin = document.getElementById("ctl00_mainContent_ddl_originStation1_CTXT");
+    const destination = document.getElementById("ctl00_mainContent_ddl_destinationStation1_CTXT");
+    const dateField = document.getElementById("ctl00_mainContent_view_date1");
+    const table = document.getElementById("availabilityTable0");
+    const message = document.getElementById("search-message");
+    let shown = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+
+    function monthHtml(first, last) {
+      const year = first.getFullYear(), month = first.getMonth();
+      const days = new Date(year, month + 1, 0).getDate();
+      let html = '<div class="ui-datepicker-group"><div class="ui-datepicker-header">'
+        + (last ? '<a class="ui-datepicker-next" title="Next" href="#">Next</a>' : '')
+        + '<div class="ui-datepicker-title"><span class="ui-datepicker-month">' + months[month]
+        + '</span>&nbsp;<span class="ui-datepicker-year">' + year + '</span></div></div>'
+        + '<table class="ui-datepicker-calendar"><tbody><tr>';
+      for (let i = 0; i < first.getDay(); i++) { html += '<td>&nbsp;</td>'; }
+      for (let day = 1; day <= days; day++) {
+        html += '<td data-month="' + month + '" data-year="' + year + '"><a class="ui-state-default" href="#">' + day + '</a></td>';
+        if ((first.getDay() + day) % 7 === 0) { html += '</tr><tr>'; }
+      }
+      return html + '</tr></tbody></table></div>';
+    }
+    // Two months at a time, like SpiceJet's old picker; "Next" moves on by one month.
+    function draw() {
+      const second = new Date(shown.getFullYear(), shown.getMonth() + 1, 1);
+      picker.innerHTML = monthHtml(shown, false) + monthHtml(second, true);
+      picker.style.display = "block";
+      picker.querySelector("a[title=Next]").addEventListener("click", e => {
+        e.preventDefault();
+        shown = second;
+        draw();
+      });
+      picker.querySelectorAll("td > a").forEach(a => a.addEventListener("click", e => {
+        e.preventDefault();
+        const cell = a.parentElement;
+        dateField.value = a.textContent + " " + months[Number(cell.dataset.month)] + " " + cell.dataset.year;
+        picker.style.display = "none";
+      }));
+    }
+    // The old site opened the picker as soon as an arrival city was chosen.
+    destination.addEventListener("input", () => { if (destination.value.trim().length >= 3) { draw(); } });
+    dateField.addEventListener("focus", draw);
+
+    document.getElementById("ctl00_mainContent_btn_FindFlights").addEventListener("click", e => {
+      e.preventDefault();
+      table.hidden = true;
+      message.hidden = true;
+      const from = origin.value.trim(), to = destination.value.trim();
+      if (from.length !== 3 || to.length !== 3 || from === to || !dateField.value) {
+        message.textContent = "Type a three-letter departure and arrival city and pick a date.";
+        message.hidden = false;
+        return;
+      }
+      document.getElementById("availability-caption").textContent =
+        "Flights " + from.toUpperCase() + " to " + to.toUpperCase() + " on " + dateField.value;
+      // Results come a moment later, like a real search
+      setTimeout(() => { table.hidden = false; }, 400);
+    });
+  </script>
+</body>
+</html>
