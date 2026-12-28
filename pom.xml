@@ -36,6 +36,8 @@
         <ashot.version>1.5.4</ashot.version>
         <commons.io.version>2.22.0</commons.io.version>
         <gson.version>2.15.0</gson.version>
+        <!-- Topic 21: the axe-core accessibility engine, as a jar holding axe.min.js. -->
+        <axe.core.version>4.14.0</axe.core.version>
         <!--
           The program exec:java runs. A property (not <mainClass> in the plugin configuration) so that
           -Dexec.mainClass=... on the command line wins; a value in the plugin configuration would not.
@@ -105,6 +107,13 @@
             <groupId>org.assertj</groupId>
             <artifactId>assertj-core</artifactId>
             <version>${assertj.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <!-- Topic 21: axe-core (MPL 2.0) is injected into the page by lesson21_accessibility.Axe. -->
+            <groupId>org.webjars.npm</groupId>
+            <artifactId>axe-core</artifactId>
+            <version>${axe.core.version}</version>
             <scope>test</scope>
         </dependency>
 

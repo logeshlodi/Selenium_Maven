@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Topic 24: features of Selenium 4 beyond clicking and typing. "Load products" fetches a JSON
+     file, so a test can switch the network off and see the page's offline message. "Create a
+     passkey" asks the browser for a WebAuthn credential, which a virtual authenticator answers. -->
+<head>
+    <meta charset="utf-8">
+    <title>Browser features</title>
+</head>
+<body>
+<h1>Browser features</h1>
+<section>
+    <button type="button" id="load">Load products</button>
+    <ul id="products"></ul>
+    <p id="network-status" role="status"></p>
+</section>
+<section>
+    <button type="button" id="passkey">Create a passkey</button>
+    <p id="passkey-status" role="status"></p>
+</section>
+<script>
+    document.getElementById('load').addEventListener('click', async () => {
+        const status = document.getElementById('network-status');
+        const list = document.getElementById('products');
+        list.innerHTML = '';
+        try {
+            const response = await fetch('api/products.json?ts=' + Date.now(), { cache: 'no-store' });
+            const products = await response.json();
+            for (const product of products) {
+                const item = document.createElement('li');
+                item.textContent = product.name + ' ' + product.price.toFixed(2);
+                list.appendChild(item);
+            }
+            status.textContent = 'Loaded ' + products.length + ' products';
+        } catch (error) {
+            status.textContent = 'You seem to be offline. Try again later.';
+        }
+    });
+
+    document.getElementById('passkey').addEventListener('click', async () => {
+        const status = document.getElementById('passkey-status');
+        try {
+            const credential = await navigator.credentials.create({
+                publicKey: {
+                    challenge: crypto.getRandomValues(new Uint8Array(32)),
+                    rp: { name: 'Practice Shop', id: location.hostname },
+                    user: { id: new TextEncoder().encode('learner-1'), name: 'learner@example.test', displayName: 'Learner' },
+                    pubKeyCredParams: [{ type: 'public-key', alg: -7 }],
+                    authenticatorSelection: { residentKey: 'required', userVerification: 'required' },
+                    timeout: 10000
+                }
+            });
+            status.textContent = 'Passkey created: ' + credential.type;
+        } catch (error) {
+            status.textContent = 'Passkey failed: ' + error.name;
+        }
+    });
+</script>
+</body>
+</html>

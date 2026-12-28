@@ -38,6 +38,7 @@ public final class PracticeSite implements AutoCloseable {
             "png", "image/png",
             "svg", "image/svg+xml",
             "pdf", "application/pdf",
+            "json", "application/json; charset=utf-8",
             "xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
 
     /** "admin:admin" in Base64, the demo login of the basic authentication page. */
@@ -66,6 +67,14 @@ public final class PracticeSite implements AutoCloseable {
     /** Full URL of a page, for example {@code url("login.html")}. */
     public String url(String page) {
         return "http://127.0.0.1:" + server.getAddress().getPort() + "/" + page;
+    }
+
+    /**
+     * The same page on {@code http://localhost:<port>/}. WebAuthn (passkeys, topic 24) refuses an
+     * IP address as the site's identity, so that topic opens its page by name instead.
+     */
+    public String localhostUrl(String page) {
+        return "http://localhost:" + server.getAddress().getPort() + "/" + page;
     }
 
     @Override
