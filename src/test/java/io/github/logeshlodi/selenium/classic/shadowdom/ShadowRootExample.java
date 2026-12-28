@@ -16,13 +16,12 @@ import io.github.logeshlodi.selenium.classic.Classic;
  * search inside it with CSS, and compare with the light DOM and with JavaScript. Topic 10 (Shadow
  * DOM), which had no classic program; the tested version is {@code lesson10_shadow_dom}.
  *
- * <p>Part 1 clicks a check box that exists only inside a custom element's shadow root. The page
- * also puts a check box in the element's light DOM, which is never drawn (the shadow root has no
- * slot for it), so the program shows that {@code driver.findElement} finds the wrong one. Part 2
- * reads a slot: the text a page puts into a component from outside.
+ * <p>Part 1 clicks a check box that exists only inside a custom element's shadow root, and shows
+ * that a search from the page ({@code driver.findElements}) does not find it. Part 2 reads a slot:
+ * the text a page puts into a component from outside.
  *
- * <p>Checks the check box's state before and after the click, that the light-DOM box is not
- * displayed, and the slotted text, read two ways.
+ * <p>Checks the check box's state before and after the click, that the page-level search finds
+ * nothing, and the slotted text, read two ways.
  *
  * <p>Dec 2026 (control coverage): new program. Live pages ({@code -Dclassic.live=true}):
  * {@code www.selenium.dev/selenium/web/shadowRootPage.html} (Selenium's own test page) and
@@ -46,9 +45,9 @@ public class ShadowRootExample {
             shadowBox.click();
             Classic.check(shadowBox.isSelected(), "clicking it ticked it");
 
-            // A normal search from the page only sees the light DOM: a box that is never drawn
-            WebElement lightBox = driver.findElement(By.cssSelector("custom-checkbox-element input"));
-            Classic.check(!lightBox.isDisplayed(), "driver.findElement found the light-DOM box, which is not displayed");
+            // A normal search from the page does not look inside shadow roots
+            List<WebElement> fromPage = driver.findElements(By.cssSelector("custom-checkbox-element input"));
+            Classic.check(fromPage.isEmpty(), "driver.findElements does not see the check box inside the shadow root");
 
             // The JavaScript way, from before Selenium 4
             Boolean ticked = (Boolean) js.executeScript(

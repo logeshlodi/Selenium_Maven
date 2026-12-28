@@ -40,19 +40,26 @@ public class InfiniteScrollExample {
             int start = driver.findElements(BLOCKS).size();
             System.out.println("Blocks when the page opens: " + start);
 
-            // Way 1: JavaScript scrolls to the very bottom, three rounds
+            // Way 1: JavaScript scrolls to the very bottom, three rounds. The scroll is inside the wait:
+            // if the page was still busy adding the last block when we scrolled, it missed that scroll,
+            // so each check of the wait scrolls again (up a little, then to the bottom).
             for (int round = 1; round <= 3; round++) {
                 int before = driver.findElements(BLOCKS).size();
-                js.executeScript("window.scrollTo(0, document.body.scrollHeight);");
-                wait.until(d -> d.findElements(BLOCKS).size() > before);
+                wait.until(d -> {
+                    js.executeScript("window.scrollBy(0, -300); window.scrollTo(0, document.body.scrollHeight);");
+                    return d.findElements(BLOCKS).size() > before;
+                });
                 System.out.println("Round " + round + ": " + driver.findElements(BLOCKS).size() + " blocks");
             }
 
-            // Way 2: the mouse wheel, by the height of the page
+            // Way 2: the mouse wheel (Selenium 4), a page height at a time
             int before = driver.findElements(BLOCKS).size();
-            long height = (Long) js.executeScript("return document.body.scrollHeight;");
-            new Actions(driver).scrollByAmount(0, (int) Math.min(height, Integer.MAX_VALUE)).perform();
-            wait.until(d -> d.findElements(BLOCKS).size() > before);
+            wait.until(d -> {
+                js.executeScript("window.scrollBy(0, -300);");
+                long height = (Long) js.executeScript("return document.body.scrollHeight;");
+                new Actions(d).scrollByAmount(0, (int) Math.min(height, Integer.MAX_VALUE)).perform();
+                return d.findElements(BLOCKS).size() > before;
+            });
 
             int end = driver.findElements(BLOCKS).size();
             Classic.check(end >= start + 4, "four scrolls loaded at least four more blocks (" + start + " -> " + end + ")");

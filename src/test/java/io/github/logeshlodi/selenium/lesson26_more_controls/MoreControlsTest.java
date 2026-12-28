@@ -154,7 +154,9 @@ class MoreControlsTest {
         By items = By.cssSelector("#feed li");
         assertThat(driver.findElements(items)).hasSize(10);
 
-        // Scroll the list itself (not the window) with the wheel, from its own middle
+        // Scroll the list itself (not the window) with the wheel, from its own middle. The wheel
+        // starts where the list is, so bring the list into the window first (Firefox insists).
+        new Actions(driver).scrollToElement(feed).perform();
         new Actions(driver).scrollFromOrigin(WheelInput.ScrollOrigin.fromElement(feed), 0, 2000).perform();
         wait.until(ExpectedConditions.numberOfElementsToBe(items, 20));
 

@@ -34,9 +34,9 @@ import io.github.logeshlodi.selenium.support.PracticeSite;
  * location?" and "Show notifications?" are drawn by the browser, so Selenium cannot click them.
  * Answer them before they are asked instead:
  * <ul>
- *   <li>HTTP Basic login: WebDriver BiDi's network module answers the login box with a user name
- *       and password, in Chrome, Edge and Firefox alike (classic {@code HttpBasicAuthenticationExample}
- *       shows the Chrome-only {@code HasAuthentication} way).</li>
+ *   <li>HTTP Basic login: {@code HasAuthentication} answers the login box in Chrome and Edge;
+ *       WebDriver BiDi's network module does it in Firefox (classic
+ *       {@code HttpBasicAuthenticationExample} shows more ways).</li>
  *   <li>Location: Chrome and Edge take it through the DevTools protocol
  *       ({@code Emulation.setGeolocationOverride}); Firefox through preferences.</li>
  *   <li>Notifications: a preference in each browser that allows or blocks them.</li>
@@ -68,27 +68,35 @@ class BrowserPermissionsTest {
     }
 
     @Test
-    @DisplayName("an HTTP Basic login, answered through WebDriver BiDi")
+    @DisplayName("an HTTP Basic login: HasAuthentication in Chrome and Edge, WebDriver BiDi in Firefox")
     void basicAuthentication() throws Exception {
         Browser browser = Browser.configured();
         AbstractDriverOptions<?> options = browser.options(Browser.headless());
-        if (options instanceof ChromiumOptions<?> chromium) {
-            chromium.enableBiDi();
-        } else if (options instanceof FirefoxOptions firefox) {
+        if (options instanceof FirefoxOptions firefox) {
             firefox.enableBiDi();
         }
         driver = browser.start(options);
 
-        try (Network network = new Network(driver)) {
-            // Stop each request that gets a login challenge and answer it with the practice login
-            network.addIntercept(new AddInterceptParameters(InterceptPhase.AUTH_REQUIRED));
-            network.onAuthRequired(response -> network.continueWithAuth(
-                    response.getRequest().getRequestId(), new UsernameAndPassword("admin", "admin")));
-
-            driver.get(site.url("basic_auth"));
-            assertThat(driver.findElement(By.tagName("p")).getText())
-                    .isEqualTo("Congratulations! You must have the proper credentials.");
+        if (driver instanceof ChromiumDriver chromium) {
+            // Chrome and Edge: Selenium answers every login box of the matching sites (DevTools underneath)
+            chromium.register(uri -> uri.getHost().equals("127.0.0.1"), UsernameAndPassword.of("admin", "admin"));
+            openBasicAuthPage();
+        } else {
+            // Firefox: the W3C way. Stop each request that gets a login challenge and answer it.
+            // (Chrome's BiDi does not answer the challenge this way yet, December 2026.)
+            try (Network network = new Network(driver)) {
+                network.addIntercept(new AddInterceptParameters(InterceptPhase.AUTH_REQUIRED));
+                network.onAuthRequired(response -> network.continueWithAuth(
+                        response.getRequest().getRequestId(), new UsernameAndPassword("admin", "admin")));
+                openBasicAuthPage();
+            }
         }
+    }
+
+    private void openBasicAuthPage() {
+        driver.get(site.url("basic_auth"));
+        assertThat(driver.findElement(By.tagName("p")).getText())
+                .isEqualTo("Congratulations! You must have the proper credentials.");
     }
 
     @Test

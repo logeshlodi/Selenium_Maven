@@ -7,10 +7,9 @@
 </head>
 <body>
   <!-- Local stand-in for www.selenium.dev/selenium/web/shadowRootPage.html (classic
-       ShadowRootExample): a custom element whose shadow root holds a check box. Its light DOM
-       holds another check box, which is never drawn because the shadow root has no slot. -->
+       ShadowRootExample): a custom element whose shadow root holds a check box. -->
   <div><input id="noShadowRoot"></div>
-  <div><custom-checkbox-element><div><input type="checkbox"></div></custom-checkbox-element></div>
+  <div><custom-checkbox-element></custom-checkbox-element></div>
   <script>
     customElements.define('custom-checkbox-element',
       class extends HTMLElement {
