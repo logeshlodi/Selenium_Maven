@@ -205,6 +205,7 @@ Dependabot proposes Maven and GitHub Actions updates weekly, grouped (Selenium, 
 
 [docs/interview-prep.md](docs/interview-prep.md) has beginner, intermediate and advanced questions,
 enterprise scenarios, common mistakes and trade-offs for every topic, each linked to the code that answers it.
+It opens with [how to explain this repo in an interview](docs/interview-prep.md#how-to-explain-this-repo-in-an-interview): a two-minute answer, design choices, one problem solved, follow-up questions and improvements.
 [docs/selenium-mcp.md](docs/selenium-mcp.md) shows how an AI assistant can use Selenium, and how to review its work.
 [docs/enterprise-notes.md](docs/enterprise-notes.md) explains why enterprises use each approach and when not to.
 
