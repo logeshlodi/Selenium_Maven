@@ -116,6 +116,7 @@ runs all of them; `-Dclassic.live=true` opens the public sites instead, which a 
 | 24 | Browser features: print to PDF, offline, passkeys | `lesson24_browser_features/BrowserFeaturesTest` |
 | 25 | XPath and CSS in depth: axes, functions, indexes, dynamic ids, `:has()`, a cell by its column header | `lesson25_xpath_css/XPathAndCssTest` |
 | 26 | More controls: custom drop-down, slider, date picker, tooltip, modal, a message that disappears, infinite list, table in pages, form in a frame, broken images and links, web storage, HTTP login (BiDi), location, notifications | `lesson26_more_controls/MoreControlsTest`, `BrowserPermissionsTest` |
+| 27 | Network and console checks with WebDriver BiDi: record traffic, find failed calls, mock and block requests, fail on console errors | `lesson27_bidi_network/BiDiNetworkTest`, `ConsoleChecksTest`, [docs/bidi-network-console.md](docs/bidi-network-console.md) |
 
 Details, the Selenium 3 to 4 table and what to learn next: [docs/learning-roadmap.md](docs/learning-roadmap.md).
 More ways for each topic, from the earlier `main()` programs (different ways to refresh, maximize,
@@ -224,7 +225,6 @@ file-by-file changes, dependencies, compatibility, risks and future work. [CHANG
 ## Future enhancements
 
 - Allure reports with screenshots attached to the failed step.
-- Network interception and mocking with WebDriver BiDi (`Network` module) once the API is stable in every browser.
 - A cloud Grid example (BrowserStack, Sauce Labs or LambdaTest) driven only by CI secrets.
 
 ## Contributing
