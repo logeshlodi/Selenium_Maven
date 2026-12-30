@@ -57,6 +57,10 @@
   - docs are lowercase kebab-case (`docs/CLASSIC-EXAMPLES.md` is `docs/classic-examples.md`, ...), and the
     local practice pages for the window exercise moved from `site/classic/ust/` to `site/classic/autoparts/`.
 
+### Interview notes (December 29, 2026)
+
+- Added "How to explain this repo in an interview" to `docs/interview-prep.md`: a two-minute answer, design choices and their trade-offs, one problem solved (the Firefox-only double-click failure), follow-up questions and what to improve next. The README links it.
+
 ## Every classic program runs in CI (December 2026)
 
 - `advanced.WeatherExtensionExample` and `advanced.DictionaryExtensionExample` (were `AutomateWeatherApp` and `ChromeExtDictionary`) were skipped everywhere: they needed third-party `.crx` files that

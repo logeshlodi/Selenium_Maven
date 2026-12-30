@@ -4,6 +4,60 @@ Questions asked in QA, automation and SDET interviews, grouped by topic. Each se
 intermediate (I) and advanced (A) questions with short answers, an enterprise scenario, common mistakes
 and trade-offs. The code that shows each answer is named in brackets. Official docs: https://www.selenium.dev/documentation/
 
+## How to explain this repo in an interview
+
+### Two-minute answer
+
+"This is my Selenium learning repository. It started in 2021 as a Maven quickstart with one `main()` script, and I
+modernized it in December 2026. It runs on Java 25, Selenium 4.55.0, JUnit 6.1.3 and AssertJ 3.27.7, built with
+the Maven 3.10.3 wrapper, so nobody needs Maven installed. It has 26 numbered topics, from a first script to page objects,
+WebDriver BiDi, a Grid in Docker, accessibility scans and visual baselines. Every example is a JUnit test against practice pages that ship
+in the repo, served on 127.0.0.1 during the run, so the tests do not depend on a public demo site. Locally I run `./mvnw verify`. In GitHub
+Actions the same build runs on Ubuntu and Windows with headless Chrome, the ui tests run again on Firefox and Edge,
+and a `selenium/standalone-chrome` container acts as the Grid. It shows that I write tests that can run in parallel,
+clean up after themselves and fail with evidence."
+
+### Design choices and why
+
+- **`support/BrowserExtension` and `@BrowserTest` instead of a base test class.** Each test gets its own `WebDriver`
+  as a parameter, and the extension always quits it. Trade-off: a JUnit extension is harder for a beginner to read
+  than `extends BaseTest`, but tests share no state.
+- **Screenshot in `AfterTestExecutionCallback`, quit in `AfterEachCallback`.** The screenshot is taken while the
+  browser is still open.
+- **`support/PracticeSite` serves `src/test/resources/site/`.** Pages that ship with the tests behave the same
+  everywhere. Trade-off: they are simpler than a real application.
+- **`Browser` factory reads `-Dbrowser` and `-Dheadless`, and `Settings` lets a system property beat an
+  environment variable.** One command can override a CI setting. No URL or key is hard-coded.
+- **`junit-platform.properties` enables parallel runs but keeps `same_thread` by default.** Classes opt in with
+  `@Execution(CONCURRENT)` (`lesson19_parallel`). Trade-off: safe by default, faster only when asked.
+- **Page objects in `lesson17_page_objects/pages` and a `components/NavBar`.** Locators live in one place.
+
+### One problem I solved
+
+- **Situation:** during validation, the double-click test in `lesson05_actions/ActionsTest` failed on Firefox only.
+- **Task:** find why one browser behaved differently and fix the cause, not add a retry.
+- **Action:** an event log on a debug run showed Firefox moves the pointer in steps, crossed the hover menu above
+  the button, opened the submenu, and the double click landed on a menu item. I moved the menu to the end of
+  `site/actions.html` and wrote the lesson in a page comment.
+- **Result:** the ui tests passed on Firefox and Edge, 75 tests with 0 failures (`docs/modernization-report.md`).
+
+### Follow-up questions to expect
+
+- **Why no `Thread.sleep`?** It always waits the full time and still fails on a slow page. The tests use explicit
+  waits (`lesson04_waits/WaitsTest`).
+- **How do you stop a missing Grid from failing the build?** `RemoteGridTest` skips with an assumption when no Grid
+  address is set, and the CI `remote tests` job fails if that test was skipped there.
+- **How do drivers get onto the CI agent?** Selenium Manager finds the browser and downloads the driver. There are
+  no driver paths in the code (`support/Browser`).
+- **How would you run the suite faster?** `-Djunit.jupiter.execution.parallel.mode.default=concurrent`, which works
+  because every test has its own browser.
+
+### If they ask what you would improve
+
+- Allure reports with the screenshot attached to the failed step.
+- Network interception and mocking with the WebDriver BiDi `Network` module once it is stable in every browser.
+- A cloud Grid example driven only by CI secrets.
+
 ## 1. WebDriver basics and setup (topic 1, support)
 
 - **B: What is Selenium WebDriver?** A W3C-standard API to drive a real browser. Each browser has a driver
