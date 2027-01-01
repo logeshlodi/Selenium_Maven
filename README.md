@@ -18,6 +18,22 @@ the controls they did not cover) show **more ways** to do the same topics. They 
 CI too, on local copies of the practice sites they were written for, and on the live sites with
 `-Dclassic.live=true` ([docs/classic-examples.md](docs/classic-examples.md)).
 
+## New here? Start with the beginner kit
+
+Never tested software, or never written Java? Go to **[Start here](docs/learning/start-here.md)**. It
+picks a path for you (school student, fresher, manual tester, automation engineer) and tells you what
+to skip for now.
+
+| You want | Read |
+| --- | --- |
+| The order to learn in, step by step | [Learning order](docs/learning/README.md): Read, Run, Try and Check for each step |
+| Your first real test, explained slowly | [Worked example: a live cricket scoreboard](docs/learning/worked-example-cricket.md) |
+| Plain-English chapters with cricket comparisons | [Chapter 0: start from zero](docs/learning/00-start-from-zero.md) to [Chapter 5](docs/learning/05-ui-and-ux-quality.md) |
+| Commands and code on one page | [Cheat sheet](docs/cheat-sheet.md) |
+| Any word you do not know | [Glossary](docs/learning/glossary.md) |
+| How the parts fit together | [Architecture](docs/architecture.md): three diagrams |
+| What to improve next | [Enhancement plan](docs/enhancement-plan.md) |
+
 ## Learning objectives
 
 - Start a browser the modern way: Selenium Manager, options classes, headless or visible, any browser.
@@ -44,6 +60,9 @@ CI too, on local copies of the practice sites they were written for, and on the 
 | AShot, commons-io | 1.5.4, 2.22.0 | only for two classic screenshot programs (`classic.screenshots`) |
 
 ## Architecture
+
+Diagrams of the parts, of one test run and of CI are in [docs/architecture.md](docs/architecture.md).
+The folders:
 
 ```
 learn-selenium-java/
@@ -90,6 +109,7 @@ runs all of them; `-Dclassic.live=true` opens the public sites instead, which a 
 
 | # | Topic | Start with |
 | --- | --- | --- |
+| 0 | Worked example: a live cricket scoreboard, tested step by step ([guide](docs/learning/worked-example-cricket.md)) | `lesson00_cricket_worked_example/CricketScoreboardTest` |
 | 1 | First script: open, read title, URL and source, quit | `lesson01_first_script/FirstScriptExample` |
 | 2 | Locators, including relative locators | `lesson02_locators/LocatorsTest` |
 | 3 | Element state and assertions, soft assertions | `lesson03_elements` |
@@ -189,6 +209,11 @@ More, including common errors: [docs/setup-and-troubleshooting.md](docs/setup-an
 - `classic desktop programs` and `classic Opera program`: the Robot/clipboard programs on a virtual screen, and the
   Opera program on Opera with its operadriver (the job installs both). Weekly and by hand, two more jobs run all 98
   classic programs on their live sites and the Safari one on macOS (see [docs/classic-examples.md](docs/classic-examples.md)).
+
+[`docs.yml`](.github/workflows/docs.yml) checks the documentation: relative links and anchors, Markdown
+rules, every Mermaid diagram and the workflow files. [`security.yml`](.github/workflows/security.yml)
+runs CodeQL on the Java code and the workflows, scans the commits of each change for secrets, and reviews new
+dependencies on pull requests. Every test job writes a short summary (passed, failed, skipped) on the run's page.
 
 Dependabot proposes Maven and GitHub Actions updates weekly, grouped (Selenium, JUnit, test libraries, plugins).
 
