@@ -14,11 +14,11 @@ first, and step out of afterwards.
 
 ```mermaid
 flowchart TB
-  P[Main page] -->|switchTo().frame| F[Frame: a page inside the page]
-  F -->|switchTo().defaultContent| P
-  P -->|switchTo().window| W[Another tab or window]
-  W -->|switchTo().window original| P
-  P -->|switchTo().alert| A[Alert box]
+  P[Main page] -->|"switchTo().frame"| F[Frame: a page inside the page]
+  F -->|"switchTo().defaultContent"| P
+  P -->|"switchTo().window"| W[Another tab or window]
+  W -->|"switchTo().window original"| P
+  P -->|"switchTo().alert"| A[Alert box]
   A -->|accept or dismiss| P
   P -->|getShadowRoot| S[Shadow root: a hidden part of a component]
   P -->|Actions| M[Mouse and keyboard: hover, drag, keys]
