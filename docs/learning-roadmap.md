@@ -6,6 +6,10 @@ page for every topic is in `src/test/resources/site`; open `index.html` from a r
 
 Run one topic: `./mvnw test -Dtest='io.github.logeshlodi.selenium.lesson05_actions.**' -Dheadless=false`.
 
+Brand new to testing? Do the [beginner kit](learning/start-here.md) first: [chapter 0](learning/00-start-from-zero.md)
+and the [cricket scoreboard worked example](learning/worked-example-cricket.md) (`lesson00_cricket_worked_example`).
+Each stage below has a plain-English chapter in [docs/learning](learning/README.md).
+
 ## Stage 1: first steps (day 1)
 
 | # | Topic | You can answer |

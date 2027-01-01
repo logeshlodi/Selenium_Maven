@@ -58,6 +58,20 @@ clean up after themselves and fail with evidence."
 - Network interception and mocking with the WebDriver BiDi `Network` module once it is stable in every browser.
 - A cloud Grid example driven only by CI secrets.
 
+## 0. The worked example: a live cricket scoreboard
+
+- **B: Walk me through one test you wrote.** "On a live cricket scoreboard page, I click 'Bowl next ball',
+  wait until the overs change instead of sleeping, then check the score, the commentary and the batter's
+  runs on the batting card. The locators live in a page object, `ScoreboardPage`, so the test reads in
+  cricket terms." (`lesson00_cricket_worked_example/CricketScoreboardTest`)
+- **B: Why is the strike rate tested without a browser?** It is a calculation, not something only a
+  browser can show. A plain JUnit test checks it in milliseconds, with the same CSV data as the browser
+  test. (`StrikeRateTest`)
+- **I: How do you read one cell from a table whose columns may change?** Find the row by the batter's
+  name and the column by its heading text, then take that index. (`ScoreboardPage.battingCell`)
+- **I: What would you test at the edges?** 0 runs off 0 balls (no division by zero), negative runs
+  (refused), strike rotation on an odd number of runs and at the end of an over.
+
 ## 1. WebDriver basics and setup (topic 1, support)
 
 - **B: What is Selenium WebDriver?** A W3C-standard API to drive a real browser. Each browser has a driver

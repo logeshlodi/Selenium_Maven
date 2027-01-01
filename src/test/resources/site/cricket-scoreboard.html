@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Live score: Chennai Chargers v Mumbai Mavericks</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!--
+    The worked example's practice page: a live cricket scoreboard, like the one on a sports app.
+    The teams and players are made up. Each press of "Bowl next ball" plays the next ball of a
+    fixed over after a short delay, the way a real score app waits for the next update.
+  -->
+  <h1 id="match">Chennai Chargers v Mumbai Mavericks, 3rd ODI</h1>
+  <p>
+    <strong id="score" data-testid="score">CHE 182/3</strong>
+    <span id="overs" data-testid="overs">(32.0 ov)</span>
+  </p>
+  <p id="target">Target 251</p>
+  <p id="need" data-testid="need">Need 69 runs from 108 balls</p>
+
+  <button id="bowl" type="button">Bowl next ball</button>
+  <p id="status" hidden>Ball in progress...</p>
+
+  <h2>Batting</h2>
+  <table id="batting">
+    <thead>
+      <tr><th>Batter</th><th>Status</th><th>R</th><th>B</th><th>4s</th><th>6s</th><th>SR</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Arjun Mehta</td><td>c Khan b Desai</td><td>52</td><td>61</td><td>6</td><td>1</td><td>85.2</td></tr>
+      <tr><td>Dev Sharma</td><td>lbw b Pillai</td><td>13</td><td>17</td><td>2</td><td>0</td><td>76.5</td></tr>
+      <tr><td>Nikhil Joshi</td><td>b Desai</td><td>22</td><td>19</td><td>3</td><td>1</td><td>115.8</td></tr>
+      <tr id="row-iyer"><td>Rohan Iyer</td><td>not out *</td><td>64</td><td>58</td><td>7</td><td>2</td><td>110.3</td></tr>
+      <tr id="row-nair"><td>Kabir Nair</td><td>not out</td><td>31</td><td>37</td><td>2</td><td>0</td><td>83.8</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Commentary</h2>
+  <ol id="commentary" reversed>
+    <li>31.6 Desai to Nair, no run. End of over 32: Pillai to bowl</li>
+  </ol>
+
+  <h2>Squads</h2>
+  <label for="team">Show the squad of</label>
+  <select id="team">
+    <option value="che">Chennai Chargers</option>
+    <option value="mum">Mumbai Mavericks</option>
+  </select>
+  <ul id="squad"></ul>
+
+  <script>
+    const squads = {
+      che: ['Arjun Mehta', 'Dev Sharma', 'Nikhil Joshi', 'Rohan Iyer', 'Kabir Nair'],
+      mum: ['Imran Khan', 'Suresh Desai', 'Sanjay Pillai', 'Aditya Rao', 'Manoj Kulkarni']
+    };
+    const showSquad = () => {
+      const list = document.getElementById('squad');
+      list.replaceChildren(...squads[document.getElementById('team').value].map(name => {
+        const li = document.createElement('li');
+        li.textContent = name;
+        return li;
+      }));
+    };
+    document.getElementById('team').addEventListener('change', showSquad);
+    showSquad();
+
+    // Over 33, bowled by Pillai: runs off each ball. An odd number of runs swaps the batters' ends,
+    // and so does the end of an over.
+    const over = [4, 1, 0, 6, 2, 1];
+    const state = { runs: 182, wickets: 3, balls: 192, target: 251, next: 0,
+      striker: 'row-iyer', nonStriker: 'row-nair' };
+    const cell = (rowId, column) => document.getElementById(rowId).cells[column];
+    const name = rowId => cell(rowId, 0).textContent;
+    const oversText = balls => Math.floor(balls / 6) + '.' + (balls % 6);
+    // The ball's own number in commentary: the 6th ball of over 33 is 32.6, not 33.0.
+    const ballText = balls => Math.floor((balls - 1) / 6) + '.' + ((balls - 1) % 6 + 1);
+
+    document.getElementById('bowl').addEventListener('click', () => {
+      if (state.next >= over.length) return;
+      const button = document.getElementById('bowl');
+      button.disabled = true;
+      document.getElementById('status').hidden = false;
+      setTimeout(() => {
+        const runs = over[state.next++];
+        state.runs += runs;
+        state.balls += 1;
+        const r = cell(state.striker, 2), b = cell(state.striker, 3);
+        r.textContent = Number(r.textContent) + runs;
+        b.textContent = Number(b.textContent) + 1;
+        if (runs === 4) cell(state.striker, 4).textContent = Number(cell(state.striker, 4).textContent) + 1;
+        if (runs === 6) cell(state.striker, 5).textContent = Number(cell(state.striker, 5).textContent) + 1;
+        cell(state.striker, 6).textContent = (Number(r.textContent) * 100 / Number(b.textContent)).toFixed(1);
+
+        const words = runs === 4 ? 'FOUR' : runs === 6 ? 'SIX' : runs === 0 ? 'no run' : runs === 1 ? '1 run' : runs + ' runs';
+        const li = document.createElement('li');
+        li.textContent = ballText(state.balls) + ' Pillai to ' + name(state.striker).split(' ')[1] + ', ' + words;
+        document.getElementById('commentary').prepend(li);
+
+        if (runs % 2 === 1) [state.striker, state.nonStriker] = [state.nonStriker, state.striker];
+        if (state.balls % 6 === 0) [state.striker, state.nonStriker] = [state.nonStriker, state.striker];
+        document.getElementById('score').textContent = 'CHE ' + state.runs + '/' + state.wickets;
+        document.getElementById('overs').textContent = '(' + oversText(state.balls) + ' ov)';
+        document.getElementById('need').textContent =
+          'Need ' + (state.target - state.runs) + ' runs from ' + (300 - state.balls) + ' balls';
+        document.getElementById('status').hidden = true;
+        button.disabled = state.next >= over.length;
+      }, 800);
+    });
+  </script>
+</body>
+</html>

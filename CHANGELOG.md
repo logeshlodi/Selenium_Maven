@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+- Beginner kit, the same layout as in the other learning repositories (January 2027):
+  - `docs/learning/`: [start here](docs/learning/start-here.md), a [learning order](docs/learning/README.md)
+    with Read, Run, Try and Check for each step, chapters 0 to 5 in plain English with a cricket comparison for
+    every idea, a [chapter template](docs/learning/chapter-template.md) and a [glossary](docs/learning/glossary.md);
+  - a worked example on a live cricket scoreboard: the practice page `cricket-scoreboard.html`, the test data
+    `data/cricket-batters.csv`, and `lesson00_cricket_worked_example` (a strike-rate test without a browser, a
+    page object, and browser tests for locators, waits, tables, data and drop-downs). Teams and players are made up;
+  - [cheat sheet](docs/cheat-sheet.md), [architecture](docs/architecture.md) with three Mermaid diagrams, and an
+    [enhancement plan](docs/enhancement-plan.md).
+- CI: new `docs.yml` (links and anchors, Markdown rules, Mermaid diagrams, actionlint) and `security.yml` (CodeQL for
+  Java and the workflows, gitleaks on each change's commits, dependency review), and a test summary on every run's page.
+
 - Every common control now has an example (December 2026 coverage audit):
   - new topic 26 `lesson26_more_controls` with the practice pages `more-controls.html`,
     `more-controls-frame.html` and `browser-permissions.html`: a custom drop-down (mouse and keyboard), a
