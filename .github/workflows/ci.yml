@@ -60,6 +60,9 @@ jobs:
             echo
             cat target/classic/skipped.md 2>/dev/null || echo "- nothing"
           } | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Test summary on the run's page
+        if: always()
+        run: python3 .github/scripts/test-summary.py "Tests on ${{ matrix.os }}" target/surefire-reports
       - name: HTML test report
         if: always()
         run: ./mvnw -B -ntp -q surefire-report:report-only
@@ -101,6 +104,9 @@ jobs:
           cache: maven
       - name: Run the ui tests
         run: ./mvnw -B -ntp test -Dgroups=ui -Dbrowser=${{ matrix.browser }}
+      - name: Test summary on the run's page
+        if: always()
+        run: python3 .github/scripts/test-summary.py "Tests on ${{ matrix.browser }}" target/surefire-reports
       - name: Upload reports and screenshots
         if: always()
         uses: actions/upload-artifact@v7
